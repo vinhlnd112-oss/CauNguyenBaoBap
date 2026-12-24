@@ -825,19 +825,7 @@
 
     function quickFill(text) { const input = document.getElementById('wish-input'); input.value = text; document.getElementById('char-count').textContent = `${text.length}/180`; input.focus(); }
     function focusWishForm() { const input = document.getElementById('wish-input'); input.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => input.focus(), 450); }
-    function openClearModal() { const m = document.getElementById('confirm-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-    function closeClearModal() { const m = document.getElementById('confirm-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-
-    async function confirmClearAll() {
-      closeClearModal(); closePopover();
-      if (IS_CONFIGURED) {
-        try { await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'clear' }) }); } catch {}
-      }
-      wishes = []; saveLocalFallback(); renderTreeWishes(); renderWishWall(); updateStats();
-      showToast('Đã làm mới toàn bộ tâm nguyện!', '🧹');
-    }
-
-    function showToast(msg, icon = '✨') {
+       function showToast(msg, icon = '✨') {
       const toast = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg; document.getElementById('toast-icon').textContent = icon;
       toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
