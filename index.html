@@ -41,7 +41,6 @@
   </script>
 
   <style>
-    /* Theme Variables & Smooth Sky Transitions */
     :root {
       --sky-top: #1e3a8a;
       --sky-mid: #3b82f6;
@@ -113,7 +112,6 @@
     .text-theme-main { color: var(--text-main); }
     .text-theme-sub { color: var(--text-sub); }
 
-    /* Gentle swaying animation for foliage & lanterns */
     @keyframes swaySlow {
       0%, 100% { transform: rotate(-1.5deg); }
       50% { transform: rotate(1.5deg); }
@@ -185,93 +183,59 @@
       animation: fireflyDrift var(--f-dur, 8s) linear infinite;
     }
 
-    /* Custom Scrollbar for Wish Wall */
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.4);
-      border-radius: 9999px;
-    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
   </style>
 </head>
 <body data-theme="night" class="font-sans antialiased selection:bg-amber-300 selection:text-navy-900">
 
-  <!-- Ambient Background Stars (Visible especially in Night/Sunset) -->
   <div id="stars-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0 transition-opacity duration-1000"></div>
-  <!-- Floating Fireflies -->
   <div id="fireflies-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
-  <!-- Ripple Effect Container -->
   <div id="ripple-layer" class="fixed inset-0 pointer-events-none flex items-center justify-center z-40 overflow-hidden"></div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-amber-400 text-navy-950 font-semibold text-sm shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
     <span id="toast-icon">✨</span>
     <span id="toast-msg">Đã gửi tâm nguyện lên cây Bao Báp!</span>
   </div>
 
-  <!-- Custom Confirm Clear Modal (No native confirm/alert) -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
     <div class="glass-panel rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-rose-400/40 text-center">
       <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-2xl mb-3">🧹</div>
       <h3 class="text-lg font-bold text-theme-main mb-1">Xóa tất cả tâm nguyện?</h3>
       <p class="text-xs text-theme-sub mb-5 leading-relaxed">
-        Tất cả đèn lồng trên cây và danh sách lời ước của lớp <strong>52.01.CNTT.B</strong> trên trình duyệt này sẽ được làm mới hoàn toàn.
+        Tất cả đèn lồng trên cây và danh sách lời ước của lớp <strong>52.01.CNTT.B</strong> trên Google Sheets sẽ được làm mới hoàn toàn.
       </p>
       <div class="flex items-center justify-center gap-2.5">
-        <button onclick="closeClearModal()" class="flex-1 py-2.5 rounded-xl text-xs font-semibold border border-slate-400/40 text-theme-main hover:bg-white/10 transition cursor-pointer">
-          Hủy bỏ
-        </button>
-        <button onclick="confirmClearAll()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white shadow-lg shadow-rose-500/25 transition cursor-pointer">
-          Xác nhận xóa
-        </button>
+        <button onclick="closeClearModal()" class="flex-1 py-2.5 rounded-xl text-xs font-semibold border border-slate-400/40 text-theme-main hover:bg-white/10 transition cursor-pointer">Hủy bỏ</button>
+        <button onclick="confirmClearAll()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white shadow-lg shadow-rose-500/25 transition cursor-pointer">Xác nhận xóa</button>
       </div>
     </div>
   </div>
 
-  <!-- Main Container -->
   <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
-
-    <!-- Header -->
     <header class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
       <div class="text-center md:text-left">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-amber-200 text-xs font-medium tracking-wide mb-2">
           <span>🏛️</span>
           <span>Lớp 52.01.CNTT.B • Trường Đại học Sư phạm TP.HCM (HCMUE)</span>
         </div>
-        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-white drop-shadow-md tracking-tight">
-          Cầu Nguyện Dưới Cây Bao Báp
-        </h1>
-        <p class="text-blue-100/90 text-sm sm:text-base mt-1">
-          Không gian gửi gắm ước nguyện học tập, qua môn & bình an dành riêng cho tập thể 52.01.CNTT.B
-        </p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-white drop-shadow-md tracking-tight">Cầu Nguyện Dưới Cây Bao Báp</h1>
+        <p class="text-blue-100/90 text-sm sm:text-base mt-1">Không gian gửi gắm ước nguyện học tập, qua môn & bình an dành riêng cho tập thể 52.01.CNTT.B</p>
       </div>
 
-      <!-- Controls: Sky Toggle & Sound -->
       <div class="flex flex-wrap items-center justify-center gap-2">
         <div class="glass-panel rounded-full p-1 flex items-center gap-1 shadow-lg">
-          <button onclick="setTheme('morning')" data-theme-btn="morning" class="px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5">
-            <span>☀️</span><span class="hidden sm:inline">Sáng dịu</span>
-          </button>
-          <button onclick="setTheme('sunset')" data-theme-btn="sunset" class="px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5">
-            <span>🌅</span><span class="hidden sm:inline">Hoàng hôn</span>
-          </button>
-          <button onclick="setTheme('night')" data-theme-btn="night" class="px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5">
-            <span>🌙</span><span class="hidden sm:inline">Đêm sao</span>
-          </button>
+          <button onclick="setTheme('morning')" data-theme-btn="morning" class="px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5"><span>☀️</span><span class="hidden sm:inline">Sáng dịu</span></button>
+          <button onclick="setTheme('sunset')" data-theme-btn="sunset" class="px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5"><span>🌅</span><span class="hidden sm:inline">Hoàng hôn</span></button>
+          <button onclick="setTheme('night')" data-theme-btn="night" class="px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5"><span>🌙</span><span class="hidden sm:inline">Đêm sao</span></button>
         </div>
-
-        <button id="sound-toggle" onclick="toggleSound()" class="glass-panel px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-1.5 shadow-lg hover:scale-105 transition-transform text-theme-main" title="Bật/Tắt âm thanh chuông gió">
-          <span id="sound-icon">🔔</span>
-          <span id="sound-label">Âm thanh: Bật</span>
+        <button id="sound-toggle" onclick="toggleSound()" class="glass-panel px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-1.5 shadow-lg hover:scale-105 transition-transform text-theme-main">
+          <span id="sound-icon">🔔</span><span id="sound-label">Âm thanh: Bật</span>
         </button>
       </div>
     </header>
 
-    <!-- Stats Bar -->
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
       <div class="glass-panel rounded-2xl px-4 py-3 flex items-center gap-3 shadow-sm">
         <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-xl">🏮</div>
@@ -296,36 +260,26 @@
       </button>
     </div>
 
-    <!-- Main Interactive Scene + Form Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- Left: Stylized Baobab Tree Interactive Scene (7 cols on lg) -->
       <div class="lg:col-span-7 relative rounded-3xl overflow-hidden shadow-2xl border border-white/20 bg-navy-900/30 backdrop-blur-sm">
-        <!-- Subtle label inside scene -->
         <div class="absolute top-3.5 left-4 z-10 flex items-center gap-2 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-white/90 text-xs border border-white/15 pointer-events-none">
           <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <span>Chạm vào lồng đèn hoặc dải lụa để đọc tâm nguyện</span>
         </div>
 
-        <!-- SVG Scene -->
         <svg id="baobab-scene" viewBox="0 0 800 580" class="w-full h-auto block select-none" aria-label="Minh họa Cây Bao Báp tại Trường Đại học Sư phạm TP.HCM">
           <defs>
-            <!-- Sun / Moon glow -->
             <radialGradient id="celestial-glow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
               <stop offset="35%" stop-color="#fbbf24" stop-opacity="0.4" />
               <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
             </radialGradient>
-
-            <!-- Trunk gradient -->
             <linearGradient id="trunk-grad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#2b211a" />
               <stop offset="35%" stop-color="#5c4636" />
               <stop offset="65%" stop-color="#705642" />
               <stop offset="100%" stop-color="#261c15" />
             </linearGradient>
-
-            <!-- Foliage gradients -->
             <linearGradient id="leaf-grad-1" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#1e6f75" />
               <stop offset="100%" stop-color="#0f3c4c" />
@@ -338,79 +292,44 @@
               <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
               <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.9" />
             </linearGradient>
-
-            <!-- Lantern glow filter -->
-            <filter id="glow-soft" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
           </defs>
 
-          <!-- Celestial Body (Moon / Sun) -->
           <g id="celestial-body" transform="translate(630, 110)" class="transition-transform duration-1000">
             <circle r="85" fill="url(#celestial-glow)" />
             <circle id="celestial-disc" r="32" fill="#fef3c7" />
           </g>
 
-          <!-- Distant HCMUE Courtyard Silhouette (Subtle arches) -->
           <g opacity="0.28" fill="#0f172a">
             <rect x="40" y="390" width="160" height="80" rx="4" />
             <rect x="610" y="385" width="150" height="85" rx="4" />
             <path d="M60 470 v-35 a15 15 0 0 1 30 0 v35 z M110 470 v-35 a15 15 0 0 1 30 0 v35 z M640 470 v-35 a15 15 0 0 1 30 0 v35 z M690 470 v-35 a15 15 0 0 1 30 0 v35 z" fill="#fbbf24" opacity="0.4" />
           </g>
 
-          <!-- Courtyard Ground / Hills -->
           <path d="M0 455 Q200 420 400 448 T800 440 L800 580 L0 580 Z" fill="var(--hill-1)" class="transition-colors duration-1000" />
           <path d="M0 480 Q260 455 480 478 T800 470 L800 580 L0 580 Z" fill="var(--ground)" class="transition-colors duration-1000" />
 
-          <!-- Subtle Stone Bench & Paving around the Baobab -->
           <ellipse cx="400" cy="495" rx="185" ry="22" fill="rgba(255,255,255,0.06)" />
           <ellipse cx="400" cy="492" rx="125" ry="14" fill="rgba(0,0,0,0.35)" />
-
-          <!-- Soft Ground Glow under Tree -->
           <ellipse cx="400" cy="490" rx="160" ry="28" fill="#fbbf24" opacity="0.08" />
 
-          <!-- ICONIC BAOBAB TREE TRUNK (Thick bottle-shaped trunk) -->
           <g id="baobab-trunk">
-            <!-- Main wide trunk -->
-            <path d="M312 496 
-                     C325 460, 338 410, 332 355 
-                     C326 305, 345 275, 355 245
-                     L445 245
-                     C455 275, 474 305, 468 355
-                     C462 410, 475 460, 492 496
-                     Q440 508, 400 504
-                     Q360 508, 312 496 Z" 
-                  fill="url(#trunk-grad)" />
-
-            <!-- Bark texture highlights -->
+            <path d="M312 496 C325 460, 338 410, 332 355 C326 305, 345 275, 355 245 L445 245 C455 275, 474 305, 468 355 C462 410, 475 460, 492 496 Q440 508, 400 504 Q360 508, 312 496 Z" fill="url(#trunk-grad)" />
             <path d="M362 480 C366 430, 368 370, 362 300" stroke="#8c6d53" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.35" />
             <path d="M402 485 C405 425, 400 350, 406 270" stroke="#8c6d53" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.3" />
             <path d="M438 475 C432 420, 434 360, 442 295" stroke="#241a13" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.45" />
-
-            <!-- Thick Spreading Baobab Branches -->
-            <!-- Far left branch -->
             <path d="M352 272 C300 260, 235 245, 175 210 C155 198, 145 188, 130 185 C155 215, 215 268, 348 298 Z" fill="url(#trunk-grad)" />
-            <!-- Mid left branch -->
             <path d="M365 255 C330 215, 290 180, 240 155 C270 190, 310 230, 360 278 Z" fill="url(#trunk-grad)" />
-            <!-- Center tall branch -->
             <path d="M390 250 C385 205, 392 165, 405 130 C412 168, 416 210, 420 250 Z" fill="url(#trunk-grad)" />
-            <!-- Mid right branch -->
             <path d="M432 255 C470 212, 515 178, 565 152 C535 190, 492 232, 442 278 Z" fill="url(#trunk-grad)" />
-            <!-- Far right branch -->
             <path d="M448 272 C505 262, 575 240, 635 208 C655 198, 668 188, 680 185 C655 215, 592 268, 452 300 Z" fill="url(#trunk-grad)" />
           </g>
 
-          <!-- SWAYING FOLIAGE CANOPY -->
           <g class="canopy-sway">
-            <!-- Back darker clusters -->
             <ellipse cx="185" cy="195" rx="95" ry="48" fill="url(#leaf-grad-1)" />
             <ellipse cx="615" cy="195" rx="100" ry="50" fill="url(#leaf-grad-1)" />
             <ellipse cx="305" cy="155" rx="110" ry="55" fill="url(#leaf-grad-1)" />
             <ellipse cx="495" cy="155" rx="115" ry="56" fill="url(#leaf-grad-1)" />
             <ellipse cx="400" cy="118" rx="125" ry="58" fill="url(#leaf-grad-1)" />
-
-            <!-- Front richer teal/blue clusters -->
             <ellipse cx="220" cy="182" rx="82" ry="42" fill="url(#leaf-grad-2)" />
             <ellipse cx="585" cy="180" rx="85" ry="43" fill="url(#leaf-grad-2)" />
             <ellipse cx="340" cy="145" rx="92" ry="46" fill="url(#leaf-grad-2)" />
@@ -418,18 +337,15 @@
             <ellipse cx="400" cy="108" rx="98" ry="44" fill="url(#leaf-grad-3)" />
           </g>
 
-          <!-- Subtle Wishing Bell Hanging on Center-Right Branch -->
           <g transform="translate(495, 250)" onclick="ringBell()" class="cursor-pointer hover:opacity-100 opacity-90 transition-opacity">
             <line x1="0" y1="0" x2="0" y2="28" stroke="#fbbf24" stroke-width="1.5" />
             <path d="M-9 38 C-9 29, -5 27, 0 27 C5 27, 9 29, 9 38 L12 43 L-12 43 Z" fill="#fbbf24" />
             <circle cx="0" cy="44" r="3" fill="#f59e0b" />
           </g>
 
-          <!-- INTERACTIVE LANTERNS & RIBBONS LAYER (Populated by JS) -->
           <g id="tree-wishes-layer"></g>
         </svg>
 
-        <!-- Floating Preview Card when clicking a lantern on the tree -->
         <div id="wish-popover" class="hidden absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-80 glass-panel rounded-2xl p-4 shadow-2xl border border-amber-400/50 z-30 transition-all">
           <div class="flex items-start justify-between gap-2 mb-2">
             <span id="pop-tag" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/20 text-amber-500 border border-amber-400/30">Học tập</span>
@@ -443,14 +359,12 @@
               <span id="pop-time"></span>
             </div>
             <button id="pop-like-btn" class="px-2.5 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/35 text-amber-500 font-semibold flex items-center gap-1 transition-all active:scale-95">
-              <span>✨</span>
-              <span id="pop-likes">0</span>
+              <span>✨</span><span id="pop-likes">0</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Right: Prayer / Wish Submission Form (5 cols on lg) -->
       <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 shadow-2xl">
         <div class="flex items-center gap-2.5 mb-4">
           <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-lg">🙏</div>
@@ -461,19 +375,9 @@
         </div>
 
         <form id="wish-form" class="space-y-4">
-          <!-- Wish Text -->
           <div>
-            <label for="wish-input" class="block text-xs font-semibold text-theme-main mb-1.5">
-              Điều bạn muốn cầu nguyện <span class="text-rose-500">*</span>
-            </label>
-            <textarea
-              id="wish-input"
-              rows="3"
-              maxlength="180"
-              required
-              placeholder="Ví dụ: Cầu cho kỳ này qua môn Giải tích, code chạy không bug, GPA 3.6+..."
-              class="w-full rounded-2xl px-4 py-3 text-sm bg-white/75 dark:bg-navy-900/60 text-navy-900 border border-slate-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400 placeholder:text-slate-400 resize-none"
-            ></textarea>
+            <label for="wish-input" class="block text-xs font-semibold text-theme-main mb-1.5">Điều bạn muốn cầu nguyện <span class="text-rose-500">*</span></label>
+            <textarea id="wish-input" rows="3" maxlength="180" required placeholder="Ví dụ: Cầu cho kỳ này qua môn Giải tích, code chạy không bug, GPA 3.6+..." class="w-full rounded-2xl px-4 py-3 text-sm bg-white/75 dark:bg-navy-900/60 text-navy-900 border border-slate-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400 placeholder:text-slate-400 resize-none"></textarea>
             <div class="flex justify-between mt-1">
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" onclick="quickFill('Qua môn không bug, code chạy xanh mượt 🙏')" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/15 hover:bg-amber-400/30 text-amber-600 dark:text-amber-300 transition">Qua môn không bug</button>
@@ -484,7 +388,6 @@
             </div>
           </div>
 
-          <!-- Category Selection -->
           <div>
             <label class="block text-xs font-semibold text-theme-main mb-1.5">Chủ đề tâm nguyện</label>
             <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5" id="category-pills">
@@ -496,62 +399,35 @@
             </div>
           </div>
 
-          <!-- Author Name -->
           <div>
-            <label for="wish-author" class="block text-xs font-semibold text-theme-main mb-1.5">
-              Tên hoặc biệt danh <span class="font-normal text-theme-sub">(để trống nếu muốn ẩn danh)</span>
-            </label>
-            <input
-              id="wish-author"
-              type="text"
-              maxlength="32"
-              placeholder="Ví dụ: Thành viên 52.01.CNTT.B, Ẩn danh..."
-              class="w-full rounded-xl px-4 py-2.5 text-sm bg-white/75 text-navy-900 border border-slate-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400 placeholder:text-slate-400"
-            />
+            <label for="wish-author" class="block text-xs font-semibold text-theme-main mb-1.5">Tên hoặc biệt danh <span class="font-normal text-theme-sub">(để trống nếu muốn ẩn danh)</span></label>
+            <input id="wish-author" type="text" maxlength="32" placeholder="Ví dụ: Thành viên 52.01.CNTT.B, Ẩn danh..." class="w-full rounded-xl px-4 py-2.5 text-sm bg-white/75 text-navy-900 border border-slate-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400 placeholder:text-slate-400" />
           </div>
 
-          <!-- Lantern / Ribbon Color Picker -->
           <div>
             <label class="block text-xs font-semibold text-theme-main mb-1.5">Chọn màu đèn lồng / dải lụa</label>
             <div class="grid grid-cols-4 gap-2" id="color-picker">
-              <button type="button" data-color="gold" class="color-btn active flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-amber-400 bg-amber-400/15 text-xs font-medium text-theme-main transition">
-                <span class="w-3.5 h-3.5 rounded-full bg-amber-400 shadow-sm"></span>Vàng
-              </button>
-              <button type="button" data-color="blue" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-slate-400/30 text-xs font-medium text-theme-main hover:border-sky-400 transition">
-                <span class="w-3.5 h-3.5 rounded-full bg-sky-400 shadow-sm"></span>Xanh
-              </button>
-              <button type="button" data-color="red" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-slate-400/30 text-xs font-medium text-theme-main hover:border-rose-500 transition">
-                <span class="w-3.5 h-3.5 rounded-full bg-rose-500 shadow-sm"></span>Đỏ
-              </button>
-              <button type="button" data-color="jade" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-slate-400/30 text-xs font-medium text-theme-main hover:border-emerald-400 transition">
-                <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-sm"></span>Ngọc
-              </button>
+              <button type="button" data-color="gold" class="color-btn active flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 border-amber-400 bg-amber-400/15 text-xs font-medium text-theme-main transition"><span class="w-3.5 h-3.5 rounded-full bg-amber-400 shadow-sm"></span>Vàng</button>
+              <button type="button" data-color="blue" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-slate-400/30 text-xs font-medium text-theme-main hover:border-sky-400 transition"><span class="w-3.5 h-3.5 rounded-full bg-sky-400 shadow-sm"></span>Xanh</button>
+              <button type="button" data-color="red" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-slate-400/30 text-xs font-medium text-theme-main hover:border-rose-500 transition"><span class="w-3.5 h-3.5 rounded-full bg-rose-500 shadow-sm"></span>Đỏ</button>
+              <button type="button" data-color="jade" class="color-btn flex items-center justify-center gap-1.5 py-2 rounded-xl border border-slate-400/30 text-xs font-medium text-theme-main hover:border-emerald-400 transition"><span class="w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-sm"></span>Ngọc</button>
             </div>
           </div>
 
-          <!-- Submit Button -->
-          <button
-            type="submit"
-            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-amber-400 text-navy-950 font-bold text-sm shadow-lg shadow-amber-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>🏮</span>
-            <span>Thả Đèn & Gửi Tâm Nguyện</span>
+          <button id="submit-btn" type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-amber-400 text-navy-950 font-bold text-sm shadow-lg shadow-amber-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
+            <span>🏮</span><span id="submit-btn-text">Thả Đèn & Gửi Tâm Nguyện</span>
           </button>
         </form>
       </div>
     </div>
 
-    <!-- WISH WALL ("Bảng Tâm Nguyện") -->
     <section class="mt-8 glass-panel rounded-3xl p-5 sm:p-6 shadow-2xl">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
         <div>
-          <h2 class="text-xl font-bold text-theme-main flex items-center gap-2">
-            <span>📜</span> Bảng Tâm Nguyện Gần Đây
-          </h2>
+          <h2 class="text-xl font-bold text-theme-main flex items-center gap-2"><span>📜</span> Bảng Tâm Nguyện Gần Đây</h2>
           <p class="text-xs text-theme-sub mt-0.5">Hãy nhấn "Gửi năng lượng" để tiếp thêm may mắn cho bạn bè cùng lớp 52.01.CNTT.B nhé!</p>
         </div>
 
-        <!-- Filter Tabs + Clear All -->
         <div class="flex flex-wrap items-center gap-1.5" id="wall-filters">
           <button onclick="setFilter('Tất cả')" data-filter="Tất cả" class="filter-btn active px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-navy-950 transition">Tất cả</button>
           <button onclick="setFilter('Qua môn')" data-filter="Qua môn" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 text-theme-main hover:bg-white/20 transition">Qua môn</button>
@@ -559,52 +435,38 @@
           <button onclick="setFilter('Sức khỏe')" data-filter="Sức khỏe" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 text-theme-main hover:bg-white/20 transition">Sức khỏe</button>
           <button onclick="setFilter('Tình cảm')" data-filter="Tình cảm" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 text-theme-main hover:bg-white/20 transition">Tình cảm</button>
           <button onclick="setFilter('Khác')" data-filter="Khác" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 text-theme-main hover:bg-white/20 transition">Khác</button>
-          <button id="clear-all-btn" onclick="openClearModal()" class="ml-auto sm:ml-2 px-3 py-1.5 rounded-full text-xs font-medium bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 border border-rose-500/30 transition hidden cursor-pointer">
-            🗑️ Xóa tất cả
-          </button>
+          <button onclick="loadWishes(true)" class="px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-400/15 hover:bg-cyan-400/30 text-cyan-400 border border-cyan-400/30 transition cursor-pointer">🔄 Làm mới</button>
+          <button id="clear-all-btn" onclick="openClearModal()" class="ml-auto sm:ml-1 px-3 py-1.5 rounded-full text-xs font-medium bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 border border-rose-500/30 transition hidden cursor-pointer">🗑️ Xóa tất cả</button>
         </div>
       </div>
 
-      <!-- Cards Grid -->
       <div id="wish-wall-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[520px] overflow-y-auto custom-scroll pr-1"></div>
     </section>
 
-    <!-- Footer -->
     <footer class="mt-8 pb-4 text-center text-xs text-blue-100/70">
-      <p>Không gian tinh thần dành riêng cho tập thể lớp 52.01.CNTT.B - Trường Đại học Sư phạm TP.HCM (HCMUE) • Lưu trữ cục bộ trên trình duyệt của bạn</p>
+      <p>Không gian tinh thần dành riêng cho tập thể lớp 52.01.CNTT.B - Trường Đại học Sư phạm TP.HCM (HCMUE) • Đồng bộ dữ liệu qua Google Sheets</p>
     </footer>
   </div>
 
   <script>
-    /* =========================================
-       STATE, CONSTANTS & EMPTY INITIAL STATE
-    ========================================= */
-    const STORAGE_KEY = 'baobab_wishes_5201cnttb';
+    // Sau khi Deploy Apps Script thành Web App, dán URL vào đây:
+    const SCRIPT_URL = "DÁN_URL_APPS_SCRIPT_CỦA_BẠN_VÀO_ĐÂY";
+    const IS_CONFIGURED = SCRIPT_URL.startsWith("https://script.google.com/");
+    const STORAGE_KEY = 'baobab_wishes_5201cnttb_sheets_fallback';
 
     const COLOR_MAP = {
-      gold: { fill: '#fbbf24', stroke: '#fef08a', glow: '#f59e0b', badge: 'bg-amber-400/20 text-amber-500 border-amber-400/40', label: 'Vàng' },
-      blue: { fill: '#38bdf8', stroke: '#bae6fd', glow: '#0284c7', badge: 'bg-sky-400/20 text-sky-400 border-sky-400/40', label: 'Xanh' },
-      red:  { fill: '#f43f5e', stroke: '#fecdd3', glow: '#e11d48', badge: 'bg-rose-500/20 text-rose-400 border-rose-400/40', label: 'Đỏ' },
-      jade: { fill: '#34d399', stroke: '#a7f3d0', glow: '#059669', badge: 'bg-emerald-400/20 text-emerald-400 border-emerald-400/40', label: 'Ngọc' }
+      gold: { fill: '#fbbf24', stroke: '#fef08a', glow: '#f59e0b', badge: 'bg-amber-400/20 text-amber-500 border-amber-400/40' },
+      blue: { fill: '#38bdf8', stroke: '#bae6fd', glow: '#0284c7', badge: 'bg-sky-400/20 text-sky-400 border-sky-400/40' },
+      red:  { fill: '#f43f5e', stroke: '#fecdd3', glow: '#e11d48', badge: 'bg-rose-500/20 text-rose-400 border-rose-400/40' },
+      jade: { fill: '#34d399', stroke: '#a7f3d0', glow: '#059669', badge: 'bg-emerald-400/20 text-emerald-400 border-emerald-400/40' }
     };
 
-    // Preset hanging anchor points on the Baobab branches (SVG coords)
     const TREE_ANCHORS = [
-      { x: 165, y: 215, type: 'lantern' },
-      { x: 225, y: 205, type: 'ribbon' },
-      { x: 280, y: 185, type: 'lantern' },
-      { x: 330, y: 175, type: 'ribbon' },
-      { x: 390, y: 155, type: 'lantern' },
-      { x: 450, y: 168, type: 'lantern' },
-      { x: 515, y: 180, type: 'ribbon' },
-      { x: 575, y: 195, type: 'lantern' },
-      { x: 635, y: 212, type: 'ribbon' },
-      { x: 255, y: 235, type: 'lantern' },
-      { x: 355, y: 220, type: 'lantern' },
-      { x: 435, y: 215, type: 'ribbon' },
-      { x: 545, y: 230, type: 'lantern' },
-      { x: 198, y: 228, type: 'ribbon' },
-      { x: 605, y: 228, type: 'lantern' }
+      { x: 165, y: 215, type: 'lantern' }, { x: 225, y: 205, type: 'ribbon' }, { x: 280, y: 185, type: 'lantern' },
+      { x: 330, y: 175, type: 'ribbon' }, { x: 390, y: 155, type: 'lantern' }, { x: 450, y: 168, type: 'lantern' },
+      { x: 515, y: 180, type: 'ribbon' }, { x: 575, y: 195, type: 'lantern' }, { x: 635, y: 212, type: 'ribbon' },
+      { x: 255, y: 235, type: 'lantern' }, { x: 355, y: 220, type: 'lantern' }, { x: 435, y: 215, type: 'ribbon' },
+      { x: 545, y: 230, type: 'lantern' }, { x: 198, y: 228, type: 'ribbon' }, { x: 605, y: 228, type: 'lantern' }
     ];
 
     let wishes = [];
@@ -614,61 +476,68 @@
     let soundEnabled = true;
     let audioCtx = null;
 
-    /* =========================================
-       INITIALIZATION
-    ========================================= */
     function init() {
-      loadWishes();
       buildStarsAndFireflies();
       setTheme('night');
-      renderTreeWishes();
-      renderWishWall();
-      updateStats();
       bindEvents();
+      loadWishes();
     }
 
-    function loadWishes() {
+    async function loadWishes(showFeedback = false) {
+      if (!IS_CONFIGURED) {
+        loadLocalFallback();
+        if (showFeedback) showToast('Chưa gắn URL Google Sheets — đang dùng dữ liệu tạm trên máy!', '⚠️');
+        return;
+      }
+      try {
+        const res = await fetch(SCRIPT_URL + '?action=list', { cache: 'no-store' });
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          wishes = data;
+          renderTreeWishes();
+          renderWishWall();
+          updateStats();
+          if (showFeedback) showToast('Đã đồng bộ lời chúc mới nhất từ Google Sheets!', '✅');
+        }
+      } catch (err) {
+        console.error(err);
+        loadLocalFallback();
+        if (showFeedback) showToast('Không thể kết nối Google Sheets!', '⚠️');
+      }
+    }
+
+    function loadLocalFallback() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         wishes = saved ? JSON.parse(saved) : [];
         if (!Array.isArray(wishes)) wishes = [];
-      } catch (e) {
-        wishes = [];
-      }
+      } catch { wishes = []; }
+      renderTreeWishes();
+      renderWishWall();
+      updateStats();
     }
 
-    function saveWishes() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
-      } catch (e) {
-        // Ignore storage quota errors
-      }
+    function saveLocalFallback() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes)); } catch {}
     }
 
-    /* =========================================
-       AMBIENT SKY, STARS & FIREFLIES
-    ========================================= */
     function buildStarsAndFireflies() {
       const starsLayer = document.getElementById('stars-layer');
       for (let i = 0; i < 45; i++) {
         const s = document.createElement('div');
         s.className = 'star absolute rounded-full bg-white';
         const size = Math.random() * 2.5 + 1;
-        s.style.width = `${size}px`;
-        s.style.height = `${size}px`;
-        s.style.top = `${Math.random() * 60}%`;
-        s.style.left = `${Math.random() * 100}%`;
+        s.style.width = `${size}px`; s.style.height = `${size}px`;
+        s.style.top = `${Math.random() * 60}%`; s.style.left = `${Math.random() * 100}%`;
         s.style.setProperty('--tw-dur', `${2 + Math.random() * 4}s`);
         s.style.setProperty('--tw-delay', `${Math.random() * 3}s`);
         starsLayer.appendChild(s);
       }
-
       const firefliesLayer = document.getElementById('fireflies-layer');
       for (let i = 0; i < 16; i++) {
         const f = document.createElement('div');
         f.className = 'firefly';
-        f.style.left = `${10 + Math.random() * 80}%`;
-        f.style.top = `${20 + Math.random() * 60}%`;
+        f.style.left = `${10 + Math.random() * 80}%`; f.style.top = `${20 + Math.random() * 60}%`;
         f.style.setProperty('--dx', `${(Math.random() - 0.5) * 140}px`);
         f.style.setProperty('--dy', `${-40 - Math.random() * 100}px`);
         f.style.setProperty('--f-dur', `${7 + Math.random() * 8}s`);
@@ -682,22 +551,13 @@
       const starsLayer = document.getElementById('stars-layer');
       const celestial = document.getElementById('celestial-body');
       const disc = document.getElementById('celestial-disc');
-
       if (theme === 'morning') {
-        starsLayer.style.opacity = '0';
-        celestial.setAttribute('transform', 'translate(660, 85)');
-        disc.setAttribute('fill', '#fde047');
+        starsLayer.style.opacity = '0'; celestial.setAttribute('transform', 'translate(660, 85)'); disc.setAttribute('fill', '#fde047');
       } else if (theme === 'sunset') {
-        starsLayer.style.opacity = '0.35';
-        celestial.setAttribute('transform', 'translate(580, 290)');
-        disc.setAttribute('fill', '#fb923c');
+        starsLayer.style.opacity = '0.35'; celestial.setAttribute('transform', 'translate(580, 290)'); disc.setAttribute('fill', '#fb923c');
       } else {
-        starsLayer.style.opacity = '1';
-        celestial.setAttribute('transform', 'translate(630, 110)');
-        disc.setAttribute('fill', '#fef3c7');
+        starsLayer.style.opacity = '1'; celestial.setAttribute('transform', 'translate(630, 110)'); disc.setAttribute('fill', '#fef3c7');
       }
-
-      // Highlight active button
       document.querySelectorAll('[data-theme-btn]').forEach(btn => {
         if (btn.getAttribute('data-theme-btn') === theme) {
           btn.classList.add('bg-amber-400', 'text-navy-950', 'shadow-sm');
@@ -709,9 +569,6 @@
       });
     }
 
-    /* =========================================
-       SOUND (WEB AUDIO API CHIME)
-    ========================================= */
     function toggleSound() {
       soundEnabled = !soundEnabled;
       document.getElementById('sound-icon').textContent = soundEnabled ? '🔔' : '🔕';
@@ -722,36 +579,25 @@
     function playChime(freq = 523.25) {
       if (!soundEnabled) return;
       try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, now);
         osc.frequency.exponentialRampToValueAtTime(freq * 1.005, now + 1.8);
-
         gain.gain.setValueAtTime(0.001, now);
         gain.gain.exponentialRampToValueAtTime(0.14, now + 0.04);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 2.5);
-      } catch (e) {
-        // Ignore audio errors on restricted devices
-      }
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 2.5);
+      } catch {}
     }
 
     function ringBell() {
-      playChime(528); // Serene chime tone
+      playChime(528);
       setTimeout(() => playChime(659.25), 180);
-
       const layer = document.getElementById('ripple-layer');
       for (let i = 0; i < 2; i++) {
         setTimeout(() => {
@@ -764,99 +610,54 @@
       showToast('Chúc bạn luôn bình an và gặp thật nhiều may mắn! 🛎️', '✨');
     }
 
-    /* =========================================
-       RENDER INTERACTIVE LANTERNS ON TREE
-    ========================================= */
     function renderTreeWishes(newestId = null) {
       const layer = document.getElementById('tree-wishes-layer');
       layer.innerHTML = '';
-
-      // Show up to 15 wishes on the tree canopy so it remains serene & uncluttered
       const visibleWishes = wishes.slice(0, TREE_ANCHORS.length);
-
       visibleWishes.forEach((wish, i) => {
-        const anchorIdx = typeof wish.anchorIndex === 'number'
-          ? wish.anchorIndex % TREE_ANCHORS.length
-          : i % TREE_ANCHORS.length;
+        const anchorIdx = typeof wish.anchorIndex === 'number' ? wish.anchorIndex % TREE_ANCHORS.length : i % TREE_ANCHORS.length;
         const pos = TREE_ANCHORS[anchorIdx];
         const palette = COLOR_MAP[wish.color] || COLOR_MAP.gold;
-
         const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         g.setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
         g.classList.add('lantern-node');
-        if (wish.id === newestId) {
-          g.classList.add('wish-appear');
-        }
+        if (wish.id === newestId) g.classList.add('wish-appear');
 
         const swingGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         swingGroup.classList.add('lantern-swing');
         swingGroup.style.setProperty('--dur', `${3.8 + (i % 4) * 0.7}s`);
         swingGroup.style.setProperty('--delay', `${(i % 5) * -0.6}s`);
 
-        // Hanging string
         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', '0');
-        line.setAttribute('y1', '0');
-        line.setAttribute('x2', '0');
-        line.setAttribute('y2', '26');
-        line.setAttribute('stroke', palette.stroke);
-        line.setAttribute('stroke-width', '1.4');
-        line.setAttribute('opacity', '0.8');
+        line.setAttribute('x1', '0'); line.setAttribute('y1', '0'); line.setAttribute('x2', '0'); line.setAttribute('y2', '26');
+        line.setAttribute('stroke', palette.stroke); line.setAttribute('stroke-width', '1.4'); line.setAttribute('opacity', '0.8');
         swingGroup.appendChild(line);
 
         if (pos.type === 'lantern' || i % 2 === 0) {
-          // Paper Lantern
           const glow = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          glow.setAttribute('cx', '0');
-          glow.setAttribute('cy', '38');
-          glow.setAttribute('r', '18');
-          glow.setAttribute('fill', palette.fill);
-          glow.setAttribute('opacity', '0.28');
+          glow.setAttribute('cx', '0'); glow.setAttribute('cy', '38'); glow.setAttribute('r', '18');
+          glow.setAttribute('fill', palette.fill); glow.setAttribute('opacity', '0.28');
           swingGroup.appendChild(glow);
-
           const body = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-          body.setAttribute('x', '-9');
-          body.setAttribute('y', '26');
-          body.setAttribute('width', '18');
-          body.setAttribute('height', '22');
-          body.setAttribute('rx', '7');
-          body.setAttribute('fill', palette.fill);
-          body.setAttribute('stroke', palette.stroke);
-          body.setAttribute('stroke-width', '1.2');
+          body.setAttribute('x', '-9'); body.setAttribute('y', '26'); body.setAttribute('width', '18'); body.setAttribute('height', '22'); body.setAttribute('rx', '7');
+          body.setAttribute('fill', palette.fill); body.setAttribute('stroke', palette.stroke); body.setAttribute('stroke-width', '1.2');
           swingGroup.appendChild(body);
-
           const capTop = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-          capTop.setAttribute('x', '-5');
-          capTop.setAttribute('y', '24');
-          capTop.setAttribute('width', '10');
-          capTop.setAttribute('height', '3');
-          capTop.setAttribute('rx', '1');
+          capTop.setAttribute('x', '-5'); capTop.setAttribute('y', '24'); capTop.setAttribute('width', '10'); capTop.setAttribute('height', '3'); capTop.setAttribute('rx', '1');
           capTop.setAttribute('fill', '#1e293b');
           swingGroup.appendChild(capTop);
-
           const tassel = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          tassel.setAttribute('x1', '0');
-          tassel.setAttribute('y1', '48');
-          tassel.setAttribute('x2', '0');
-          tassel.setAttribute('y2', '56');
-          tassel.setAttribute('stroke', palette.stroke);
-          tassel.setAttribute('stroke-width', '1.8');
+          tassel.setAttribute('x1', '0'); tassel.setAttribute('y1', '48'); tassel.setAttribute('x2', '0'); tassel.setAttribute('y2', '56');
+          tassel.setAttribute('stroke', palette.stroke); tassel.setAttribute('stroke-width', '1.8');
           swingGroup.appendChild(tassel);
         } else {
-          // Wishing Ribbon
           const ribbon = document.createElementNS('http://www.w3.org/2000/svg', 'path');
           ribbon.setAttribute('d', 'M-5 26 L5 26 L6 56 L0 51 L-6 56 Z');
-          ribbon.setAttribute('fill', palette.fill);
-          ribbon.setAttribute('stroke', palette.stroke);
-          ribbon.setAttribute('stroke-width', '0.8');
+          ribbon.setAttribute('fill', palette.fill); ribbon.setAttribute('stroke', palette.stroke); ribbon.setAttribute('stroke-width', '0.8');
           swingGroup.appendChild(ribbon);
         }
-
         g.appendChild(swingGroup);
-        g.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openPopover(wish);
-        });
+        g.addEventListener('click', (e) => { e.stopPropagation(); openPopover(wish); });
         layer.appendChild(g);
       });
     }
@@ -864,62 +665,41 @@
     function openPopover(wish) {
       const pop = document.getElementById('wish-popover');
       const palette = COLOR_MAP[wish.color] || COLOR_MAP.gold;
-
       const tagEl = document.getElementById('pop-tag');
       tagEl.textContent = wish.category;
       tagEl.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${palette.badge}`;
-
       document.getElementById('pop-text').textContent = `"${wish.text}"`;
       document.getElementById('pop-author').textContent = wish.author || 'Ẩn danh';
       document.getElementById('pop-time').textContent = wish.timestamp || 'Vừa xong';
       document.getElementById('pop-likes').textContent = wish.likes || 0;
-
-      const likeBtn = document.getElementById('pop-like-btn');
-      likeBtn.onclick = () => sendVibe(wish.id, true);
-
+      document.getElementById('pop-like-btn').onclick = () => sendVibe(wish.id, true);
       pop.classList.remove('hidden');
       playChime(659.25);
     }
 
-    function closePopover() {
-      document.getElementById('wish-popover').classList.add('hidden');
-    }
+    function closePopover() { document.getElementById('wish-popover').classList.add('hidden'); }
 
-    /* =========================================
-       WISH WALL & STATS
-    ========================================= */
     function renderWishWall() {
       const grid = document.getElementById('wish-wall-grid');
       const clearBtn = document.getElementById('clear-all-btn');
-      if (clearBtn) {
-        clearBtn.classList.toggle('hidden', wishes.length === 0);
-      }
+      if (clearBtn) clearBtn.classList.toggle('hidden', wishes.length === 0);
 
       if (wishes.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full flex flex-col items-center justify-center text-center py-12 px-4 rounded-3xl border border-dashed border-amber-400/35 bg-white/5">
-            <div class="w-16 h-16 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-3xl mb-3 shadow-inner">
-              🏮
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-theme-main mb-1">
-              Chưa có lời cầu nguyện nào từ lớp 52.01.CNTT.B
-            </h3>
+            <div class="w-16 h-16 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-3xl mb-3 shadow-inner">🏮</div>
+            <h3 class="text-base sm:text-lg font-bold text-theme-main mb-1">Chưa có lời cầu nguyện nào từ lớp 52.01.CNTT.B</h3>
             <p class="text-xs sm:text-sm text-theme-sub max-w-md mb-5 leading-relaxed">
               Tán cây Bao Báp đang chờ những chiếc đèn lồng và dải lụa ước nguyện đầu tiên của cả lớp. Hãy gửi gắm một lời chúc bình an, qua môn hay điểm cao nhé!
             </p>
             <button onclick="focusWishForm()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-amber-400 text-navy-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 active:scale-95 transition-all cursor-pointer flex items-center gap-2">
-              <span>✨</span>
-              <span>Gửi lời ước đầu tiên</span>
+              <span>✨</span><span>Gửi lời ước đầu tiên</span>
             </button>
-          </div>
-        `;
+          </div>`;
         return;
       }
 
-      const filtered = currentFilter === 'Tất cả'
-        ? wishes
-        : wishes.filter(w => w.category === currentFilter);
-
+      const filtered = currentFilter === 'Tất cả' ? wishes : wishes.filter(w => w.category === currentFilter);
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-theme-sub">Chưa có tâm nguyện nào trong mục "${currentFilter}". Hãy là người đầu tiên gửi lời ước nhé!</div>`;
         return;
@@ -939,16 +719,13 @@
             <div class="flex items-center justify-between text-xs text-theme-sub pt-2 border-t border-white/10">
               <div class="truncate pr-2">
                 <span class="font-semibold text-theme-main">${escapeHtml(wish.author || 'Ẩn danh')}</span>
-                <span class="mx-1">•</span>
-                <span>${wish.timestamp}</span>
+                <span class="mx-1">•</span><span>${wish.timestamp}</span>
               </div>
-              <button onclick="sendVibe('${wish.id}')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-400/15 hover:bg-amber-400/30 text-amber-500 font-semibold flex items-center gap-1 transition active:scale-95 cursor-pointer" title="Gửi năng lượng tích cực">
-                <span>✨</span>
-                <span>${wish.likes || 0}</span>
+              <button onclick="sendVibe('${wish.id}')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-400/15 hover:bg-amber-400/30 text-amber-500 font-semibold flex items-center gap-1 transition active:scale-95 cursor-pointer">
+                <span>✨</span><span>${wish.likes || 0}</span>
               </button>
             </div>
-          </article>
-        `;
+          </article>`;
       }).join('');
     }
 
@@ -964,152 +741,111 @@
       renderWishWall();
     }
 
-    function sendVibe(id, fromPopover = false) {
+    async function sendVibe(id, fromPopover = false) {
       const wish = wishes.find(w => w.id === id);
       if (!wish) return;
-      wish.likes = (wish.likes || 0) + 1;
-      saveWishes();
-      updateStats();
-      renderWishWall();
-      if (fromPopover) {
-        document.getElementById('pop-likes').textContent = wish.likes;
-      }
+      wish.likes = Number(wish.likes || 0) + 1;
+      updateStats(); renderWishWall();
+      if (fromPopover) document.getElementById('pop-likes').textContent = wish.likes;
       playChime(783.99);
+      if (IS_CONFIGURED) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'like', id })
+          });
+        } catch (err) { console.error(err); }
+      } else { saveLocalFallback(); }
     }
 
     function updateStats() {
-      const totalWishes = wishes.length;
-      const totalVibes = wishes.reduce((sum, w) => sum + (w.likes || 0), 0);
-      document.getElementById('stat-wishes').textContent = totalWishes;
-      document.getElementById('stat-vibes').textContent = totalVibes;
+      document.getElementById('stat-wishes').textContent = wishes.length;
+      document.getElementById('stat-vibes').textContent = wishes.reduce((sum, w) => sum + Number(w.likes || 0), 0);
     }
 
-    /* =========================================
-       FORM & INTERACTION EVENTS
-    ========================================= */
     function bindEvents() {
-      // Character counter
       const input = document.getElementById('wish-input');
       const count = document.getElementById('char-count');
-      input.addEventListener('input', () => {
-        count.textContent = `${input.value.length}/180`;
-      });
+      input.addEventListener('input', () => { count.textContent = `${input.value.length}/180`; });
 
-      // Category buttons
       document.querySelectorAll('.cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedCategory = btn.getAttribute('data-cat');
-          document.querySelectorAll('.cat-btn').forEach(b => {
-            b.className = 'cat-btn px-2 py-1.5 rounded-xl text-xs font-medium border border-slate-400/30 text-theme-sub hover:border-amber-400/50 transition';
-          });
+          document.querySelectorAll('.cat-btn').forEach(b => { b.className = 'cat-btn px-2 py-1.5 rounded-xl text-xs font-medium border border-slate-400/30 text-theme-sub hover:border-amber-400/50 transition'; });
           btn.className = 'cat-btn active px-2 py-1.5 rounded-xl text-xs font-medium border border-amber-400 bg-amber-400/20 text-amber-600 dark:text-amber-300 transition';
         });
       });
 
-      // Color buttons
       document.querySelectorAll('.color-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedColor = btn.getAttribute('data-color');
-          document.querySelectorAll('.color-btn').forEach(b => {
-            b.classList.remove('border-2', 'border-amber-400', 'bg-amber-400/15');
-            b.classList.add('border', 'border-slate-400/30');
-          });
-          btn.classList.remove('border', 'border-slate-400/30');
-          btn.classList.add('border-2', 'border-amber-400', 'bg-amber-400/15');
+          document.querySelectorAll('.color-btn').forEach(b => { b.classList.remove('border-2', 'border-amber-400', 'bg-amber-400/15'); b.classList.add('border', 'border-slate-400/30'); });
+          btn.classList.remove('border', 'border-slate-400/30'); btn.classList.add('border-2', 'border-amber-400', 'bg-amber-400/15');
         });
       });
 
-      // Submit wish
-      document.getElementById('wish-form').addEventListener('submit', (e) => {
+      document.getElementById('wish-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const text = input.value.trim();
         if (!text) return;
 
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-btn-text');
         const author = document.getElementById('wish-author').value.trim() || 'Ẩn danh';
+        const timestamp = new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
         const newWish = {
-          id: 'w_' + Date.now(),
-          text,
-          category: selectedCategory,
-          author,
-          color: selectedColor,
-          likes: 1,
-          timestamp: 'Vừa xong',
-          anchorIndex: Math.floor(Math.random() * TREE_ANCHORS.length)
+          id: 'w_' + Date.now(), text, category: selectedCategory, author, color: selectedColor,
+          likes: 1, timestamp, anchorIndex: Math.floor(Math.random() * TREE_ANCHORS.length)
         };
 
-        wishes.unshift(newWish);
-        saveWishes();
-        renderTreeWishes(newWish.id);
-        renderWishWall();
-        updateStats();
-
-        input.value = '';
-        count.textContent = '0/180';
-        document.getElementById('wish-author').value = '';
-
-        playChime(587.33);
-        showToast('Đèn lồng ước nguyện của bạn đã bay lên cây Bao Báp!', '🏮');
+        submitBtn.disabled = true; submitText.textContent = 'Đang gửi lên cây Bao Báp...';
+        if (IS_CONFIGURED) {
+          try {
+            await fetch(SCRIPT_URL, {
+              method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'add', ...newWish })
+            });
+            wishes.unshift(newWish);
+            renderTreeWishes(newWish.id); renderWishWall(); updateStats();
+            playChime(587.33);
+            showToast('Đèn lồng của bạn đã được lưu lên Google Sheets!', '🏮');
+          } catch (err) { console.error(err); showToast('Lỗi gửi lên Google Sheets, hãy thử lại!', '⚠️'); }
+        } else {
+          wishes.unshift(newWish); saveLocalFallback();
+          renderTreeWishes(newWish.id); renderWishWall(); updateStats();
+          playChime(587.33);
+          showToast('Đã lưu cục bộ (chưa dán URL Google Sheets)', '🏮');
+        }
+        input.value = ''; count.textContent = '0/180'; document.getElementById('wish-author').value = '';
+        submitBtn.disabled = false; submitText.textContent = 'Thả Đèn & Gửi Tâm Nguyện';
       });
 
-      // Close popover when clicking outside
       document.getElementById('baobab-scene').addEventListener('click', () => closePopover());
     }
 
-    function quickFill(text) {
-      const input = document.getElementById('wish-input');
-      input.value = text;
-      document.getElementById('char-count').textContent = `${text.length}/180`;
-      input.focus();
-    }
+    function quickFill(text) { const input = document.getElementById('wish-input'); input.value = text; document.getElementById('char-count').textContent = `${text.length}/180`; input.focus(); }
+    function focusWishForm() { const input = document.getElementById('wish-input'); input.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => input.focus(), 450); }
+    function openClearModal() { const m = document.getElementById('confirm-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeClearModal() { const m = document.getElementById('confirm-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-    function focusWishForm() {
-      const input = document.getElementById('wish-input');
-      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => input.focus(), 450);
-    }
-
-    function openClearModal() {
-      const modal = document.getElementById('confirm-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeClearModal() {
-      const modal = document.getElementById('confirm-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function confirmClearAll() {
-      wishes = [];
-      saveWishes();
-      closeClearModal();
-      closePopover();
-      renderTreeWishes();
-      renderWishWall();
-      updateStats();
+    async function confirmClearAll() {
+      closeClearModal(); closePopover();
+      if (IS_CONFIGURED) {
+        try { await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'clear' }) }); } catch {}
+      }
+      wishes = []; saveLocalFallback(); renderTreeWishes(); renderWishWall(); updateStats();
       showToast('Đã làm mới toàn bộ tâm nguyện!', '🧹');
     }
 
     function showToast(msg, icon = '✨') {
       const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg; document.getElementById('toast-icon').textContent = icon;
       toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2');
-      }, 3200);
+      window._toastTimer = setTimeout(() => { toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2'); }, 3200);
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
+    function escapeHtml(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     window.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
