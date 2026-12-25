@@ -1076,6 +1076,19 @@ window.BaobabApp.App = (function () {
         else if (diffSec > 2 * 3600) msgEl.textContent = 'Đừng học tủ nữa, niệm chú long long đi là vừa.';
         else msgEl.textContent = 'Chú Ba Duy & Cây Bao Báp toàn quyền gánh team!';
       }
+
+      // Update multi-subject HK1 countdown cards
+      document.querySelectorAll('[data-exam-cd]').forEach((el) => {
+        const dt = new Date(el.getAttribute('data-exam-cd'));
+        const sec = Math.floor((dt - now) / 1000);
+        if (sec <= 0) {
+          el.textContent = 'Đã đến giờ thi!';
+          return;
+        }
+        const days = Math.floor(sec / 86400);
+        const hrs = Math.floor((sec % 86400) / 3600);
+        el.textContent = days > 0 ? `Còn ${days} ngày ${hrs}h` : `Còn ${hrs}h`;
+      });
     }
 
     tick();
@@ -1088,6 +1101,13 @@ window.BaobabApp.App = (function () {
     navigator.clipboard?.writeText(code).then(() => {
       showToast('Đã copy đoạn code C++ cứu mạng!', 'ph-check-circle');
     });
+  }
+
+  function blessSubject(subject, msg) {
+    Audio.playHeroFanfare();
+    spawnMemePop(`QUA MÔN ${subject.toUpperCase()}!`);
+    showToast(`${subject}: ${msg}`, 'ph-sparkle');
+    sendDanmaku(`Xin vía qua môn ${subject}!`);
   }
 
   return {
@@ -1107,6 +1127,7 @@ window.BaobabApp.App = (function () {
     sendDanmaku,
     toggleDanmaku,
     copySnippet,
+    blessSubject,
     ringBell,
     quickFill,
     focusWishForm
