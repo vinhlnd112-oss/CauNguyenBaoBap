@@ -25,13 +25,60 @@ window.BaobabApp.App = (function () {
     }
     bindEvents();
     loadWishes(false);
+    connectLiveStream();
 
-    // Gentle auto-sync every 30s while tab is visible
+    // Fallback sync every 45s while tab is visible
     setInterval(() => {
       if (document.visibilityState === 'visible' && !isLoading) {
         silentRefresh();
       }
-    }, 30000);
+    }, 45000);
+  }
+
+  function connectLiveStream() {
+    if (
+      (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') ||
+      typeof EventSource === 'undefined'
+    ) {
+      return;
+    }
+
+    try {
+      const es = new EventSource('/api/stream');
+
+      es.addEventListener('wish_added', (e) => {
+        try {
+          const incoming = JSON.parse(e.data);
+          if (!incoming || !incoming.id) return;
+          if (wishes.some((w) => w.id === incoming.id)) return;
+          wishes.unshift(incoming);
+          TreeRenderer.renderTreeWishes(wishes, handleOpenPopover, incoming.id);
+          renderLeaderboard();
+          renderWishWall();
+          updateStats();
+          showToast(`${incoming.author || 'Ai đó'} vừa treo một chiếc đèn mới.`, 'ph-lamp');
+        } catch {
+          // Ignore malformed event
+        }
+      });
+
+      es.addEventListener('wish_liked', (e) => {
+        try {
+          const payload = JSON.parse(e.data);
+          const target = wishes.find((w) => w.id === payload.id);
+          if (!target) return;
+          if (Number(target.likes) === Number(payload.likes)) return;
+          target.likes = Number(payload.likes);
+          updateStats();
+          renderLeaderboard();
+          renderWishWall();
+        } catch {
+          // Ignore malformed event
+        }
+      });
+    } catch {
+      // Fallback polling will still keep data fresh
+    }
   }
 
   async function silentRefresh() {

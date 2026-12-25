@@ -13,6 +13,30 @@ const DATA_DIR = path.join(ROOT_DIR, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'wishes.json');
 const BACKUP_FILE = path.join(DATA_DIR, 'wishes.backup.json');
 
+// Connected SSE clients for instant live updates
+const sseClients = new Set();
+
+function broadcastEvent(eventName, payload) {
+  const message = `event: ${eventName}\ndata: ${JSON.stringify(payload)}\n\n`;
+  for (const client of sseClients) {
+    try {
+      client.write(message);
+    } catch {
+      sseClients.delete(client);
+    }
+  }
+}
+
+setInterval(() => {
+  for (const client of sseClients) {
+    try {
+      client.write(': ping\n\n');
+    } catch {
+      sseClients.delete(client);
+    }
+  }
+}, 25000);
+
 // Simple in-memory IP rate limiter: max 5 new wishes per 60 seconds per IP
 const rateLimitMap = new Map();
 const RATE_WINDOW_MS = 60 * 1000;
@@ -165,6 +189,22 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = decodeURIComponent(url.pathname);
 
+  // API: GET /api/stream (Server-Sent Events for real-time live updates)
+  if (req.method === 'GET' && pathname === '/api/stream') {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-cache, no-transform',
+      Connection: 'keep-alive',
+      'X-Accel-Buffering': 'no'
+    });
+    res.write(': connected\n\n');
+    sseClients.add(res);
+    req.on('close', () => {
+      sseClients.delete(res);
+    });
+    return;
+  }
+
   // API: GET /api/wishes
   if (req.method === 'GET' && pathname === '/api/wishes') {
     const wishes = readWishes();
@@ -204,6 +244,7 @@ const server = http.createServer(async (req, res) => {
       const wishes = readWishes();
       wishes.unshift(newWish);
       writeWishes(wishes);
+      broadcastEvent('wish_added', newWish);
       return sendJson(res, 201, newWish);
     } catch (err) {
       return sendJson(res, 400, { error: err.message || 'Yêu cầu không hợp lệ.' });
@@ -221,6 +262,7 @@ const server = http.createServer(async (req, res) => {
     }
     wish.likes = Number(wish.likes || 0) + 1;
     writeWishes(wishes);
+    broadcastEvent('wish_liked', { id: wish.id, likes: wish.likes });
     return sendJson(res, 200, wish);
   }
 
