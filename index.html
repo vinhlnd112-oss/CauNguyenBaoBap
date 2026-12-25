@@ -325,8 +325,8 @@
             <div id="hk1-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-500" style="width: 17%"></div>
           </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="exam-gauntlet-grid">
-          <button type="button" onclick="window.BaobabApp.App.blessSubject('Cơ sở toán CNTT', 'Xin vía cô Lê Thị Huyền ra đề êm — ma trận không lú, B.111 qua mượt!')" class="surface-sub hover:border-amber-500/55 rounded-xl p-3 text-left transition active:scale-[0.98] cursor-pointer flex flex-col justify-between gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-stretch" id="exam-gauntlet-grid">
+          <div class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">30/12 · 07:00</span>
@@ -334,14 +334,15 @@
               </div>
               <div class="text-xs font-bold text-theme-main">Cơ sở toán trong CNTT</div>
               <div class="text-[11px] text-theme-sub mt-0.5">GV: Cô Lê Thị Huyền</div>
+              <div data-exam-cd="2026-12-30T07:00:00+07:00" class="text-[11px] text-amber-400 font-semibold tabular-nums mt-1">--</div>
             </div>
-            <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-slate-500/15">
-              <span data-exam-cd="2026-12-30T07:00:00+07:00" class="text-amber-400 font-semibold tabular-nums">--</span>
-              <span class="text-amber-500 font-semibold">Xin vía →</span>
-            </div>
-          </button>
+            <button type="button" onclick="window.BaobabApp.App.bowLecturer('bow_huyen', 'Cô Lê Thị Huyền', 'Cơ sở toán CNTT')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-400 text-[11px] font-bold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
+              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying"></i>Lạy cô Huyền</span>
+              <span id="ritual-bow_huyen" class="px-1.5 py-0.5 rounded bg-amber-500/20">0</span>
+            </button>
+          </div>
 
-          <button type="button" onclick="window.BaobabApp.App.blessSubject('Toán rời rạc', 'Xin vía thầy Trần Quang Huy độ đồ thị chiều 31/12 — qua môn đón Giao thừa!')" class="surface-sub hover:border-rose-500/55 rounded-xl p-3 text-left transition active:scale-[0.98] cursor-pointer flex flex-col justify-between gap-2">
+          <div class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-400">31/12 · 15:30</span>
@@ -349,14 +350,15 @@
               </div>
               <div class="text-xs font-bold text-theme-main">Toán rời rạc &amp; ứng dụng</div>
               <div class="text-[11px] text-theme-sub mt-0.5">GV: Thầy Trần Quang Huy</div>
+              <div data-exam-cd="2026-12-31T15:30:00+07:00" class="text-[11px] text-rose-400 font-semibold tabular-nums mt-1">--</div>
             </div>
-            <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-slate-500/15">
-              <span data-exam-cd="2026-12-31T15:30:00+07:00" class="text-rose-400 font-semibold tabular-nums">--</span>
-              <span class="text-rose-400 font-semibold">Xin vía →</span>
-            </div>
-          </button>
+            <button type="button" onclick="window.BaobabApp.App.bowLecturer('bow_huy', 'Thầy Trần Quang Huy', 'Toán rời rạc')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-400 text-[11px] font-bold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
+              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying"></i>Lạy thầy Huy</span>
+              <span id="ritual-bow_huy" class="px-1.5 py-0.5 rounded bg-rose-500/20">0</span>
+            </button>
+          </div>
 
-          <button type="button" onclick="window.BaobabApp.App.blessSubject('Tâm lý học đại cương', 'Thi trắc nghiệm VLE mượt mà không rớt mạng — C.201 khoanh phát trúng phát!')" class="surface-sub hover:border-sky-500/55 rounded-xl p-3 text-left transition active:scale-[0.98] cursor-pointer flex flex-col justify-between gap-2">
+          <div class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-400">12/01 · 15:30</span>
@@ -364,14 +366,15 @@
               </div>
               <div class="text-xs font-bold text-theme-main">Tâm lý học đại cương</div>
               <div class="text-[11px] text-theme-sub mt-0.5">Trắc nghiệm · vle.hcmue.edu.vn</div>
+              <div data-exam-cd="2027-01-12T15:30:00+07:00" class="text-[11px] text-sky-400 font-semibold tabular-nums mt-1">--</div>
             </div>
-            <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-slate-500/15">
-              <span data-exam-cd="2027-01-12T15:30:00+07:00" class="text-sky-400 font-semibold tabular-nums">--</span>
-              <span class="text-sky-400 font-semibold">Xin vía →</span>
-            </div>
-          </button>
+            <button type="button" onclick="window.BaobabApp.App.bowLecturer('bow_vle_tl', 'Server VLE', 'Tâm lý học đại cương')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-400 text-[11px] font-bold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
+              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying"></i>Lạy VLE (Tâm lý)</span>
+              <span id="ritual-bow_vle_tl" class="px-1.5 py-0.5 rounded bg-sky-500/20">0</span>
+            </button>
+          </div>
 
-          <button type="button" onclick="window.BaobabApp.App.blessSubject('Pháp luật đại cương', 'VLE chạy êm, bấm Nộp bài xanh đẹp — chốt hạ HK1 toàn thắng tại C.202!')" class="surface-sub hover:border-emerald-500/55 rounded-xl p-3 text-left transition active:scale-[0.98] cursor-pointer flex flex-col justify-between gap-2">
+          <div class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">14/01 · 09:30</span>
@@ -379,12 +382,13 @@
               </div>
               <div class="text-xs font-bold text-theme-main">Pháp luật đại cương</div>
               <div class="text-[11px] text-theme-sub mt-0.5">Trắc nghiệm · vle.hcmue.edu.vn</div>
+              <div data-exam-cd="2027-01-14T09:30:00+07:00" class="text-[11px] text-emerald-400 font-semibold tabular-nums mt-1">--</div>
             </div>
-            <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-slate-500/15">
-              <span data-exam-cd="2027-01-14T09:30:00+07:00" class="text-emerald-400 font-semibold tabular-nums">--</span>
-              <span class="text-emerald-400 font-semibold">Xin vía →</span>
-            </div>
-          </button>
+            <button type="button" onclick="window.BaobabApp.App.bowLecturer('bow_vle_pl', 'Server VLE', 'Pháp luật đại cương')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-400 text-[11px] font-bold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
+              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying"></i>Lạy VLE (Pháp luật)</span>
+              <span id="ritual-bow_vle_pl" class="px-1.5 py-0.5 rounded bg-emerald-500/20">0</span>
+            </button>
+          </div>
         </div>
       </section>
 

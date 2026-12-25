@@ -762,7 +762,11 @@ window.BaobabApp.App = (function () {
       'ritual-longlong': meta.longlong,
       'ritual-bugsmash': meta.bugsmash,
       'ritual-ta_bow': meta.ta_bow,
-      'ritual-ta_sacrifice': meta.ta_sacrifice
+      'ritual-ta_sacrifice': meta.ta_sacrifice,
+      'ritual-bow_huyen': meta.bow_huyen,
+      'ritual-bow_huy': meta.bow_huy,
+      'ritual-bow_vle_tl': meta.bow_vle_tl,
+      'ritual-bow_vle_pl': meta.bow_vle_pl
     };
     for (const [id, val] of Object.entries(map)) {
       const el = document.getElementById(id);
@@ -1196,6 +1200,23 @@ window.BaobabApp.App = (function () {
     sendDanmaku(`Xin vía qua môn ${subject}!`);
   }
 
+  async function bowLecturer(type, person, subject) {
+    const el = document.getElementById(`ritual-${type}`);
+    if (el) el.textContent = Number(el.textContent || 0) + 1;
+
+    Audio.playHeroFanfare();
+    if (window.BaobabApp.FX) window.BaobabApp.FX.burst(42);
+    spawnMemePop(`LẠY ${person.toUpperCase()} ĐỘ ${subject.toUpperCase()}!`);
+    showToast(`Đã lạy ${person} 1 lạy — mong qua môn ${subject} thật êm!`, 'ph-hands-praying');
+    sendDanmaku(`Lạy ${person} độ qua môn ${subject}!`);
+
+    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+    try {
+      const res = await fetch(`/api/meta/ritual/${type}`, { method: 'POST' });
+      if (res.ok) updateExamMetaDisplay(await res.json());
+    } catch {}
+  }
+
   return {
     init,
     loadWishes,
@@ -1206,6 +1227,7 @@ window.BaobabApp.App = (function () {
     sendVibe,
     sendExamVibe,
     doRitual,
+    bowLecturer,
     simulateUpcoder,
     nextHcmueMeme,
     toggleBuaMode,
