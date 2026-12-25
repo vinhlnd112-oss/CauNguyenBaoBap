@@ -7,6 +7,44 @@ window.BaobabApp.Chat = (function () {
   const NAME_KEY = 'baobab_chat_username_v1';
   let messages = [];
   let username = '';
+  let isOpen = false;
+  let unread = 0;
+
+  function toggle() {
+    isOpen ? close() : open();
+  }
+
+  function open() {
+    const drawer = document.getElementById('chat-drawer');
+    if (!drawer) return;
+    isOpen = true;
+    unread = 0;
+    updateUnreadBadge();
+    drawer.classList.remove('hidden');
+    render(true);
+    setTimeout(() => {
+      const target = username ? 'chat-msg-input' : 'chat-name-input';
+      document.getElementById(target)?.focus();
+    }, 80);
+  }
+
+  function close() {
+    const drawer = document.getElementById('chat-drawer');
+    if (!drawer) return;
+    isOpen = false;
+    drawer.classList.add('hidden');
+  }
+
+  function updateUnreadBadge() {
+    const badge = document.getElementById('chat-unread-badge');
+    if (!badge) return;
+    if (unread > 0) {
+      badge.textContent = unread > 99 ? '99+' : String(unread);
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+  }
 
   function init() {
     try {
@@ -66,6 +104,10 @@ window.BaobabApp.Chat = (function () {
     if (messages.some((m) => m.id === msg.id)) return;
     messages.push(msg);
     if (messages.length > 100) messages.shift();
+    if (!isOpen) {
+      unread += 1;
+      updateUnreadBadge();
+    }
     render(true);
   }
 
@@ -165,5 +207,5 @@ window.BaobabApp.Chat = (function () {
       .replace(/'/g, '&#39;');
   }
 
-  return { init, changeName, receiveLiveMessage };
+  return { init, toggle, open, close, changeName, receiveLiveMessage };
 })();
