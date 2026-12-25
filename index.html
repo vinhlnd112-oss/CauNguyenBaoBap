@@ -58,6 +58,7 @@
   <script defer src="js/baobab-art.js"></script>
   <script defer src="js/fortune.js"></script>
   <script defer src="js/minigame.js"></script>
+  <script defer src="js/chat.js"></script>
   <script defer src="js/tree-renderer.js"></script>
   <script defer src="js/api.js"></script>
   <script defer src="js/app.js"></script>
@@ -135,11 +136,11 @@
     </div>
   </div>
 
-  <div class="relative z-10 w-full px-3 sm:px-5 lg:px-8 xl:px-10 py-4 sm:py-6">
-    <!-- Editorial Header -->
-      <header class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 sm:pb-6 border-b border-slate-500/20 mb-5 sm:mb-6">
+  <div class="relative z-10 w-full px-3 sm:px-5 lg:px-6 py-3 sm:py-4">
+    <!-- Editorial Header (Compact) -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3.5 border-b border-slate-500/20 mb-4">
         <div>
-          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
             <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-500">
               Lớp 52.01.CNTT.B · Đại học Sư phạm TP.HCM
             </p>
@@ -148,12 +149,9 @@
               <span><span id="online-count">1</span> đang online</span>
             </span>
           </div>
-          <h1 class="font-sans text-2xl sm:text-4xl font-bold text-theme-main tracking-tight leading-tight">
+          <h1 class="font-sans text-xl sm:text-2xl font-bold text-theme-main tracking-tight leading-tight">
             Cầu Nguyện Dưới Cây Bao Báp
           </h1>
-          <p class="text-theme-sub text-xs sm:text-sm mt-1.5 max-w-lg leading-relaxed">
-            Nơi anh em 52.01.CNTT.B gửi vài dòng cầu may trước mùa thi.
-          </p>
         </div>
 
       <div class="flex flex-wrap items-center gap-2">
@@ -590,31 +588,55 @@
         </div>
       </div>
 
-      <!-- Prayer Leaderboard (BXH Cầu Nguyện) -->
-      <section id="leaderboard-section" class="mt-6 sm:mt-8 surface-card rounded-2xl p-4 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-lg font-semibold text-theme-main flex items-center gap-2">
-              <i class="ph ph-trophy text-amber-500 text-xl"></i>
-              <span>Bảng xếp hạng cầu nguyện</span>
+      <!-- BXH + Live Class Chat (2-Column Balanced Row) -->
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- Left: Prayer Leaderboard (BXH Cầu Nguyện) -->
+        <section id="leaderboard-section" class="lg:col-span-5 surface-card rounded-2xl p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-semibold text-theme-main flex items-center gap-2">
+              <i class="ph ph-trophy text-amber-500 text-lg"></i>
+              <span>Bảng xếp hạng</span>
             </h2>
-            <p class="text-xs text-theme-sub mt-0.5">
-              Top lời ước nhận nhiều vía và thành viên chăm gửi lời chúc nhất lớp.
-            </p>
+            <div class="surface-sub rounded-lg p-0.5 inline-flex items-center gap-0.5" role="tablist">
+              <button type="button" onclick="window.BaobabApp.App.setLeaderboardTab('wishes')" data-lb-tab="wishes" class="lb-tab active px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500 text-navy-950 transition cursor-pointer">
+                Nhiều vía
+              </button>
+              <button type="button" onclick="window.BaobabApp.App.setLeaderboardTab('authors')" data-lb-tab="authors" class="lb-tab px-2.5 py-1 rounded-md text-[11px] font-medium text-theme-sub hover:text-theme-main transition cursor-pointer">
+                Chăm cầu
+              </button>
+            </div>
+          </div>
+          <div id="leaderboard-list" class="space-y-2 flex-1"></div>
+        </section>
+
+        <!-- Right: Live Class Chat Box (Name Required) -->
+        <section id="chat-section" class="lg:col-span-7 surface-card rounded-2xl p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-500/20">
+            <h2 class="text-base font-semibold text-theme-main flex items-center gap-2">
+              <i class="ph ph-chats-circle text-amber-500 text-lg"></i>
+              <span>Phòng chat 52.01.CNTT.B</span>
+            </h2>
+            <div id="chat-user-badge" class="text-[11px] text-theme-sub">Nhập tên để mở khóa chat</div>
           </div>
 
-          <div class="surface-sub rounded-xl p-1 inline-flex items-center gap-1 self-start sm:self-auto" role="tablist" aria-label="Chọn bảng xếp hạng">
-            <button type="button" onclick="window.BaobabApp.App.setLeaderboardTab('wishes')" data-lb-tab="wishes" class="lb-tab active min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-navy-950 transition cursor-pointer">
-              Nhiều vía nhất
-            </button>
-            <button type="button" onclick="window.BaobabApp.App.setLeaderboardTab('authors')" data-lb-tab="authors" class="lb-tab min-h-[34px] px-3 py-1 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer">
-              Chăm cầu nguyện
-            </button>
-          </div>
-        </div>
+          <div id="chat-messages" class="flex-1 h-64 lg:h-72 overflow-y-auto custom-scroll space-y-2 pr-1 mb-3"></div>
 
-        <div id="leaderboard-list" class="space-y-2"></div>
-      </section>
+          <!-- Mandatory Name Gate -->
+          <form id="chat-name-gate" class="flex items-center gap-2">
+            <input id="chat-name-input" type="text" maxlength="28" required placeholder="Bắt buộc nhập tên của bạn để mở khóa chat..." class="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl text-xs theme-input" />
+            <button type="submit" class="shrink-0 min-h-[38px] px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs cursor-pointer">Vào chat</button>
+          </form>
+
+          <!-- Unlocked Chat Message Form -->
+          <form id="chat-msg-form" class="hidden flex items-center gap-2">
+            <input id="chat-msg-input" type="text" maxlength="240" autocomplete="off" placeholder="Nhắn tin với anh em trong lớp..." class="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl text-xs theme-input" />
+            <button type="submit" class="shrink-0 min-h-[38px] px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs cursor-pointer inline-flex items-center gap-1">
+              <i class="ph ph-paper-plane-right text-sm"></i>
+              <span>Gửi</span>
+            </button>
+          </form>
+        </section>
+      </div>
 
       <!-- Wish Wall Section -->
       <section class="mt-6 sm:mt-8 surface-card rounded-2xl p-4 sm:p-6">

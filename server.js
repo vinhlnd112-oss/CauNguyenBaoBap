@@ -13,6 +13,23 @@ const DATA_DIR = path.join(ROOT_DIR, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'wishes.json');
 const BACKUP_FILE = path.join(DATA_DIR, 'wishes.backup.json');
 const META_FILE = path.join(DATA_DIR, 'meta.json');
+const CHAT_FILE = path.join(DATA_DIR, 'chat.json');
+
+function readChat() {
+  ensureDataFile();
+  try {
+    if (!fs.existsSync(CHAT_FILE)) return [];
+    const parsed = JSON.parse(fs.readFileSync(CHAT_FILE, 'utf8'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeChat(messages) {
+  ensureDataFile();
+  fs.writeFileSync(CHAT_FILE, JSON.stringify(messages.slice(-100), null, 2), 'utf8');
+}
 
 function readMeta() {
   ensureDataFile();
@@ -331,6 +348,43 @@ const server = http.createServer(async (req, res) => {
     writeMeta(meta);
     broadcastEvent('exam_vibe', meta);
     return sendJson(res, 200, meta);
+  }
+
+  // API: GET /api/chat
+  if (req.method === 'GET' && pathname === '/api/chat') {
+    return sendJson(res, 200, readChat());
+  }
+
+  // API: POST /api/chat (Requires name & text, broadcasts live via SSE)
+  if (req.method === 'POST' && pathname === '/api/chat') {
+    try {
+      const body = await parseJsonBody(req);
+      const name = String(body.name || '').trim().slice(0, 28);
+      const text = String(body.text || '').trim().slice(0, 240);
+      if (!name) return sendJson(res, 400, { error: 'Bắt buộc nhập tên trước khi chat.' });
+      if (!text) return sendJson(res, 400, { error: 'Tin nhắn không được để trống.' });
+
+      const now = new Date();
+      const time = now.toLocaleTimeString('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      const msg = {
+        id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        name,
+        text,
+        time
+      };
+      const messages = readChat();
+      messages.push(msg);
+      writeChat(messages);
+      broadcastEvent('chat_message', msg);
+      return sendJson(res, 201, msg);
+    } catch {
+      return sendJson(res, 400, { error: 'Yêu cầu không hợp lệ.' });
+    }
   }
 
   // API: GET /api/health

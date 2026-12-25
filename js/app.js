@@ -26,6 +26,7 @@ window.BaobabApp.App = (function () {
     bindEvents();
     loadWishes(false);
     loadExamMeta();
+    if (window.BaobabApp.Chat) window.BaobabApp.Chat.init();
     connectLiveStream();
     startExamCountdown();
 
@@ -86,6 +87,15 @@ window.BaobabApp.App = (function () {
           // Ignore
         }
       });
+
+      es.addEventListener('chat_message', (e) => {
+        try {
+          const msg = JSON.parse(e.data);
+          if (window.BaobabApp.Chat) window.BaobabApp.Chat.receiveLiveMessage(msg);
+        } catch {
+          // Ignore
+        }
+      });
     } catch {
           // Ignore malformed event
         }
@@ -128,6 +138,15 @@ window.BaobabApp.App = (function () {
           // Ignore
         }
       });
+
+      es.addEventListener('chat_message', (e) => {
+        try {
+          const msg = JSON.parse(e.data);
+          if (window.BaobabApp.Chat) window.BaobabApp.Chat.receiveLiveMessage(msg);
+        } catch {
+          // Ignore
+        }
+      });
     } catch {
           // Ignore malformed event
         }
@@ -155,6 +174,15 @@ window.BaobabApp.App = (function () {
         try {
           const data = JSON.parse(e.data);
           if (data && data.text) spawnDanmaku(data.text);
+        } catch {
+          // Ignore
+        }
+      });
+
+      es.addEventListener('chat_message', (e) => {
+        try {
+          const msg = JSON.parse(e.data);
+          if (window.BaobabApp.Chat) window.BaobabApp.Chat.receiveLiveMessage(msg);
         } catch {
           // Ignore
         }
