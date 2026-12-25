@@ -107,16 +107,20 @@
         </button>
       </div>
 
-      <div class="surface-sub rounded-xl p-1 inline-flex items-center gap-1 self-start mb-3">
-        <button type="button" onclick="window.BaobabApp.Study.setTab('read')" data-study-tab="read" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 transition cursor-pointer">
-          Đọc nhanh trọng tâm
+      <div class="surface-sub rounded-xl p-1 flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 self-start max-w-full mb-3">
+        <button type="button" onclick="window.BaobabApp.Study.setTab('problems')" data-study-tab="problems" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 transition cursor-pointer shrink-0">
+          6 Đề Upcoder + Code AC
         </button>
-        <button type="button" onclick="window.BaobabApp.Study.setTab('quiz')" data-study-tab="quiz" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer">
+        <button type="button" onclick="window.BaobabApp.Study.setTab('read')" data-study-tab="read" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0">
+          Lý thuyết &amp; Bẫy C++
+        </button>
+        <button type="button" onclick="window.BaobabApp.Study.setTab('quiz')" data-study-tab="quiz" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0">
           Quiz trắc nghiệm (10 câu)
         </button>
       </div>
 
-      <div id="study-read-pane" class="overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
+      <div id="study-problems-pane" class="overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
+      <div id="study-read-pane" class="hidden overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
       <div id="study-quiz-pane" class="hidden overflow-y-auto custom-scroll pr-1 flex-1"></div>
     </div>
   </div>
@@ -229,9 +233,9 @@
           </div>
 
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
-            <button type="button" onclick="window.BaobabApp.Study.open('read')" class="min-h-[38px] px-3 py-2 rounded-xl theme-pill border border-sky-500/40 text-sky-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+            <button type="button" onclick="window.BaobabApp.Study.open('problems')" class="min-h-[38px] px-3 py-2 rounded-xl theme-pill border border-sky-500/40 text-sky-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
               <i class="ph ph-book-open text-base"></i>
-              <span>Ôn COMP1010</span>
+              <span>Ôn Upcoder</span>
             </button>
             <button type="button" onclick="window.BaobabApp.Study.open('quiz')" class="min-h-[38px] px-3 py-2 rounded-xl theme-pill border border-amber-500/40 text-amber-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
               <i class="ph ph-exam text-base"></i>

@@ -1,59 +1,243 @@
 /**
- * COMP1010 (Lập trình cơ bản - FIT HCMUE) Knowledge Review:
- * Tab 1: Structured Reading Notes
- * Tab 2: Interactive C++ Multiple-Choice Quiz with explanations & Danmaku brag
+ * COMP1010 (Lập trình cơ bản - FIT HCMUE) Detailed Upcoder Exam Prep:
+ * Tab 1: Detailed C++ Theory & Pitfalls
+ * Tab 2: 6 Classic Upcoder Practice Problems (Input/Output, Edge Cases & AC C++ Solutions)
+ * Tab 3: 10-Question Interactive C++ Quiz
  */
 window.BaobabApp = window.BaobabApp || {};
 
 window.BaobabApp.Study = (function () {
   const READING_TOPICS = [
     {
-      title: '1. Kiểu dữ liệu & Tránh tràn số (Overflow)',
+      title: '1. Nhập xuất, Kiểu dữ liệu & Tránh tràn số (Overflow)',
       points: [
-        'int chứa khoảng -2×10⁹ đến 2×10⁹. Khi bài toán có N hoặc tổng vượt 2×10⁹, bắt buộc dùng long long (tới ~9×10¹⁸).',
-        'Chia 2 số nguyên (5 / 2) cho ra 2. Muốn ra 2.5 phải ép kiểu: (double)5 / 2 hoặc 1.0 * a / b.',
-        'In số thực làm tròn k chữ số: cout << fixed << setprecision(k) << ans;'
+        'int chứa từ -2.14×10⁹ đến 2.14×10⁹. Hễ đề cho N ≤ 10⁹ mà có phép nhân hoặc cộng dồn → BẮT BUỘC dùng long long.',
+        'Chia 2 số nguyên (5 / 2) ra 2. Muốn chia thực: (double)a / b hoặc 1.0 * a / b.',
+        'In số thực cố định 2 chữ số thập phân: cout << fixed << setprecision(2) << ans;',
+        'Đọc đến hết file (EOF) khi đề không cho trước N: while (cin >> x) { ... }'
       ]
     },
     {
       title: '2. Rẽ nhánh & Vòng lặp (if/else, for, while)',
       points: [
-        'Cẩn thận nhầm dấu gán (=) với dấu so sánh bằng (==) trong điều kiện if (x == 0).',
-        'Trong switch-case nhớ thêm break; cuối mỗi case nếu không muốn bị chạy xuyên xuống case dưới.',
-        'Vòng lặp while phải đảm bảo biến điều kiện thay đổi mỗi lượt để tránh TLE (Time Limit Exceeded).'
+        'Luôn kiểm tra dấu so sánh bằng (==), tránh gõ nhầm dấu gán (=) trong if.',
+        'Với bài in hình bằng dấu *, vẽ nháp bảng tọa độ hàng i (1..n), cột j (1..m) để tìm quy luật biên (i==1, i==n, j==1, j==m, i==j).',
+        'Trong vòng while nhớ cập nhật biến điều kiện mỗi bước để không bị TLE (Time Limit Exceeded).'
       ]
     },
     {
       title: '3. Hàm: Tham trị vs. Tham chiếu (&)',
       points: [
-        'Truyền tham trị void f(int x): thay đổi x bên trong hàm KHÔNG làm đổi biến gốc bên ngoài.',
-        'Truyền tham chiếu void f(int &x): thay đổi x bên trong hàm SẼ làm đổi trực tiếp biến gốc (dùng cho hàm swap, nhập mảng...).',
-        'Mảng truyền vào hàm mặc định đã thay đổi trực tiếp phần tử gốc.'
+        'Tham trị void f(int x): chỉ sửa bản sao, biến gốc ngoài main() không đổi.',
+        'Tham chiếu void f(int &x): sửa trực tiếp biến gốc (dùng cho swap, tách chữ số, nhập mảng).',
+        'Mảng 1 chiều truyền vào hàm void nhap(int a[], int n) mặc định đã sửa trực tiếp phần tử gốc.'
       ]
     },
     {
       title: '4. Mảng 1 chiều & Ma trận 2 chiều',
       points: [
-        'Chỉ số mảng C++ chạy từ 0 đến n - 1. Truy cập a[n] dễ gây WA hoặc Runtime Error (RE).',
-        'Sắp xếp tăng dần nhanh: sort(a, a + n); — Giảm dần: sort(a, a + n, greater<int>());',
-        'Ma trận vuông n×n: đường chéo chính có i == j; đường chéo phụ có i + j == n - 1.'
+        'Khai báo mảng dư thêm vài phần tử (VD: N ≤ 1000 thì khai báo a[1005]) để tránh tràn bộ nhớ.',
+        'Sắp xếp: sort(a, a + n); (tăng dần) hoặc sort(a, a + n, greater<int>()); (giảm dần).',
+        'Ma trận vuông n×n: đường chéo chính i == j; đường chéo phụ i + j == n - 1; tam giác trên j >= i.'
       ]
     },
     {
-      title: '5. Chuỗi ký tự (std::string)',
+      title: '5. Chuỗi ký tự (std::string) & stringstream',
       points: [
-        'Sau khi dùng cin >> n mà muốn dùng getline(cin, s), BẮT BUỘC gọi cin.ignore(); để xóa ký tự xuống dòng còn dư.',
-        'Độ dài chuỗi: s.size() hoặc s.length(). Cắt chuỗi con từ vị trí pos dài len: s.substr(pos, len).',
-        'Kiểm tra đối xứng (Palindrome): so sánh s[i] với s[n - 1 - i] với i từ 0 đến n / 2.'
+        'BẮT BUỘC gọi cin.ignore(); ngay sau cin >> n nếu dòng tiếp theo dùng getline(cin, s).',
+        'Tách từ bỏ mọi khoảng trắng thừa cực nhanh: stringstream ss(s); string w; while (ss >> w) { ... }',
+        'Chuyển chữ hoa/thường: toupper(c), tolower(c); kiểm tra chữ số: isdigit(c); chữ cái: isalpha(c).'
       ]
     },
     {
-      title: '6. Số học & Đệ quy cơ bản',
+      title: '6. Số học & Đệ quy thường gặp trên Upcoder',
       points: [
-        'Kiểm tra số nguyên tố: chỉ cần duyệt i từ 2 đến i * i <= n (chú ý n < 2 trả về false).',
-        'Ước chung lớn nhất: __gcd(a, b) (hoặc thuật toán Euclid: while (b) { a %= b; swap(a, b); }).',
-        'BCNN(a, b) = (a / gcd(a, b)) * b — chia trước nhân sau để tránh tràn số!'
+        'Số nguyên tố: kiểm tra n < 2 → false, duyệt i từ 2 đến i * i <= n.',
+        'UCLN (Euclid): long long gcd(long long a, long long b) { return b == 0 ? a : gcd(b, a % b); }',
+        'BCNN tránh tràn số: (a / gcd(a, b)) * b.'
       ]
+    }
+  ];
+
+  const UPCODER_PROBLEMS = [
+    {
+      id: 'p1',
+      level: 'Dễ · Số học',
+      title: 'Bài 1: Đếm & tính tổng số nguyên tố trong đoạn [L, R]',
+      desc: 'Cho 2 số nguyên dương L, R (1 ≤ L ≤ R ≤ 10⁶). In ra số lượng và tổng các số nguyên tố thuộc đoạn [L, R].',
+      sampleIn: '1 10',
+      sampleOut: '4 17',
+      trap: 'Bẫy test ẩn: L có thể bằng 1 (1 KHÔNG phải số nguyên tố) và tổng các số nguyên tố tới 10⁶ vượt kiểu int → phải dùng long long cho biến sum.',
+      code: `#include <bits/stdc++.h>
+using namespace std;
+
+bool isPrime(long long n) {
+    if (n < 2) return false;
+    for (long long i = 2; i * i <= n; ++i)
+        if (n % i == 0) return false;
+    return true;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    long long L, R, cnt = 0, sum = 0;
+    if (!(cin >> L >> R)) return 0;
+    for (long long x = L; x <= R; ++x) {
+        if (isPrime(x)) {
+            cnt++;
+            sum += x;
+        }
+    }
+    cout << cnt << " " << sum << "\\n";
+    return 0;
+}`
+    },
+    {
+      id: 'p2',
+      level: 'Trung bình · Mảng 1D',
+      title: 'Bài 2: Tìm giá trị lớn thứ nhì (Second Max) trong mảng',
+      desc: 'Cho mảng N số nguyên (1 ≤ N ≤ 10⁵, |a[i]| ≤ 10⁹). Tìm số lớn thứ nhì khác giá trị lớn nhất. Nếu không tồn tại in -1.',
+      sampleIn: '5\n4 9 2 9 7',
+      sampleOut: '7',
+      trap: 'Bẫy test ẩn: Mảng có thể toàn số âm (không được khởi tạo max = 0, phải dùng LLONG_MIN) hoặc tất cả phần tử bằng nhau (in -1).',
+      code: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;
+    if (!(cin >> n)) return 0;
+    long long mx1 = LLONG_MIN, mx2 = LLONG_MIN;
+    for (int i = 0; i < n; ++i) {
+        long long x; cin >> x;
+        if (x > mx1) {
+            mx2 = mx1;
+            mx1 = x;
+        } else if (x < mx1 && x > mx2) {
+            mx2 = x;
+        }
+    }
+    if (mx2 == LLONG_MIN) cout << -1 << "\\n";
+    else cout << mx2 << "\\n";
+    return 0;
+}`
+    },
+    {
+      id: 'p3',
+      level: 'Trung bình · Ma trận 2D',
+      title: 'Bài 3: Tổng đường chéo chính & đường chéo phụ ma trận vuông',
+      desc: 'Cho ma trận vuông N×N (1 ≤ N ≤ 100). Tính tổng các phần tử trên đường chéo chính và đường chéo phụ.',
+      sampleIn: '3\n1 2 3\n4 5 6\n7 8 9',
+      sampleOut: '15 15',
+      trap: 'Bẫy test ẩn: Nếu đề yêu cầu tổng cả hai đường chéo (không tính trùng tâm khi N lẻ), nhớ trừ lại a[n/2][n/2] một lần.',
+      code: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;
+    if (!(cin >> n)) return 0;
+    long long mainDiag = 0, subDiag = 0;
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            long long x; cin >> x;
+            if (i == j) mainDiag += x;
+            if (i + j == n - 1) subDiag += x;
+        }
+    }
+    cout << mainDiag << " " << subDiag << "\\n";
+    return 0;
+}`
+    },
+    {
+      id: 'p4',
+      level: 'Trung bình · Chuỗi',
+      title: 'Bài 4: Chuẩn hóa họ tên & Đếm số từ trong chuỗi',
+      desc: 'Nhập một dòng họ tên có thể chứa nhiều khoảng trắng thừa và chữ hoa/thường lộn xộn. In ra số từ và chuỗi đã chuẩn hóa (viết hoa chữ cái đầu mỗi từ).',
+      sampleIn: '   nGuyEn   khAnh   dUy  ',
+      sampleOut: '3\nNguyen Khanh Duy',
+      trap: 'Bẫy test ẩn: Không in dư khoảng trắng ở cuối dòng Output (Upcoder chấm WA nếu thừa dấu cách cuối!).',
+      code: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    string s;
+    getline(cin, s);
+    stringstream ss(s);
+    vector<string> words;
+    string w;
+    while (ss >> w) {
+        for (char &c : w) c = tolower(c);
+        w[0] = toupper(w[0]);
+        words.push_back(w);
+    }
+    cout << words.size() << "\\n";
+    for (size_t i = 0; i < words.size(); ++i) {
+        if (i > 0) cout << " ";
+        cout << words[i];
+    }
+    cout << "\\n";
+    return 0;
+}`
+    },
+    {
+      id: 'p5',
+      level: 'Dễ · Chuỗi / Số',
+      title: 'Bài 5: Kiểm tra số đối xứng (Palindrome)',
+      desc: 'Cho số nguyên dương N có thể rất lớn (tới 1000 chữ số). Kiểm tra N có phải số đối xứng không (in YES / NO).',
+      sampleIn: '1234321',
+      sampleOut: 'YES',
+      trap: 'Bẫy test ẩn: Số tới 1000 chữ số không lưu được bằng long long → Đọc trực tiếp bằng string rồi so sánh 2 đầu!',
+      code: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    string s;
+    if (!(cin >> s)) return 0;
+    string rev = s;
+    reverse(rev.begin(), rev.end());
+    cout << (s == rev ? "YES" : "NO") << "\\n";
+    return 0;
+}`
+    },
+    {
+      id: 'p6',
+      level: 'Dễ · Hàm & Số học',
+      title: 'Bài 6: Tìm UCLN & BCNN của nhiều cặp số (đọc tới EOF)',
+      desc: 'Mỗi dòng gồm 2 số nguyên dương a, b (1 ≤ a, b ≤ 10⁹). In ra UCLN và BCNN của từng cặp.',
+      sampleIn: '12 18\n7 5',
+      sampleOut: '6 36\n1 35',
+      trap: 'Bẫy test ẩn: Tính a * b trước rồi chia gcd sẽ bị tràn long long nếu a, b ~ 10⁹ → Luôn viết (a / g) * b.',
+      code: `#include <bits/stdc++.h>
+using namespace std;
+
+long long getGcd(long long a, long long b) {
+    while (b != 0) {
+        long long r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    long long a, b;
+    while (cin >> a >> b) {
+        long long g = getGcd(a, b);
+        long long lcm = (a / g) * b;
+        cout << g << " " << lcm << "\\n";
+    }
+    return 0;
+}`
     }
   ];
 
@@ -120,12 +304,12 @@ window.BaobabApp.Study = (function () {
     }
   ];
 
-  let activeTab = 'read';
+  let activeTab = 'problems';
   let qIdx = 0;
   let score = 0;
   let answered = false;
 
-  function open(tab = 'read') {
+  function open(tab = 'problems') {
     const modal = document.getElementById('study-modal');
     if (!modal) return;
     modal.classList.remove('hidden');
@@ -141,25 +325,25 @@ window.BaobabApp.Study = (function () {
   }
 
   function setTab(tab) {
-    activeTab = tab === 'quiz' ? 'quiz' : 'read';
+    activeTab = ['read', 'problems', 'quiz'].includes(tab) ? tab : 'problems';
     document.querySelectorAll('[data-study-tab]').forEach((btn) => {
       const match = btn.getAttribute('data-study-tab') === activeTab;
       btn.className = match
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 transition cursor-pointer'
-        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer';
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 transition cursor-pointer shrink-0'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0';
     });
 
     const readPane = document.getElementById('study-read-pane');
+    const probPane = document.getElementById('study-problems-pane');
     const quizPane = document.getElementById('study-quiz-pane');
-    if (activeTab === 'read') {
-      readPane.classList.remove('hidden');
-      quizPane.classList.add('hidden');
-      renderReading();
-    } else {
-      readPane.classList.add('hidden');
-      quizPane.classList.remove('hidden');
-      renderQuizQuestion();
-    }
+
+    readPane.classList.toggle('hidden', activeTab !== 'read');
+    probPane.classList.toggle('hidden', activeTab !== 'problems');
+    quizPane.classList.toggle('hidden', activeTab !== 'quiz');
+
+    if (activeTab === 'read') renderReading();
+    else if (activeTab === 'problems') renderProblems();
+    else renderQuizQuestion();
   }
 
   function renderReading() {
@@ -175,6 +359,64 @@ window.BaobabApp.Study = (function () {
         </ul>
       </details>`
     ).join('');
+  }
+
+  function escapeCode(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderProblems() {
+    const pane = document.getElementById('study-problems-pane');
+    if (!pane || pane.dataset.rendered === '1') return;
+    pane.dataset.rendered = '1';
+    pane.innerHTML = UPCODER_PROBLEMS.map(
+      (p, i) => `
+      <details class="surface-sub rounded-xl p-3.5 space-y-2.5" ${i === 0 ? 'open' : ''}>
+        <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-bold text-theme-main">${p.title}</span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">${p.level}</span>
+        </summary>
+        <div class="pt-2 space-y-2.5 text-xs">
+          <p class="text-theme-main leading-relaxed">${p.desc}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-2.5">
+              <div class="text-[10px] font-bold uppercase text-slate-400 mb-1">Input mẫu</div>
+              <pre class="text-[11px] text-slate-100 whitespace-pre-wrap">${escapeCode(p.sampleIn)}</pre>
+            </div>
+            <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-2.5">
+              <div class="text-[10px] font-bold uppercase text-emerald-400 mb-1">Output mẫu</div>
+              <pre class="text-[11px] text-emerald-300 whitespace-pre-wrap">${escapeCode(p.sampleOut)}</pre>
+            </div>
+          </div>
+          <div class="rounded-lg bg-rose-500/10 border border-rose-500/30 px-3 py-2 text-[11px] text-rose-300">
+            <strong>Lưu ý Upcoder:</strong> ${p.trap}
+          </div>
+          <details class="rounded-lg bg-slate-950/90 border border-slate-800 p-2.5">
+            <summary class="text-[11px] font-bold text-amber-400 cursor-pointer flex items-center justify-between">
+              <span>Xem code C++ mẫu chuẩn AC</span>
+              <button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.BaobabApp.Study.copySolution('${p.id}')" class="px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 text-[10px] font-bold cursor-pointer">Copy code</button>
+            </summary>
+            <pre class="mt-2 text-[11px] text-slate-100 overflow-x-auto leading-relaxed"><code>${escapeCode(p.code)}</code></pre>
+          </details>
+        </div>
+      </details>`
+    ).join('');
+  }
+
+  function copySolution(id) {
+    const p = UPCODER_PROBLEMS.find((x) => x.id === id);
+    if (!p) return;
+    navigator.clipboard?.writeText(p.code).then(() => {
+      if (window.BaobabApp.App && window.BaobabApp.App.sendDanmaku) {
+        // Silent toast via existing DOM
+        const toast = document.getElementById('toast');
+        if (toast) {
+          document.getElementById('toast-msg').textContent = `Đã copy code C++ ${p.title.split(':')[0]}!`;
+          toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+          setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2'), 2500);
+        }
+      }
+    });
   }
 
   function restartQuiz() {
@@ -195,7 +437,7 @@ window.BaobabApp.Study = (function () {
           ? 'Quá đỉnh! Mai lên Upcoder auto AC 10/10!'
           : pct >= 50
             ? 'Khá ổn rồi, xem lại mấy câu sai là chắc kèo qua môn!'
-            : 'Hơi căng nha, đọc lại tab Đọc nhanh rồi làm lại liền!';
+            : 'Hơi căng nha, đọc lại tab Lý thuyết & Bài tập rồi làm lại liền!';
       pane.innerHTML = `
         <div class="text-center py-6 space-y-3">
           <div class="text-3xl font-black text-amber-400 tabular-nums">${score} / ${QUIZ_QUESTIONS.length}</div>
@@ -281,5 +523,5 @@ window.BaobabApp.Study = (function () {
     close();
   }
 
-  return { open, close, setTab, restartQuiz, pickAnswer, nextQuestion, bragQuiz };
+  return { open, close, setTab, copySolution, restartQuiz, pickAnswer, nextQuestion, bragQuiz };
 })();
