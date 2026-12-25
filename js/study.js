@@ -7,6 +7,86 @@
 window.BaobabApp = window.BaobabApp || {};
 
 window.BaobabApp.Study = (function () {
+  const DONE_KEY = 'baobab_study_done_v1';
+
+  const ZERO_TO_HERO = [
+    {
+      title: 'Bước 1: Khung code bắt buộc (Bài nào cũng gõ y chang)',
+      code: `#include <iostream>
+using namespace std;
+
+int main() {
+    // 1. Khai báo biến
+    // 2. Nhập dữ liệu bằng cin >>
+    // 3. Tính toán
+    // 4. In kết quả bằng cout <<
+    return 0;
+}`,
+      note: 'Nhớ: Cuối MỖI dòng lệnh đều phải có dấu chấm phẩy ; — Không in thêm chữ thừa như "Nhap n:".'
+    },
+    {
+      title: 'Bước 2: Nhập 2 số và tính tổng, hiệu, tích, thương',
+      code: `long long a, b;
+cin >> a >> b;
+cout << a + b << "\\n";
+cout << 1.0 * a / b << "\\n"; // Nhân 1.0 để chia ra số thập phân`,
+      note: 'Hễ thấy đề cho số lớn (từ hàng triệu trở lên) thì dùng long long thay cho int.'
+    },
+    {
+      title: 'Bước 3: So sánh rẽ nhánh (if - else)',
+      code: `int n;
+cin >> n;
+if (n % 2 == 0) {
+    cout << "CHAN";
+} else {
+    cout << "LE";
+}`,
+      note: 'So sánh bằng phải dùng 2 dấu bằng (==). Chia lấy dư dùng dấu phần trăm (%).'
+    },
+    {
+      title: 'Bước 4: Vòng lặp for (lặp biết trước số lần)',
+      code: `int n;
+cin >> n;
+long long tong = 0;
+for (int i = 1; i <= n; i++) {
+    tong = tong + i;
+}
+cout << tong;`,
+      note: 'Dùng khi cần duyệt từ 1 đến n, hoặc duyệt mảng từ 0 đến n - 1.'
+    }
+  ];
+
+  const MOCK_EXAMS = [
+    { name: 'Đề thi thử 1', items: ['UEC_101 · Cặp số lớn nhất', 'UEC_102 · Ký tự lớn nhất', 'UEC_103 · Đếm cặp điểm (struct)', 'UEC_104 · Chỉ số BMI'] },
+    { name: 'Đề thi thử 2', items: ['UEC_105 · Tích các số', 'UEC_106 · Xuất dãy số', 'UEC_107 · Đếm phần tử', 'UEC_108 · Danh sách phân số (struct)'] },
+    { name: 'Đề thi thử 3', items: ['UEC_109 · Tổng chữ số', 'UEC_110 · Tổng ký tự chữ số', 'UEC_111 · Tổng chia hết', 'UEC_112 · Tạo số nguyên tố'] },
+    { name: 'Đề thi thử 4', items: ['UEC_113 · Lũy thừa của 2', 'UEC_114 · Số thuần nguyên tố', 'UEC_115 · Lãi suất ngân hàng', 'UEC_116 · Số cặp bằng nhau'] },
+    { name: 'Đề thi thử 5', items: ['UEC_117 · Số lượng chữ số', 'UEC_118 · Dự báo thời tiết', 'UEC_119 · Số may mắn', 'UEC_120 · Đi tìm số Catalan'] }
+  ];
+
+  function getDoneSet() {
+    try {
+      const raw = localStorage.getItem(DONE_KEY);
+      return new Set(raw ? JSON.parse(raw) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function toggleDone(id) {
+    const set = getDoneSet();
+    if (set.has(id)) set.delete(id);
+    else set.add(id);
+    try {
+      localStorage.setItem(DONE_KEY, JSON.stringify([...set]));
+    } catch {}
+    const pane = document.getElementById('study-problems-pane');
+    if (pane) {
+      pane.dataset.rendered = '0';
+      renderProblems();
+    }
+  }
+
   const READING_TOPICS = [
     {
       title: '1. Nhập xuất, Kiểu dữ liệu & Tránh tràn số (Overflow)',
@@ -396,7 +476,7 @@ int main() {
   }
 
   function setTab(tab) {
-    activeTab = ['read', 'problems', 'quiz'].includes(tab) ? tab : 'problems';
+    activeTab = ['zero', 'read', 'problems', 'mock', 'quiz'].includes(tab) ? tab : 'problems';
     document.querySelectorAll('[data-study-tab]').forEach((btn) => {
       const match = btn.getAttribute('data-study-tab') === activeTab;
       btn.className = match
@@ -404,17 +484,48 @@ int main() {
         : 'px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0';
     });
 
-    const readPane = document.getElementById('study-read-pane');
-    const probPane = document.getElementById('study-problems-pane');
-    const quizPane = document.getElementById('study-quiz-pane');
+    ['zero', 'read', 'problems', 'mock', 'quiz'].forEach((t) => {
+      document.getElementById(`study-${t}-pane`)?.classList.toggle('hidden', activeTab !== t);
+    });
 
-    readPane.classList.toggle('hidden', activeTab !== 'read');
-    probPane.classList.toggle('hidden', activeTab !== 'problems');
-    quizPane.classList.toggle('hidden', activeTab !== 'quiz');
-
-    if (activeTab === 'read') renderReading();
+    if (activeTab === 'zero') renderZero();
+    else if (activeTab === 'read') renderReading();
     else if (activeTab === 'problems') renderProblems();
+    else if (activeTab === 'mock') renderMockExams();
     else renderQuizQuestion();
+  }
+
+  function renderZero() {
+    const pane = document.getElementById('study-zero-pane');
+    if (!pane || pane.dataset.rendered === '1') return;
+    pane.dataset.rendered = '1';
+    pane.innerHTML = ZERO_TO_HERO.map(
+      (step) => `
+      <div class="surface-sub rounded-xl p-3.5 space-y-2">
+        <div class="text-xs sm:text-sm font-bold text-amber-400">${step.title}</div>
+        <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>${escapeCode(step.code)}</code></pre>
+        <p class="text-[11px] text-theme-sub leading-relaxed">${step.note}</p>
+      </div>`
+    ).join('');
+  }
+
+  function renderMockExams() {
+    const pane = document.getElementById('study-mock-pane');
+    if (!pane || pane.dataset.rendered === '1') return;
+    pane.dataset.rendered = '1';
+    pane.innerHTML =
+      `<div class="rounded-xl bg-sky-500/10 border border-sky-500/30 p-3 text-xs text-sky-300 mb-2">
+        5 đề thi thử chính thức của môn COMP1010 (mỗi đề 4 bài). Bấm xem kho bài giải &amp; test tại <a href="https://github.com/remyvnkhiemtruong/fit-documents/tree/main/courses/COMP1010/bai-tap/upcoder-solutions" target="_blank" rel="noopener" class="underline font-bold text-amber-300">upcoder-solutions (UEC_001 → UEC_120)</a>.
+      </div>` +
+      MOCK_EXAMS.map(
+        (ex) => `
+        <div class="surface-sub rounded-xl p-3.5">
+          <div class="text-xs sm:text-sm font-bold text-amber-400 mb-2">${ex.name}</div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-theme-main">
+            ${ex.items.map((it) => `<li class="px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-white/5">${it}</li>`).join('')}
+          </ul>
+        </div>`
+      ).join('');
   }
 
   function renderReading() {
@@ -440,17 +551,26 @@ int main() {
     const pane = document.getElementById('study-problems-pane');
     if (!pane || pane.dataset.rendered === '1') return;
     pane.dataset.rendered = '1';
+    const doneSet = getDoneSet();
     const checklist = `
-      <div class="rounded-xl bg-amber-500/10 border border-amber-500/35 p-3 text-xs space-y-1">
-        <div class="font-bold text-amber-400">Checklist cấp tốc trước khi bấm Submit Upcoder:</div>
+      <div class="rounded-xl bg-amber-500/10 border border-amber-500/35 p-3 text-xs space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-amber-400">Checklist cấp tốc trước khi bấm Submit Upcoder:</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[11px] tabular-nums">Đã nắm: ${doneSet.size}/${UPCODER_PROBLEMS.length}</span>
+        </div>
         <div class="text-theme-main leading-relaxed">1) Đổi <code class="text-amber-300">int → long long</code> nếu N ≥ 10⁹ · 2) Nhớ <code class="text-amber-300">cin.ignore()</code> trước <code class="text-amber-300">getline</code> · 3) Không in thừa chữ "Nhap n:" hay dấu cách cuối dòng · 4) Test thử trường hợp biên <code class="text-amber-300">n = 0, n = 1</code>, số âm.</div>
       </div>`;
     pane.innerHTML = checklist + UPCODER_PROBLEMS.map(
-      (p, i) => `
-      <details class="surface-sub rounded-xl p-3.5 space-y-2.5" ${i === 0 ? 'open' : ''}>
+      (p, i) => {
+        const isDone = doneSet.has(p.id);
+        return `
+      <details class="surface-sub rounded-xl p-3.5 space-y-2.5 ${isDone ? 'border-emerald-500/40' : ''}" ${i === 0 ? 'open' : ''}>
         <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs sm:text-sm font-bold text-theme-main">${p.title}</span>
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">${p.level}</span>
+          <span class="text-xs sm:text-sm font-bold text-theme-main">${isDone ? '✓ ' : ''}${p.title}</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.BaobabApp.Study.toggleDone('${p.id}')" class="px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${isDone ? 'bg-emerald-500 text-navy-950' : 'bg-white/10 text-theme-sub hover:text-theme-main'}">${isDone ? 'Đã hiểu' : 'Đánh dấu xong'}</button>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">${p.level}</span>
+          </div>
         </summary>
         <div class="pt-2 space-y-2.5 text-xs">
           <p class="text-theme-main leading-relaxed">${p.desc}</p>
@@ -475,7 +595,8 @@ int main() {
             <pre class="mt-2 text-[11px] text-slate-100 overflow-x-auto leading-relaxed"><code>${escapeCode(p.code)}</code></pre>
           </details>
         </div>
-      </details>`
+      </details>`;
+      }
     ).join('');
   }
 
@@ -599,5 +720,5 @@ int main() {
     close();
   }
 
-  return { open, close, setTab, copySolution, restartQuiz, pickAnswer, nextQuestion, bragQuiz };
+  return { open, close, setTab, toggleDone, copySolution, restartQuiz, pickAnswer, nextQuestion, bragQuiz };
 })();

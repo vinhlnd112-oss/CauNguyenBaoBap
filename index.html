@@ -108,18 +108,26 @@
       </div>
 
       <div class="surface-sub rounded-xl p-1 flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 self-start max-w-full mb-3">
+        <button type="button" onclick="window.BaobabApp.Study.setTab('zero')" data-study-tab="zero" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0">
+          Từ số 0 (Mất gốc)
+        </button>
         <button type="button" onclick="window.BaobabApp.Study.setTab('problems')" data-study-tab="problems" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 transition cursor-pointer shrink-0">
           8 Đề Upcoder + Code AC
+        </button>
+        <button type="button" onclick="window.BaobabApp.Study.setTab('mock')" data-study-tab="mock" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0">
+          5 Đề thi thử (UEC)
         </button>
         <button type="button" onclick="window.BaobabApp.Study.setTab('read')" data-study-tab="read" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0">
           Lý thuyết &amp; Bẫy C++
         </button>
         <button type="button" onclick="window.BaobabApp.Study.setTab('quiz')" data-study-tab="quiz" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0">
-          Quiz trắc nghiệm (10 câu)
+          Quiz (10 câu)
         </button>
       </div>
 
+      <div id="study-zero-pane" class="hidden overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
       <div id="study-problems-pane" class="overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
+      <div id="study-mock-pane" class="hidden overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
       <div id="study-read-pane" class="hidden overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
       <div id="study-quiz-pane" class="hidden overflow-y-auto custom-scroll pr-1 flex-1"></div>
     </div>
