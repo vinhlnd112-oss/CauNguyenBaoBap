@@ -712,7 +712,8 @@ window.BaobabApp.App = (function () {
       'ritual-semicolon': meta.semicolon,
       'ritual-longlong': meta.longlong,
       'ritual-bugsmash': meta.bugsmash,
-      'ritual-ta_bow': meta.ta_bow
+      'ritual-ta_bow': meta.ta_bow,
+      'ritual-ta_sacrifice': meta.ta_sacrifice
     };
     for (const [id, val] of Object.entries(map)) {
       const el = document.getElementById(id);
@@ -741,7 +742,8 @@ window.BaobabApp.App = (function () {
     semicolon: 'Đã cúng 1 dấu ";" — tránh xa Compile Error!',
     longlong: 'Đã hiến tế int lên long long — tạm biệt tràn số!',
     bugsmash: 'BỐP! Đã đập tan 1 con bug WA/TLE!',
-    ta_bow: 'Đã lạy Trợ giảng Nguyễn Khánh Duy 1 lạy — mong anh độ AC 10/10!'
+    ta_bow: 'Đã lạy Trợ giảng Nguyễn Khánh Duy 1 lạy — mong anh độ AC 10/10!',
+    ta_sacrifice: 'Nghi thức hoàn tất! Chú Ba Duy đã lên trời gánh điểm 5.0+ cho cả lớp!'
   };
 
   let bowCombo = 0;
@@ -802,19 +804,65 @@ window.BaobabApp.App = (function () {
     });
   }
 
+  function triggerSacrificeRitual() {
+    // Remove any existing overlay
+    document.getElementById('sacrifice-overlay')?.remove();
+
+    const overlay = document.createElement('div');
+    overlay.id = 'sacrifice-overlay';
+    overlay.className = 'fixed inset-0 z-[70] flex flex-col items-center justify-center bg-black/85 backdrop-blur-md p-4 select-none';
+    overlay.innerHTML = `
+      <div class="relative flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72 mb-4">
+        <div class="ritual-circle absolute inset-0 rounded-full border-4 border-dashed border-rose-500/80 shadow-[0_0_50px_rgba(244,63,94,0.65)]"></div>
+        <div class="ritual-circle absolute inset-5 rounded-full border-2 border-amber-400/90 shadow-[0_0_35px_rgba(250,204,21,0.7)]" style="animation-direction: reverse;"></div>
+        <img src="assets/ta-khanh-duy-3d.jpg" alt="Nghi thức hiến tế Chú Ba Duy" class="ritual-ascend-img w-36 h-36 sm:w-40 sm:h-40 rounded-2xl object-cover border-2 border-amber-300 shadow-2xl relative z-10" />
+      </div>
+      <p id="sacrifice-caption" class="text-base sm:text-xl font-bold text-amber-300 text-center tracking-wide drop-shadow">
+        ĐANG TIẾN HÀNH NGHI THỨC HIẾN TẾ CHÚ BA DUY...
+      </p>
+      <p class="text-xs sm:text-sm text-rose-300 mt-1.5 text-center">
+        Quy đổi toàn bộ Aura Farming thành điểm ≥ 5.0 cho 52.01.CNTT.B
+      </p>
+    `;
+    document.body.appendChild(overlay);
+
+    // Dramatic deep gong + ascending mystic chord
+    Audio.playBronzeBell(196);
+    setTimeout(() => Audio.playBronzeBell(293.66), 350);
+    setTimeout(() => Audio.playChime(523.25), 750);
+    setTimeout(() => Audio.playChime(659.25), 1100);
+    setTimeout(() => Audio.playChime(783.99), 1450);
+
+    setTimeout(() => {
+      const cap = document.getElementById('sacrifice-caption');
+      if (cap) cap.textContent = 'NGHI THỨC THÀNH CÔNG · CẢ LỚP AUTO TRÊN 5.0!';
+      document.body.classList.remove('shake-now');
+      void document.body.offsetWidth;
+      document.body.classList.add('shake-now');
+    }, 1350);
+
+    setTimeout(() => {
+      overlay.remove();
+      sendDanmaku('Vừa hiến tế Chú Ba Duy — Cả lớp 52.01.CNTT.B auto trên 5.0!');
+    }, 2800);
+  }
+
   async function doRitual(type) {
     const idMap = {
       incense: 'ritual-incense',
       semicolon: 'ritual-semicolon',
       longlong: 'ritual-longlong',
       bugsmash: 'ritual-bugsmash',
-      ta_bow: 'ritual-ta_bow'
+      ta_bow: 'ritual-ta_bow',
+      ta_sacrifice: 'ritual-ta_sacrifice'
     };
     const el = document.getElementById(idMap[type]);
     if (el) el.textContent = Number(el.textContent || 0) + 1;
 
     if (type === 'ta_bow') {
       triggerHilariousTaBow();
+    } else if (type === 'ta_sacrifice') {
+      triggerSacrificeRitual();
     } else {
       Audio.playChime(type === 'bugsmash' ? 440 : 740);
       const popTexts = {

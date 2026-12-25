@@ -215,11 +215,18 @@
             </div>
           </div>
 
-          <button type="button" onclick="window.BaobabApp.App.doRitual('ta_bow')" class="w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-500 font-semibold text-xs inline-flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
-            <i class="ph ph-hands-praying text-base"></i>
-            <span>Lạy trợ giảng</span>
-            <span id="ritual-ta_bow" class="px-1.5 py-0.5 rounded bg-amber-500/20 text-xs font-bold">0</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <button type="button" onclick="window.BaobabApp.App.doRitual('ta_bow')" class="flex-1 sm:flex-none min-h-[40px] px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-500 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
+              <i class="ph ph-hands-praying text-base"></i>
+              <span>Lạy trợ giảng</span>
+              <span id="ritual-ta_bow" class="px-1.5 py-0.5 rounded bg-amber-500/20 text-xs font-bold">0</span>
+            </button>
+            <button type="button" onclick="window.BaobabApp.App.doRitual('ta_sacrifice')" class="flex-1 sm:flex-none min-h-[40px] px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/50 text-rose-400 font-bold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
+              <i class="ph ph-fire text-base"></i>
+              <span>Hiến tế lấy 5.0+</span>
+              <span id="ritual-ta_sacrifice" class="px-1.5 py-0.5 rounded bg-rose-500/25 text-xs font-bold">0</span>
+            </button>
+          </div>
         </div>
 
         <!-- 4 Hilarious Live Ritual Buttons -->
