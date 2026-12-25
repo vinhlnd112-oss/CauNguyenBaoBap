@@ -774,11 +774,8 @@ window.BaobabApp.App = (function () {
       taImg.classList.add('ta-ascend');
     }
 
-    // 3. Triumphant temple gong + holy C-major blessing chord
-    Audio.playBronzeBell(261.63);
-    setTimeout(() => Audio.playChime(523.25), 90);
-    setTimeout(() => Audio.playChime(659.25), 180);
-    setTimeout(() => Audio.playChime(783.99), 270);
+    // 3. Superhero Transformation Fanfare!
+    Audio.playHeroFanfare();
 
     // 4. Chaotic shower of 7 hilarious floating blessings
     const blessings = [
@@ -850,12 +847,8 @@ window.BaobabApp.App = (function () {
     `;
     document.body.appendChild(overlay);
 
-    // Dramatic movie gong + ascending tension
-    Audio.playBronzeBell(174.61);
-    setTimeout(() => Audio.playBronzeBell(220), 500);
-    setTimeout(() => Audio.playChime(523.25), 1300);
-    setTimeout(() => Audio.playChime(659.25), 2100);
-    setTimeout(() => Audio.playChime(783.99), 2600);
+    // Full dramatic movie / superhero boss soundtrack
+    Audio.playRitualEpicTheme();
 
     // Scene 2 (1.3s): Chú Ba panics mid-air
     setTimeout(() => {
@@ -963,7 +956,7 @@ window.BaobabApp.App = (function () {
       const pick = outcomes[Math.floor(Math.random() * outcomes.length)];
       if (pick.ok) {
         box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 flex items-center justify-between gap-2';
-        Audio.playChime(783.99);
+        Audio.playHeroFanfare();
       } else {
         box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-500/40 bg-rose-500/15 text-rose-400 flex items-center justify-between gap-2';
         Audio.playChime(311.13);
