@@ -16,7 +16,7 @@ const META_FILE = path.join(DATA_DIR, 'meta.json');
 
 function readMeta() {
   ensureDataFile();
-  const defaults = { examVibes: 0, incense: 0, semicolon: 0, longlong: 0, bugsmash: 0 };
+  const defaults = { examVibes: 0, incense: 0, semicolon: 0, longlong: 0, bugsmash: 0, ta_bow: 0 };
   try {
     if (!fs.existsSync(META_FILE)) return defaults;
     const parsed = JSON.parse(fs.readFileSync(META_FILE, 'utf8'));
@@ -25,7 +25,8 @@ function readMeta() {
       incense: Number(parsed.incense || 0),
       semicolon: Number(parsed.semicolon || 0),
       longlong: Number(parsed.longlong || 0),
-      bugsmash: Number(parsed.bugsmash || 0)
+      bugsmash: Number(parsed.bugsmash || 0),
+      ta_bow: Number(parsed.ta_bow || 0)
     };
   } catch {
     return defaults;
@@ -304,8 +305,8 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, meta);
   }
 
-  // API: POST /api/meta/ritual/:type (Thắp nhang, cúng ;, hiến tế long long, đập bug)
-  const ritualMatch = pathname.match(/^\/api\/meta\/ritual\/(incense|semicolon|longlong|bugsmash)$/);
+  // API: POST /api/meta/ritual/:type (Thắp nhang, cúng ;, hiến tế long long, đập bug, lạy trợ giảng)
+  const ritualMatch = pathname.match(/^\/api\/meta\/ritual\/(incense|semicolon|longlong|bugsmash|ta_bow)$/);
   if (req.method === 'POST' && ritualMatch) {
     const type = ritualMatch[1];
     const meta = readMeta();

@@ -653,7 +653,8 @@ window.BaobabApp.App = (function () {
       'ritual-incense': meta.incense,
       'ritual-semicolon': meta.semicolon,
       'ritual-longlong': meta.longlong,
-      'ritual-bugsmash': meta.bugsmash
+      'ritual-bugsmash': meta.bugsmash,
+      'ritual-ta_bow': meta.ta_bow
     };
     for (const [id, val] of Object.entries(map)) {
       const el = document.getElementById(id);
@@ -680,7 +681,8 @@ window.BaobabApp.App = (function () {
     incense: 'Đã thắp 1 nén nhang cho server Upcoder chạy mượt!',
     semicolon: 'Đã cúng 1 dấu ";" — tránh xa Compile Error!',
     longlong: 'Đã hiến tế int lên long long — tạm biệt tràn số!',
-    bugsmash: 'BỐP! Đã đập tan 1 con bug WA/TLE!'
+    bugsmash: 'BỐP! Đã đập tan 1 con bug WA/TLE!',
+    ta_bow: 'Đã lạy Trợ giảng Nguyễn Khánh Duy 1 lạy — mong anh độ AC 10/10!'
   };
 
   async function doRitual(type) {
@@ -688,7 +690,8 @@ window.BaobabApp.App = (function () {
       incense: 'ritual-incense',
       semicolon: 'ritual-semicolon',
       longlong: 'ritual-longlong',
-      bugsmash: 'ritual-bugsmash'
+      bugsmash: 'ritual-bugsmash',
+      ta_bow: 'ritual-ta_bow'
     };
     const el = document.getElementById(idMap[type]);
     if (el) el.textContent = Number(el.textContent || 0) + 1;

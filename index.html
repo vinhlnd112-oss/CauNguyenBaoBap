@@ -154,6 +154,24 @@
           </div>
         </div>
 
+        <!-- Stylized 3D TA Blessing Card (Nguyễn Khánh Duy) -->
+        <div class="surface-sub rounded-xl p-3 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-amber-500/25">
+          <div class="flex items-center gap-3">
+            <img src="assets/ta-khanh-duy-3d.jpg" alt="Nhân vật 3D Trợ giảng Nguyễn Khánh Duy" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover border border-amber-500/40 shrink-0 shadow-md" />
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-500">Trợ giảng Lập trình cơ bản</p>
+              <h3 class="text-sm sm:text-base font-bold text-theme-main truncate">Nguyễn Khánh Duy</h3>
+              <p class="text-[11px] sm:text-xs text-theme-sub">Xin vía trợ giảng độ test case, mai nộp bài phát nào xanh phát đó.</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="window.BaobabApp.App.doRitual('ta_bow')" class="w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-500 font-semibold text-xs inline-flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
+            <i class="ph ph-hands-praying text-base"></i>
+            <span>Lạy trợ giảng</span>
+            <span id="ritual-ta_bow" class="px-1.5 py-0.5 rounded bg-amber-500/20 text-xs font-bold">0</span>
+          </button>
+        </div>
+
         <!-- 4 Hilarious Live Ritual Buttons -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
           <button type="button" onclick="window.BaobabApp.App.doRitual('incense')" class="surface-sub hover:border-amber-500/50 rounded-xl px-3 py-2.5 text-left flex items-center justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
