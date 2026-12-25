@@ -455,6 +455,7 @@ window.BaobabApp.App = (function () {
           renderWishWall();
           updateStats();
           Audio.playChime(587.33);
+          if (window.BaobabApp.FX) window.BaobabApp.FX.burst(36);
           showToast(
             result.source === 'server'
               ? 'Đã treo đèn lên cây.'
@@ -485,6 +486,26 @@ window.BaobabApp.App = (function () {
         renderWishWall();
       });
     }
+
+    const dmForm = document.getElementById('danmaku-form');
+    const dmInput = document.getElementById('danmaku-input');
+    if (dmForm && dmInput) {
+      dmForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = dmInput.value.trim();
+        if (!val) return;
+        sendDanmaku(val);
+        dmInput.value = '';
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        TreeRenderer.closePopover();
+        if (window.BaobabApp.Fortune) window.BaobabApp.Fortune.close();
+        if (window.BaobabApp.Minigame) window.BaobabApp.Minigame.close();
+      }
+    });
   }
 
   function toggleSort() {
@@ -774,8 +795,9 @@ window.BaobabApp.App = (function () {
       taImg.classList.add('ta-ascend');
     }
 
-    // 3. Superhero Transformation Fanfare!
+    // 3. Superhero Transformation Fanfare + Confetti Burst!
     Audio.playHeroFanfare();
+    if (window.BaobabApp.FX) window.BaobabApp.FX.burst(55);
 
     // 4. Chaotic shower of 7 hilarious floating blessings
     const blessings = [
@@ -877,6 +899,7 @@ window.BaobabApp.App = (function () {
 
       Audio.playBronzeBell(392);
       setTimeout(() => Audio.playChime(1046.5), 120);
+      if (window.BaobabApp.FX) window.BaobabApp.FX.burst(90);
       document.body.classList.remove('shake-now');
       void document.body.offsetWidth;
       document.body.classList.add('shake-now');
@@ -957,6 +980,7 @@ window.BaobabApp.App = (function () {
       if (pick.ok) {
         box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 flex items-center justify-between gap-2';
         Audio.playHeroFanfare();
+        if (window.BaobabApp.FX) window.BaobabApp.FX.burst(48);
       } else {
         box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-500/40 bg-rose-500/15 text-rose-400 flex items-center justify-between gap-2';
         Audio.playChime(311.13);
@@ -1105,6 +1129,7 @@ window.BaobabApp.App = (function () {
 
   function blessSubject(subject, msg) {
     Audio.playHeroFanfare();
+    if (window.BaobabApp.FX) window.BaobabApp.FX.burst(40);
     spawnMemePop(`QUA MÔN ${subject.toUpperCase()}!`);
     showToast(`${subject}: ${msg}`, 'ph-sparkle');
     sendDanmaku(`Xin vía qua môn ${subject}!`);

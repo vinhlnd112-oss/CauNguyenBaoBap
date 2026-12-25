@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Cầu Nguyện Dưới Cây Bao Báp — Lớp 52.01.CNTT.B | HCMUE</title>
   <meta name="description" content="Không gian gửi gắm ước nguyện học tập, qua môn và bình an dưới tán cây Bao Báp dành cho tập thể lớp 52.01.CNTT.B — Trường Đại học Sư phạm TP.HCM (HCMUE)." />
+  <meta property="og:title" content="Cầu Nguyện Dưới Cây Bao Báp — 52.01.CNTT.B | HCMUE" />
+  <meta property="og:description" content="Đàn lễ cầu AC Upcoder, xin vía Chú Ba Duy & treo đèn lồng ước nguyện cho tập thể lớp 52.01.CNTT.B (HCMUE)." />
+  <meta property="og:image" content="https://36-50-134-84.nip.io/assets/baobab-hcmue.jpg" />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
   <!-- Tailwind CSS -->
@@ -48,6 +52,7 @@
 
   <!-- Modular Scripts -->
   <script defer src="js/config.js"></script>
+  <script defer src="js/fx.js"></script>
   <script defer src="js/audio.js"></script>
   <script defer src="js/environment.js"></script>
   <script defer src="js/baobab-art.js"></script>
@@ -306,15 +311,21 @@
 
       <!-- HK1 Exam Gauntlet Schedule (52.01.CNTT.B - 280 ADV) -->
       <section class="surface-card rounded-2xl p-4 sm:p-5 mb-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
-          <div>
-            <h2 class="text-sm sm:text-base font-bold text-theme-main flex items-center gap-2">
-              <i class="ph ph-calendar-check text-amber-500 text-lg"></i>
-              <span>Lộ trình vượt kiếp nạn HK1 · 52.01.CNTT.B (ADV)</span>
-            </h2>
-            <p class="text-[11px] sm:text-xs text-theme-sub">Đã qua ải Triết học Mác – Lênin (22/12) · Bấm từng môn để xin vía &amp; bắn chữ live</p>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-theme-main flex items-center gap-2">
+                <i class="ph ph-calendar-check text-amber-500 text-lg"></i>
+                <span>Lộ trình vượt kiếp nạn HK1 · 52.01.CNTT.B (ADV)</span>
+              </h2>
+              <p class="text-[11px] sm:text-xs text-theme-sub">Đã qua ải Triết học Mác – Lênin (22/12) · Bấm từng môn để xin vía &amp; bắn chữ live</p>
+            </div>
+            <span class="self-start sm:self-auto text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 tabular-nums">
+              Tiến độ: 1 / 6 môn ✓
+            </span>
           </div>
-        </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-700/40 overflow-hidden mb-3.5">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-amber-400" style="width: 17%"></div>
+          </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="exam-gauntlet-grid">
           <button type="button" onclick="window.BaobabApp.App.blessSubject('Cơ sở toán CNTT', 'Ma trận không lú, tích phân không lag — B.111 qua mượt!')" class="surface-sub hover:border-amber-500/55 rounded-xl p-3 text-left transition active:scale-[0.98] cursor-pointer flex flex-col justify-between gap-2">
@@ -492,15 +503,21 @@
           </div>
           </div>
           <!-- Quick Live Danmaku Bar below Tree -->
-          <div class="px-3 py-2.5 bg-navy-950/85 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-semibold text-amber-400 mr-1">Bắn chữ live:</span>
-              <button type="button" onclick="window.BaobabApp.App.sendDanmaku('AC 10/10 XANH LÉT!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">AC 10/10!</button>
-              <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CHÚ BA DUY ĐỘ EM!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Chú Ba độ!</button>
-              <button type="button" onclick="window.BaobabApp.App.sendDanmaku('NHỚ ; VÀ long long!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Nhớ ; &amp; long long</button>
-              <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CỨU EM VỚI BAO BÁP ƠI!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Cứu em với!</button>
+          <div class="px-3 py-2.5 bg-navy-950/85 border-t border-white/10 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-amber-400 mr-1">Bắn chữ live:</span>
+                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('AC 10/10 XANH LÉT!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">AC 10/10!</button>
+                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CHÚ BA DUY ĐỘ EM!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Chú Ba độ!</button>
+                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('NHỚ ; VÀ long long!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Nhớ ; &amp; long long</button>
+                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CỨU EM VỚI BAO BÁP ƠI!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Cứu em với!</button>
+              </div>
+              <button id="danmaku-toggle" type="button" onclick="window.BaobabApp.App.toggleDanmaku()" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">Ẩn chữ bay</button>
             </div>
-            <button id="danmaku-toggle" type="button" onclick="window.BaobabApp.App.toggleDanmaku()" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">Ẩn chữ bay</button>
+            <form id="danmaku-form" class="flex items-center gap-1.5">
+              <input id="danmaku-input" type="text" maxlength="60" placeholder="Tự gõ câu bắn bay ngang cây (Enter để bắn)..." class="flex-1 min-h-[34px] px-3 py-1 rounded-lg text-xs bg-white/10 border border-white/15 text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-400" />
+              <button type="submit" class="shrink-0 min-h-[34px] px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs cursor-pointer">Bắn</button>
+            </form>
           </div>
         </div>
 
