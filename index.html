@@ -187,16 +187,16 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
             <button type="button" onclick="window.BaobabApp.Minigame.open()" class="min-h-[40px] px-3 py-2 rounded-xl theme-pill border border-rose-500/40 text-rose-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
               <i class="ph ph-bug text-base"></i>
               <span>Diệt bug (15s)</span>
             </button>
-            <button id="upcoder-sim-btn" type="button" onclick="window.BaobabApp.App.simulateUpcoder()" class="flex-1 sm:flex-none min-h-[40px] px-3.5 py-2 rounded-xl theme-pill border border-emerald-500/40 text-emerald-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+            <button id="upcoder-sim-btn" type="button" onclick="window.BaobabApp.App.simulateUpcoder()" class="min-h-[40px] px-3.5 py-2 rounded-xl theme-pill border border-emerald-500/40 text-emerald-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
               <i class="ph ph-play-circle text-base"></i>
               <span>Nộp thử Upcoder</span>
             </button>
-            <button type="button" onclick="window.BaobabApp.App.sendExamVibe()" class="flex-1 sm:flex-none min-h-[40px] px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
+            <button type="button" onclick="window.BaobabApp.App.sendExamVibe()" class="col-span-2 sm:col-span-1 min-h-[40px] px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
               <i class="ph ph-hands-praying text-base"></i>
               <span>Xin vía LTCB</span>
               <span id="exam-vibe-count" class="px-1.5 py-0.5 rounded bg-navy-950/15 text-xs font-bold">0</span>
@@ -262,8 +262,8 @@
 
         <!-- HCMUE 280 ADV Meme Ticker -->
         <div class="mt-3 pt-3 border-t border-slate-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <p id="hcmue-meme-line" class="text-xs text-theme-sub italic truncate">
-            "Cây Bao Báp 1993 từ Angola còn sống khỏe ở 280 ADV, huống chi anh em 52.01.CNTT.B trước đề Upcoder."
+          <p id="hcmue-meme-line" class="text-xs text-theme-sub italic leading-relaxed">
+            "Chú Ba sáng ngời ngợi giữa đền · Aura Farming +9999." — Khánh Chi
           </p>
           <button type="button" onclick="window.BaobabApp.App.nextHcmueMeme()" class="self-start sm:self-auto shrink-0 text-[11px] font-semibold text-amber-500 hover:text-amber-400 inline-flex items-center gap-1 cursor-pointer">
             <i class="ph ph-shuffle text-xs"></i>
@@ -333,7 +333,8 @@
       <!-- Main Workspace: Realistic Baobab Scene + Sticky Form -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
         <!-- Left: Interactive Botanical Baobab Scene -->
-        <div class="lg:col-span-7 xl:col-span-8 relative rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-navy-950/40">
+        <div class="lg:col-span-7 xl:col-span-8 rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-navy-950/40">
+          <div class="relative">
           <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/50 text-slate-200 text-[11px] border border-white/10 pointer-events-none">
             Nhấn vào đèn lồng để xem lời ước
           </div>
@@ -405,6 +406,7 @@
                 <span id="pop-likes">0</span>
               </button>
             </div>
+          </div>
           </div>
           <!-- Quick Live Danmaku Bar below Tree -->
           <div class="px-3 py-2.5 bg-navy-950/85 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
@@ -574,7 +576,7 @@
                 <span class="text-xs font-bold text-amber-400">1. Template chuẩn + Fast I/O</span>
                 <button type="button" onclick="window.BaobabApp.App.copySnippet(this)" class="text-[11px] px-2 py-1 rounded-md theme-pill cursor-pointer">Copy</button>
               </div>
-              <pre class="text-[11px] text-slate-200 overflow-x-auto leading-relaxed"><code>#include &lt;bits/stdc++.h&gt;
+              <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>#include &lt;bits/stdc++.h&gt;
 using namespace std;
 int main() {
     ios::sync_with_stdio(false);
@@ -585,10 +587,10 @@ int main() {
 
             <div class="surface-sub rounded-xl p-3.5">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-emerald-400">2. Nhập chuỗi không dính lỗi trôi lệnh</span>
+                <span class="text-xs font-bold text-emerald-500">2. Nhập chuỗi không dính lỗi trôi lệnh</span>
                 <button type="button" onclick="window.BaobabApp.App.copySnippet(this)" class="text-[11px] px-2 py-1 rounded-md theme-pill cursor-pointer">Copy</button>
               </div>
-              <pre class="text-[11px] text-slate-200 overflow-x-auto leading-relaxed"><code>int n; cin &gt;&gt; n;
+              <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>int n; cin &gt;&gt; n;
 cin.ignore(); // Bắt buộc trước getline!
 string s;
 getline(cin, s);</code></pre>
@@ -596,19 +598,19 @@ getline(cin, s);</code></pre>
 
             <div class="surface-sub rounded-xl p-3.5">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-sky-400">3. In số thực làm tròn 2 chữ số</span>
+                <span class="text-xs font-bold text-sky-500">3. In số thực làm tròn 2 chữ số</span>
                 <button type="button" onclick="window.BaobabApp.App.copySnippet(this)" class="text-[11px] px-2 py-1 rounded-md theme-pill cursor-pointer">Copy</button>
               </div>
-              <pre class="text-[11px] text-slate-200 overflow-x-auto leading-relaxed"><code>double ans = 9.567;
+              <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>double ans = 9.567;
 cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; ans &lt;&lt; "\n";</code></pre>
             </div>
 
             <div class="surface-sub rounded-xl p-3.5">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-rose-400">4. Kiểm tra số nguyên tố (long long)</span>
+                <span class="text-xs font-bold text-rose-500">4. Kiểm tra số nguyên tố (long long)</span>
                 <button type="button" onclick="window.BaobabApp.App.copySnippet(this)" class="text-[11px] px-2 py-1 rounded-md theme-pill cursor-pointer">Copy</button>
               </div>
-              <pre class="text-[11px] text-slate-200 overflow-x-auto leading-relaxed"><code>bool isPrime(long long n) {
+              <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>bool isPrime(long long n) {
     if (n &lt; 2) return false;
     for (long long i = 2; i * i &lt;= n; ++i)
         if (n % i == 0) return false;
