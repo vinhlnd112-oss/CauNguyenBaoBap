@@ -532,6 +532,8 @@ window.BaobabApp.App = (function () {
         TreeRenderer.closePopover();
         if (window.BaobabApp.Fortune) window.BaobabApp.Fortune.close();
         if (window.BaobabApp.Minigame) window.BaobabApp.Minigame.close();
+        if (window.BaobabApp.Study) window.BaobabApp.Study.close();
+        if (window.BaobabApp.Chat) window.BaobabApp.Chat.close();
       }
     });
   }
