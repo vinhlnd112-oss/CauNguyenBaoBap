@@ -259,8 +259,8 @@ int main() {
       level: 'TB · Chuỗi',
       title: 'Bài 4: Chuẩn hóa họ tên & Đếm số từ trong chuỗi',
       desc: 'Nhập một dòng họ tên có thể chứa nhiều khoảng trắng thừa và chữ hoa/thường lộn xộn. In ra số từ và chuỗi đã chuẩn hóa.',
-      sampleIn: '   nGuyEn   khAnh   dUy  ',
-      sampleOut: '3\nNguyen Khanh Duy',
+      sampleIn: '   nGuyEn   vAn   aN  ',
+      sampleOut: '3\nNguyen Van An',
       trap: 'Không in dư khoảng trắng ở cuối dòng Output (Upcoder chấm WA nếu thừa dấu cách cuối!).',
       code: `#include <bits/stdc++.h>
 using namespace std;

@@ -101,10 +101,10 @@ window.BaobabApp.Minigame = (function () {
   }
 
   function getRankTitle(pts) {
-    if (pts >= 120) return 'Đệ Tử Chân Truyền Chú Ba Duy';
-    if (pts >= 80) return 'Thánh Fix Bug Upcoder';
+    if (pts >= 120) return 'Thánh Diệt Bug Upcoder';
+    if (pts >= 80) return 'Cao Thủ Fix Bug C++';
     if (pts >= 40) return 'Chiến Thần long long';
-    return 'Nạn Nhân Compile Error (Cần lạy thêm!)';
+    return 'Nạn Nhân Compile Error';
   }
 
   function finish() {

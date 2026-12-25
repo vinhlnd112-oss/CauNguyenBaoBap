@@ -763,8 +763,6 @@ window.BaobabApp.App = (function () {
       'ritual-semicolon': meta.semicolon,
       'ritual-longlong': meta.longlong,
       'ritual-bugsmash': meta.bugsmash,
-      'ritual-ta_bow': meta.ta_bow,
-      'ritual-ta_sacrifice': meta.ta_sacrifice,
       'ritual-bow_huyen': meta.bow_huyen,
       'ritual-bow_huy': meta.bow_huy,
       'ritual-bow_vle_tl': meta.bow_vle_tl,
@@ -796,193 +794,34 @@ window.BaobabApp.App = (function () {
     incense: 'Đã thắp 1 nén nhang cho server Upcoder chạy mượt!',
     semicolon: 'Đã cúng 1 dấu ";" — tránh xa Compile Error!',
     longlong: 'Đã hiến tế int lên long long — tạm biệt tràn số!',
-    bugsmash: 'BỐP! Đã đập tan 1 con bug WA/TLE!',
-    ta_bow: 'Đã lạy Trợ giảng Nguyễn Khánh Duy 1 lạy — mong anh độ AC 10/10!',
-    ta_sacrifice: 'Nghi thức hoàn tất! Chú Ba Duy đã lên trời gánh điểm 5.0+ cho cả lớp!'
+    bugsmash: 'BỐP! Đã đập tan 1 con bug WA/TLE!'
   };
-
-  let bowCombo = 0;
-  let bowComboTimer = null;
-
-  function triggerHilariousTaBow() {
-    bowCombo += 1;
-    clearTimeout(bowComboTimer);
-    bowComboTimer = setTimeout(() => {
-      bowCombo = 0;
-    }, 3500);
-
-    // 1. Holy golden flash overlay
-    const flash = document.createElement('div');
-    flash.className = 'holy-flash-overlay';
-    document.body.appendChild(flash);
-    setTimeout(() => flash.remove(), 900);
-
-    // 2. Screen shake + Chú Ba avatar dramatic zoom-bounce
-    document.body.classList.remove('shake-now');
-    void document.body.offsetWidth;
-    document.body.classList.add('shake-now');
-
-    const taImg = document.querySelector('img[src*="ta-khanh-duy-3d"]');
-    if (taImg) {
-      taImg.classList.remove('ta-ascend');
-      void taImg.offsetWidth;
-      taImg.classList.add('ta-ascend');
-    }
-
-    // 3. Superhero Transformation Fanfare + Confetti Burst!
-    Audio.playHeroFanfare();
-    if (window.BaobabApp.FX) window.BaobabApp.FX.burst(55);
-
-    // 4. Chaotic shower of 7 hilarious floating blessings
-    const blessings = [
-      bowCombo >= 3 ? `LẠY COMBO x${bowCombo} — THÀNH TÂM MAX PING!` : 'LẠY CHÚ BA DUY!',
-      'AURA FARMING +9999!',
-      'AC 10/10 XANH LÉT!',
-      'long long n; CỨU MẠNG!',
-      'CIN.IGNORE() ĐỘ!',
-      '; ; ; KHÔNG LỖI BIÊN DỊCH!',
-      'CHÚ BA SÁNG NGỜI GIỮA ĐỀN!'
-    ];
-    blessings.forEach((txt, idx) => {
-      setTimeout(() => {
-        const pop = document.createElement('div');
-        pop.className = 'meme-float-pop';
-        pop.textContent = txt;
-        pop.style.left = `${14 + Math.random() * 72}%`;
-        pop.style.top = `${22 + Math.random() * 48}%`;
-        pop.style.fontSize = idx === 0 ? '1.25rem' : '0.95rem';
-        document.body.appendChild(pop);
-        setTimeout(() => pop.remove(), 1250);
-      }, idx * 85);
-    });
-  }
-
-  function triggerSacrificeRitual() {
-    document.getElementById('sacrifice-overlay')?.remove();
-
-    const offerings = ['long long', ';', 'cin.ignore()', 'Bò bía', 'Nước mía', 'AC 10/10', '≥ 5.0', 'GPA 4.0'];
-    const orbitHtml = offerings
-      .map((label, i) => {
-        const deg = Math.round((360 / offerings.length) * i);
-        return `<span class="ritual-orbit-item" style="--ang: ${deg}deg; animation-delay: ${i * 80}ms;">${label}</span>`;
-      })
-      .join('');
-
-    const overlay = document.createElement('div');
-    overlay.id = 'sacrifice-overlay';
-    overlay.className = 'fixed inset-0 z-[70] flex flex-col items-center justify-center bg-black/92 backdrop-blur-md p-4 select-none overflow-hidden';
-    overlay.innerHTML = `
-      <div class="cinema-bar-top"></div>
-      <div class="cinema-bar-bottom"></div>
-      <div class="lightning-flash"></div>
-      <div class="ritual-beam"></div>
-
-      <!-- Dramatic Comic Speech Bubble -->
-      <div id="ta-speech-bubble" class="relative z-30 mb-3 px-4 py-2 rounded-2xl bg-white text-navy-950 font-extrabold text-xs sm:text-sm shadow-2xl border-2 border-amber-400 max-w-xs sm:max-w-sm text-center">
-        "Ủa mấy đứa... định làm gì anh vậy?!"
-      </div>
-
-      <div class="relative flex items-center justify-center w-72 h-72 sm:w-80 sm:h-80 mb-3">
-        <div class="ritual-circle absolute inset-0 rounded-full border-4 border-dashed border-rose-500/90 shadow-[0_0_65px_rgba(244,63,94,0.8)]"></div>
-        <div class="ritual-circle absolute inset-4 rounded-full border-2 border-amber-400 shadow-[0_0_45px_rgba(250,204,21,0.85)]" style="animation-direction: reverse;"></div>
-        <div class="ritual-circle absolute inset-10 rounded-full border border-dotted border-pink-400/80"></div>
-        ${orbitHtml}
-        <img src="assets/ta-khanh-duy-3d.jpg" alt="Nghi thức hiến tế Chú Ba Duy" class="ritual-ascend-img w-36 h-36 sm:w-40 sm:h-40 rounded-2xl object-cover border-2 border-amber-300 shadow-2xl relative z-10" />
-        <div id="sacrifice-stamp" class="hidden ritual-stamp absolute z-20 px-5 py-2.5 rounded-2xl bg-emerald-500 text-navy-950 font-black text-xl sm:text-2xl tracking-tight border-4 border-amber-300 shadow-[0_0_45px_rgba(16,185,129,0.95)]">
-          AUTO TRÊN 5.0!
-        </div>
-      </div>
-
-      <!-- Movie Subtitle Style -->
-      <p id="sacrifice-caption" class="relative z-20 text-sm sm:text-lg font-extrabold text-amber-300 text-center tracking-wide drop-shadow px-3">
-        [CẢNH 1] KÍCH HOẠT TRẬN PHÁP HIẾN TẾ 280 AN DƯƠNG VƯƠNG...
-      </p>
-      <p id="sacrifice-sub" class="relative z-20 text-xs sm:text-sm text-rose-300 mt-1 text-center">
-        Xin lỗi Chú Ba Duy, vì tương lai 52.01.CNTT.B không rớt môn!
-      </p>
-    `;
-    document.body.appendChild(overlay);
-
-    // Full dramatic movie / superhero boss soundtrack
-    Audio.playRitualEpicTheme();
-
-    // Scene 2 (1.3s): Chú Ba panics mid-air
-    setTimeout(() => {
-      const bubble = document.getElementById('ta-speech-bubble');
-      const cap = document.getElementById('sacrifice-caption');
-      if (bubble) bubble.textContent = '"KHOAN ĐÃ! ANH CHƯA KỊP CHẤM BÀI MÀ!! CỨU ANH!!"';
-      if (cap) cap.textContent = '[CẢNH 2] CHÚ BA DUY ĐANG BỊ HÚT THẲNG LÊN SERVER UPCODER...';
-      spawnMemePop('TẠM BIỆT CHÚ BA!');
-      spawnMemePop('GÁNH ĐIỂM DÙM EM!');
-    }, 1300);
-
-    // Scene 3 (2.6s): Chú Ba surrenders & grants 5.0+ to the whole class!
-    setTimeout(() => {
-      const bubble = document.getElementById('ta-speech-bubble');
-      const cap = document.getElementById('sacrifice-caption');
-      const sub = document.getElementById('sacrifice-sub');
-      const stamp = document.getElementById('sacrifice-stamp');
-      if (bubble) bubble.textContent = '"THÔI ĐƯỢC RỒI... CHO CẢ LỚP 52.01.CNTT.B TRÊN 5.0 HẾT ĐÓ!!"';
-      if (cap) cap.textContent = '[HỒI KẾT] NGHI THỨC THÀNH CÔNG · CẢ LỚP CHẮC KÈO QUA MÔN!';
-      if (sub) sub.textContent = 'Đã quy đổi 9999 Aura Farming thành điểm ≥ 5.0 trên Upcoder!';
-      if (stamp) stamp.classList.remove('hidden');
-
-      const flash = document.createElement('div');
-      flash.className = 'lightning-flash';
-      overlay.appendChild(flash);
-
-      Audio.playBronzeBell(392);
-      setTimeout(() => Audio.playChime(1046.5), 120);
-      if (window.BaobabApp.FX) window.BaobabApp.FX.burst(90);
-      document.body.classList.remove('shake-now');
-      void document.body.offsetWidth;
-      document.body.classList.add('shake-now');
-    }, 2650);
-
-    setTimeout(() => {
-      overlay.remove();
-      sendDanmaku('Vừa hiến tế Chú Ba Duy thành công — Cả lớp 52.01.CNTT.B auto trên 5.0!');
-    }, 4600);
-  }
 
   async function doRitual(type) {
     const idMap = {
       incense: 'ritual-incense',
       semicolon: 'ritual-semicolon',
       longlong: 'ritual-longlong',
-      bugsmash: 'ritual-bugsmash',
-      ta_bow: 'ritual-ta_bow',
-      ta_sacrifice: 'ritual-ta_sacrifice'
+      bugsmash: 'ritual-bugsmash'
     };
     const el = document.getElementById(idMap[type]);
     if (el) el.textContent = Number(el.textContent || 0) + 1;
 
-    if (type === 'ta_bow') {
-      triggerHilariousTaBow();
-    } else if (type === 'ta_sacrifice') {
-      triggerSacrificeRitual();
-    } else {
-      Audio.playChime(type === 'bugsmash' ? 440 : 740);
-      const popTexts = {
-        incense: 'NAM MÔ UPCODER!',
-        semicolon: '; ; ; NO CE!',
-        longlong: 'long long n;',
-        bugsmash: 'BỐP! DIỆT BUG!'
-      };
-      spawnMemePop(popTexts[type] || '+1 VÍA!');
-      if (type === 'bugsmash') {
-        document.body.classList.remove('shake-now');
-        void document.body.offsetWidth;
-        document.body.classList.add('shake-now');
-      }
+    Audio.playChime(type === 'bugsmash' ? 440 : 740);
+    const popTexts = {
+      incense: 'NAM MÔ UPCODER!',
+      semicolon: '; ; ; NO CE!',
+      longlong: 'long long n;',
+      bugsmash: 'BỐP! DIỆT BUG!'
+    };
+    spawnMemePop(popTexts[type] || '+1 VÍA!');
+    if (type === 'bugsmash') {
+      document.body.classList.remove('shake-now');
+      void document.body.offsetWidth;
+      document.body.classList.add('shake-now');
     }
 
-    showToast(
-      type === 'ta_bow' && bowCombo >= 3
-        ? `Lạy Chú Ba Duy Combo x${bowCombo}! Vía AC 10/10 đã nhập!`
-        : RITUAL_MSGS[type] || 'Đã thực hiện nghi lễ cầu AC!',
-      'ph-sparkle'
-    );
+    showToast(RITUAL_MSGS[type] || 'Đã thực hiện nghi lễ cầu AC!', 'ph-sparkle');
 
     if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
     try {
@@ -1025,8 +864,7 @@ window.BaobabApp.App = (function () {
   }
 
   const HCMUE_MEMES = [
-    '"Chú Ba sáng ngời ngợi giữa đền · Aura Farming +9999." — Khánh Chi',
-    '"Khi cây Bao Báp không còn là nhân vật chính... mà sang Anh Ba Duy." — Lê Nguyễn Đức Vinh',
+    '"Cây Bao Báp 1993 từ Angola còn sống khỏe ở 280 ADV, huống chi anh em 52.01.CNTT.B trước đề Upcoder."',
     '"Vào CNTT tưởng làm hacker màn hình đen chữ xanh, ai ngờ chiều 31/12 ngồi vẽ đồ thị Euler ở B.110."',
     '"Tính định thức ma trận n×n rách cả giấy nháp, cuối cùng sai dấu trừ ở dòng cuối — Cơ sở toán B.111."',
     '"Não quen if-else 0 với 1, học thuộc Pháp luật đại cương dính Memory Leak toàn tập."',
@@ -1160,7 +998,7 @@ window.BaobabApp.App = (function () {
         if (msgEl) {
           if (diffSec > 24 * 3600) msgEl.textContent = 'Còn kịp ôn kỹ, bình tĩnh!';
           else if (diffSec > 2 * 3600) msgEl.textContent = 'Sắp tới giờ G rồi, niệm chú qua môn đi!';
-          else msgEl.textContent = 'Chú Ba Duy & Cây Bao Báp toàn quyền gánh team!';
+          else msgEl.textContent = 'Cây Bao Báp 1993 toàn quyền gánh team!';
         }
       } else {
         if (nameEl) nameEl.textContent = 'Học kỳ 1';

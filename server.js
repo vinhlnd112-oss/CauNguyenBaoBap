@@ -35,7 +35,6 @@ function readMeta() {
   ensureDataFile();
   const defaults = {
     examVibes: 0, incense: 0, semicolon: 0, longlong: 0, bugsmash: 0,
-    ta_bow: 0, ta_sacrifice: 0,
     bow_huyen: 0, bow_huy: 0, bow_vle_tl: 0, bow_vle_pl: 0
   };
   try {
@@ -47,8 +46,6 @@ function readMeta() {
       semicolon: Number(parsed.semicolon || 0),
       longlong: Number(parsed.longlong || 0),
       bugsmash: Number(parsed.bugsmash || 0),
-      ta_bow: Number(parsed.ta_bow || 0),
-      ta_sacrifice: Number(parsed.ta_sacrifice || 0),
       bow_huyen: Number(parsed.bow_huyen || 0),
       bow_huy: Number(parsed.bow_huy || 0),
       bow_vle_tl: Number(parsed.bow_vle_tl || 0),
@@ -348,7 +345,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // API: POST /api/meta/ritual/:type
-  const ritualMatch = pathname.match(/^\/api\/meta\/ritual\/(incense|semicolon|longlong|bugsmash|ta_bow|ta_sacrifice|bow_huyen|bow_huy|bow_vle_tl|bow_vle_pl)$/);
+  const ritualMatch = pathname.match(/^\/api\/meta\/ritual\/(incense|semicolon|longlong|bugsmash|bow_huyen|bow_huy|bow_vle_tl|bow_vle_pl)$/);
   if (req.method === 'POST' && ritualMatch) {
     const type = ritualMatch[1];
     const meta = readMeta();
