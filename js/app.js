@@ -664,6 +664,7 @@ window.BaobabApp.App = (function () {
 
   async function sendExamVibe() {
     Audio.playChime(659.25);
+    spawnMemePop('+1 VÍA AC 10/10!');
     const el = document.getElementById('exam-vibe-count');
     if (el) el.textContent = Number(el.textContent || 0) + 1;
     showToast('Đã nhận vía LTCB — mai lên Upcoder xanh lét 10/10!', 'ph-code');
@@ -696,6 +697,21 @@ window.BaobabApp.App = (function () {
     const el = document.getElementById(idMap[type]);
     if (el) el.textContent = Number(el.textContent || 0) + 1;
     Audio.playChime(type === 'bugsmash' ? 440 : 740);
+
+    const popTexts = {
+      incense: 'NAM MÔ UPCODER!',
+      semicolon: '; ; ; NO CE!',
+      longlong: 'long long n;',
+      bugsmash: 'BỐP! DIỆT BUG!',
+      ta_bow: 'LẠY TRỢ GIẢNG DUY!'
+    };
+    spawnMemePop(popTexts[type] || '+1 VÍA!');
+    if (type === 'bugsmash') {
+      document.body.classList.remove('shake-now');
+      void document.body.offsetWidth;
+      document.body.classList.add('shake-now');
+    }
+
     showToast(RITUAL_MSGS[type] || 'Đã thực hiện nghi lễ cầu AC!', 'ph-sparkle');
 
     if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
@@ -756,6 +772,30 @@ window.BaobabApp.App = (function () {
     Audio.playChime(620);
   }
 
+  function spawnMemePop(text) {
+    const pop = document.createElement('div');
+    pop.className = 'meme-float-pop';
+    pop.textContent = text;
+    pop.style.left = `${30 + Math.random() * 40}%`;
+    pop.style.top = `${35 + Math.random() * 25}%`;
+    document.body.appendChild(pop);
+    setTimeout(() => pop.remove(), 1200);
+  }
+
+  function toggleBuaMode() {
+    const active = document.body.classList.toggle('bua-mode');
+    const label = document.getElementById('bua-label');
+    if (label) label.textContent = active ? 'Chế độ Bựa: BẬT' : 'Chế độ Bựa: Tắt';
+    spawnMemePop(active ? 'BỰA MAX PING!' : 'VỀ BÌNH THƯỜNG');
+    Audio.playChime(active ? 880 : 523.25);
+  }
+
+  function triggerLegend(name, buff) {
+    spawnMemePop(buff);
+    Audio.playChime(740);
+    showToast(`${name}: ${buff}`, 'ph-sparkle');
+  }
+
   return {
     init,
     loadWishes,
@@ -768,6 +808,8 @@ window.BaobabApp.App = (function () {
     doRitual,
     simulateUpcoder,
     nextHcmueMeme,
+    toggleBuaMode,
+    triggerLegend,
     ringBell,
     quickFill,
     focusWishForm
