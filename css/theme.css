@@ -13,12 +13,12 @@
   --campus-fill: #0a1221;
   --campus-window: rgba(234, 179, 8, 0.52);
 
-  /* Tactile matte surfaces instead of glassmorphism everywhere */
-  --surface-card: rgba(12, 19, 34, 0.90);
-  --surface-sub: rgba(18, 27, 46, 0.72);
-  --surface-floating: rgba(13, 21, 38, 0.92);
-  --surface-border: rgba(148, 163, 184, 0.16);
-  --surface-shadow: 0 16px 36px -14px rgba(2, 6, 23, 0.65);
+  /* Clean grounded neutral surfaces (Zero AI slop) */
+  --surface-card: #11151f;
+  --surface-sub: #171c28;
+  --surface-floating: rgba(17, 21, 31, 0.96);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --surface-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 
   --text-main: #f1f5f9;
   --text-sub: #94a3b8;
