@@ -281,7 +281,7 @@ window.BaobabApp.App = (function () {
           : 'theme-pill text-theme-sub hover:text-amber-500 border border-transparent';
 
         return `
-          <article class="rounded-xl p-4 surface-sub hover:border-amber-500/40 transition-colors flex flex-col justify-between gap-3" style="border-left: 3px solid ${palette.accentBorder}">
+          <article class="rounded-xl p-4 min-h-[144px] h-full surface-sub hover:border-amber-500/40 transition-colors flex flex-col justify-between gap-3" style="border-left: 3px solid ${palette.accentBorder}">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${palette.badge}">${escapeHtml(wish.category || 'Khác')}</span>
