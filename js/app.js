@@ -13,6 +13,7 @@ window.BaobabApp.App = (function () {
   let currentFilter = 'Tất cả';
   let searchQuery = '';
   let sortMode = 'newest'; // 'newest' | 'popular'
+  let leaderboardTab = 'wishes'; // 'wishes' | 'authors'
   let isLoading = true;
   let toastTimer = null;
 
@@ -38,6 +39,7 @@ window.BaobabApp.App = (function () {
     if (source === 'server' && Array.isArray(fetched)) {
       wishes = fetched;
       TreeRenderer.renderTreeWishes(wishes, handleOpenPopover);
+      renderLeaderboard();
       renderWishWall();
       updateStats();
     }
@@ -52,6 +54,7 @@ window.BaobabApp.App = (function () {
     isLoading = false;
 
     TreeRenderer.renderTreeWishes(wishes, handleOpenPopover);
+    renderLeaderboard();
     renderWishWall();
     updateStats();
 
@@ -195,6 +198,7 @@ window.BaobabApp.App = (function () {
 
     wish.likes = Number(wish.likes || 0) + 1;
     updateStats();
+    renderLeaderboard();
     renderWishWall();
 
     if (fromPopover) {
@@ -317,6 +321,7 @@ window.BaobabApp.App = (function () {
           const savedWish = result.wish || newWish;
           wishes.unshift(savedWish);
           TreeRenderer.renderTreeWishes(wishes, handleOpenPopover, savedWish.id);
+          renderLeaderboard();
           renderWishWall();
           updateStats();
           Audio.playChime(587.33);
@@ -462,11 +467,107 @@ window.BaobabApp.App = (function () {
       .replace(/'/g, '&#39;');
   }
 
+  function setLeaderboardTab(tab) {
+    leaderboardTab = tab === 'authors' ? 'authors' : 'wishes';
+    document.querySelectorAll('[data-lb-tab]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-lb-tab') === leaderboardTab;
+      if (isMatch) {
+        btn.className = 'lb-tab active min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-navy-950 transition cursor-pointer';
+      } else {
+        btn.className = 'lb-tab min-h-[34px] px-3 py-1 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer';
+      }
+    });
+    renderLeaderboard();
+  }
+
+  function renderLeaderboard() {
+    const list = document.getElementById('leaderboard-list');
+    if (!list) return;
+
+    if (wishes.length === 0) {
+      list.innerHTML = `<p class="text-xs text-theme-sub py-4 text-center">Chưa có dữ liệu xếp hạng. Hãy gửi lời ước đầu tiên để mở bảng nhé.</p>`;
+      return;
+    }
+
+    const rankBadge = (idx) => {
+      if (idx === 0) return 'bg-amber-500/20 text-amber-400 border-amber-500/40';
+      if (idx === 1) return 'bg-slate-300/15 text-slate-300 border-slate-400/35';
+      if (idx === 2) return 'bg-orange-500/15 text-orange-400 border-orange-500/35';
+      return 'bg-white/5 text-theme-sub border-slate-500/20';
+    };
+
+    if (leaderboardTab === 'wishes') {
+      const topWishes = [...wishes]
+        .sort((a, b) => Number(b.likes || 0) - Number(a.likes || 0))
+        .slice(0, 5);
+
+      list.innerHTML = topWishes
+        .map(
+          (w, i) => `
+          <div class="surface-sub rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 tabular-nums ${rankBadge(i)}">#${i + 1}</span>
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm font-medium text-theme-main truncate">"${escapeHtml(w.text)}"</p>
+                <p class="text-[11px] text-theme-sub truncate">${escapeHtml(w.author || 'Ẩn danh')} · ${escapeHtml(w.category || 'Khác')}</p>
+              </div>
+            </div>
+            <button type="button" onclick="window.BaobabApp.App.sendVibe('${escapeHtml(w.id)}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-500 text-xs font-semibold inline-flex items-center gap-1 transition active:scale-95 cursor-pointer tabular-nums" title="Tiếp thêm vía">
+              <i class="ph ph-sparkle text-xs"></i>
+              <span>${Number(w.likes || 0)}</span>
+            </button>
+          </div>`
+        )
+        .join('');
+      return;
+    }
+
+    // Tab: Top authors (excluding Ẩn danh)
+    const authorMap = new Map();
+    wishes.forEach((w) => {
+      const name = String(w.author || '').trim();
+      if (!name || name.toLowerCase() === 'ẩn danh') return;
+      const entry = authorMap.get(name) || { name, count: 0, likes: 0 };
+      entry.count += 1;
+      entry.likes += Number(w.likes || 0);
+      authorMap.set(name, entry);
+    });
+
+    const topAuthors = [...authorMap.values()]
+      .sort((a, b) => b.count - a.count || b.likes - a.likes)
+      .slice(0, 5);
+
+    if (topAuthors.length === 0) {
+      list.innerHTML = `<p class="text-xs text-theme-sub py-4 text-center">Hiện tại các lời ước đều đang để ẩn danh. Nhập tên khi gửi để lên bảng xếp hạng nhé.</p>`;
+      return;
+    }
+
+    list.innerHTML = topAuthors
+      .map(
+        (a, i) => `
+        <div class="surface-sub rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 tabular-nums ${rankBadge(i)}">#${i + 1}</span>
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-semibold text-theme-main truncate">${escapeHtml(a.name)}</p>
+              <p class="text-[11px] text-theme-sub">${a.count} lời ước đã treo</p>
+            </div>
+          </div>
+          <span class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/12 text-amber-500 text-xs font-medium inline-flex items-center gap-1 tabular-nums">
+            <i class="ph ph-sparkle text-xs"></i>
+            <span>${a.likes} vía</span>
+          </span>
+        </div>`
+      )
+      .join('');
+  }
+
   return {
     init,
     loadWishes,
     setFilter,
     toggleSort,
+    setLeaderboardTab,
     exportWishCard,
     sendVibe,
     ringBell,

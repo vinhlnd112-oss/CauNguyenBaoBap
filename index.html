@@ -310,6 +310,32 @@
         </div>
       </div>
 
+      <!-- Prayer Leaderboard (BXH Cầu Nguyện) -->
+      <section id="leaderboard-section" class="mt-6 sm:mt-8 surface-card rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-semibold text-theme-main flex items-center gap-2">
+              <i class="ph ph-trophy text-amber-500 text-xl"></i>
+              <span>Bảng xếp hạng cầu nguyện</span>
+            </h2>
+            <p class="text-xs text-theme-sub mt-0.5">
+              Top lời ước nhận nhiều vía và thành viên chăm gửi lời chúc nhất lớp.
+            </p>
+          </div>
+
+          <div class="surface-sub rounded-xl p-1 inline-flex items-center gap-1 self-start sm:self-auto" role="tablist" aria-label="Chọn bảng xếp hạng">
+            <button type="button" onclick="window.BaobabApp.App.setLeaderboardTab('wishes')" data-lb-tab="wishes" class="lb-tab active min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-navy-950 transition cursor-pointer">
+              Nhiều vía nhất
+            </button>
+            <button type="button" onclick="window.BaobabApp.App.setLeaderboardTab('authors')" data-lb-tab="authors" class="lb-tab min-h-[34px] px-3 py-1 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer">
+              Chăm cầu nguyện
+            </button>
+          </div>
+        </div>
+
+        <div id="leaderboard-list" class="space-y-2"></div>
+      </section>
+
       <!-- Wish Wall Section -->
       <section class="mt-6 sm:mt-8 surface-card rounded-2xl p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 mb-4">
