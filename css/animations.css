@@ -213,6 +213,32 @@ body.bua-mode h1 {
   animation: auraFarm 2.2s ease-in-out infinite;
 }
 
+@keyframes holyFlash {
+  0% { opacity: 0; }
+  25% { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+@keyframes taAscend {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.28) rotate(-6deg); }
+  65% { transform: scale(1.18) rotate(6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.holy-flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(250, 204, 21, 0.7) 0%, rgba(245, 158, 11, 0.25) 45%, transparent 75%);
+  animation: holyFlash 0.85s ease-out forwards;
+}
+
+.ta-ascend {
+  animation: taAscend 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .canopy-sway,
   .canopy-sway-alt,

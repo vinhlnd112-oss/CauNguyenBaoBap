@@ -686,6 +686,64 @@ window.BaobabApp.App = (function () {
     ta_bow: 'Đã lạy Trợ giảng Nguyễn Khánh Duy 1 lạy — mong anh độ AC 10/10!'
   };
 
+  let bowCombo = 0;
+  let bowComboTimer = null;
+
+  function triggerHilariousTaBow() {
+    bowCombo += 1;
+    clearTimeout(bowComboTimer);
+    bowComboTimer = setTimeout(() => {
+      bowCombo = 0;
+    }, 3500);
+
+    // 1. Holy golden flash overlay
+    const flash = document.createElement('div');
+    flash.className = 'holy-flash-overlay';
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 900);
+
+    // 2. Screen shake + Chú Ba avatar dramatic zoom-bounce
+    document.body.classList.remove('shake-now');
+    void document.body.offsetWidth;
+    document.body.classList.add('shake-now');
+
+    const taImg = document.querySelector('img[src*="ta-khanh-duy-3d"]');
+    if (taImg) {
+      taImg.classList.remove('ta-ascend');
+      void taImg.offsetWidth;
+      taImg.classList.add('ta-ascend');
+    }
+
+    // 3. Triumphant temple gong + holy C-major blessing chord
+    Audio.playBronzeBell(261.63);
+    setTimeout(() => Audio.playChime(523.25), 90);
+    setTimeout(() => Audio.playChime(659.25), 180);
+    setTimeout(() => Audio.playChime(783.99), 270);
+
+    // 4. Chaotic shower of 7 hilarious floating blessings
+    const blessings = [
+      bowCombo >= 3 ? `LẠY COMBO x${bowCombo} — THÀNH TÂM MAX PING!` : 'LẠY CHÚ BA DUY!',
+      'AURA FARMING +9999!',
+      'AC 10/10 XANH LÉT!',
+      'long long n; CỨU MẠNG!',
+      'CIN.IGNORE() ĐỘ!',
+      '; ; ; KHÔNG LỖI BIÊN DỊCH!',
+      'CHÚ BA SÁNG NGỜI GIỮA ĐỀN!'
+    ];
+    blessings.forEach((txt, idx) => {
+      setTimeout(() => {
+        const pop = document.createElement('div');
+        pop.className = 'meme-float-pop';
+        pop.textContent = txt;
+        pop.style.left = `${14 + Math.random() * 72}%`;
+        pop.style.top = `${22 + Math.random() * 48}%`;
+        pop.style.fontSize = idx === 0 ? '1.25rem' : '0.95rem';
+        document.body.appendChild(pop);
+        setTimeout(() => pop.remove(), 1250);
+      }, idx * 85);
+    });
+  }
+
   async function doRitual(type) {
     const idMap = {
       incense: 'ritual-incense',
@@ -696,23 +754,31 @@ window.BaobabApp.App = (function () {
     };
     const el = document.getElementById(idMap[type]);
     if (el) el.textContent = Number(el.textContent || 0) + 1;
-    Audio.playChime(type === 'bugsmash' ? 440 : 740);
 
-    const popTexts = {
-      incense: 'NAM MÔ UPCODER!',
-      semicolon: '; ; ; NO CE!',
-      longlong: 'long long n;',
-      bugsmash: 'BỐP! DIỆT BUG!',
-      ta_bow: 'LẠY TRỢ GIẢNG DUY!'
-    };
-    spawnMemePop(popTexts[type] || '+1 VÍA!');
-    if (type === 'bugsmash') {
-      document.body.classList.remove('shake-now');
-      void document.body.offsetWidth;
-      document.body.classList.add('shake-now');
+    if (type === 'ta_bow') {
+      triggerHilariousTaBow();
+    } else {
+      Audio.playChime(type === 'bugsmash' ? 440 : 740);
+      const popTexts = {
+        incense: 'NAM MÔ UPCODER!',
+        semicolon: '; ; ; NO CE!',
+        longlong: 'long long n;',
+        bugsmash: 'BỐP! DIỆT BUG!'
+      };
+      spawnMemePop(popTexts[type] || '+1 VÍA!');
+      if (type === 'bugsmash') {
+        document.body.classList.remove('shake-now');
+        void document.body.offsetWidth;
+        document.body.classList.add('shake-now');
+      }
     }
 
-    showToast(RITUAL_MSGS[type] || 'Đã thực hiện nghi lễ cầu AC!', 'ph-sparkle');
+    showToast(
+      type === 'ta_bow' && bowCombo >= 3
+        ? `Lạy Chú Ba Duy Combo x${bowCombo}! Vía AC 10/10 đã nhập!`
+        : RITUAL_MSGS[type] || 'Đã thực hiện nghi lễ cầu AC!',
+      'ph-sparkle'
+    );
 
     if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
     try {
