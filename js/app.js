@@ -25,6 +25,7 @@ window.BaobabApp.App = (function () {
     }
     bindEvents();
     loadWishes(false);
+    loadExamMeta();
     connectLiveStream();
 
     // Fallback sync every 45s while tab is visible
@@ -57,7 +58,15 @@ window.BaobabApp.App = (function () {
           renderWishWall();
           updateStats();
           showToast(`${incoming.author || 'Ai đó'} vừa treo một chiếc đèn mới.`, 'ph-lamp');
+          es.addEventListener('exam_vibe', (e) => {
+        try {
+          const meta = JSON.parse(e.data);
+          updateExamVibeDisplay(meta.examVibes);
         } catch {
+          // Ignore malformed event
+        }
+      });
+    } catch {
           // Ignore malformed event
         }
       });
@@ -72,6 +81,22 @@ window.BaobabApp.App = (function () {
           updateStats();
           renderLeaderboard();
           renderWishWall();
+          es.addEventListener('exam_vibe', (e) => {
+        try {
+          const meta = JSON.parse(e.data);
+          updateExamVibeDisplay(meta.examVibes);
+        } catch {
+          // Ignore malformed event
+        }
+      });
+    } catch {
+          // Ignore malformed event
+        }
+      });
+      es.addEventListener('exam_vibe', (e) => {
+        try {
+          const meta = JSON.parse(e.data);
+          updateExamVibeDisplay(meta.examVibes);
         } catch {
           // Ignore malformed event
         }
@@ -609,6 +634,41 @@ window.BaobabApp.App = (function () {
       .join('');
   }
 
+  async function loadExamMeta() {
+    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+    try {
+      const res = await fetch('/api/meta', { cache: 'no-store' });
+      if (!res.ok) return;
+      const meta = await res.json();
+      updateExamVibeDisplay(meta.examVibes);
+    } catch {
+      // Ignore offline errors
+    }
+  }
+
+  function updateExamVibeDisplay(val) {
+    const el = document.getElementById('exam-vibe-count');
+    if (el) el.textContent = Number(val || 0);
+  }
+
+  async function sendExamVibe() {
+    Audio.playChime(659.25);
+    const el = document.getElementById('exam-vibe-count');
+    if (el) el.textContent = Number(el.textContent || 0) + 1;
+    showToast('Đã nhận vía thi Lập trình cơ bản — mai làm bài thật mượt nhé.', 'ph-code');
+
+    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+    try {
+      const res = await fetch('/api/meta/vibe', { method: 'POST' });
+      if (res.ok) {
+        const meta = await res.json();
+        updateExamVibeDisplay(meta.examVibes);
+      }
+    } catch {
+      // Ignore offline errors
+    }
+  }
+
   return {
     init,
     loadWishes,
@@ -617,6 +677,7 @@ window.BaobabApp.App = (function () {
     setLeaderboardTab,
     exportWishCard,
     sendVibe,
+    sendExamVibe,
     ringBell,
     quickFill,
     focusWishForm

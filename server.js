@@ -12,6 +12,23 @@ const ROOT_DIR = __dirname;
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'wishes.json');
 const BACKUP_FILE = path.join(DATA_DIR, 'wishes.backup.json');
+const META_FILE = path.join(DATA_DIR, 'meta.json');
+
+function readMeta() {
+  ensureDataFile();
+  try {
+    if (!fs.existsSync(META_FILE)) return { examVibes: 0 };
+    const parsed = JSON.parse(fs.readFileSync(META_FILE, 'utf8'));
+    return { examVibes: Number(parsed.examVibes || 0) };
+  } catch {
+    return { examVibes: 0 };
+  }
+}
+
+function writeMeta(meta) {
+  ensureDataFile();
+  fs.writeFileSync(META_FILE, JSON.stringify(meta, null, 2), 'utf8');
+}
 
 // Connected SSE clients for instant live updates
 const sseClients = new Set();
@@ -264,6 +281,20 @@ const server = http.createServer(async (req, res) => {
     writeWishes(wishes);
     broadcastEvent('wish_liked', { id: wish.id, likes: wish.likes });
     return sendJson(res, 200, wish);
+  }
+
+  // API: GET /api/meta
+  if (req.method === 'GET' && pathname === '/api/meta') {
+    return sendJson(res, 200, readMeta());
+  }
+
+  // API: POST /api/meta/vibe (Xin vía thi Lập trình cơ bản)
+  if (req.method === 'POST' && pathname === '/api/meta/vibe') {
+    const meta = readMeta();
+    meta.examVibes += 1;
+    writeMeta(meta);
+    broadcastEvent('exam_vibe', meta);
+    return sendJson(res, 200, meta);
   }
 
   // API: GET /api/health

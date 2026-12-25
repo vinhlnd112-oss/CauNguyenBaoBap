@@ -5,6 +5,10 @@ window.BaobabApp = window.BaobabApp || {};
 
 window.BaobabApp.Fortune = (function () {
   const FORTUNES = [
+    { title: 'Đại Cát · AC 100% Test Case', text: 'Bài thi Lập trình cơ bản ngày mai nộp phát ăn trọn test case, không dính WA hay TLE.' },
+    { title: 'Thượng Cát · Không Quên Chấm Phẩy', text: 'Gõ code mạch lạc, không thiếu dấu chấm phẩy, không sai kiểu dữ liệu int/long long.' },
+    { title: 'Đại Cát · Vòng Lặp Dừng Đúng Lúc', text: 'Mọi vòng for, while đều chạy đúng biên, không bị tràn mảng hay lặp vô hạn.' },
+    { title: 'Thượng Cát · Đệ Quy Êm Ái', text: 'Hàm gọi gọn gàng, điều kiện dừng rõ ràng, test biên nào cũng qua nhẹ nhàng.' },
     { title: 'Đại Cát · Code Xanh', text: 'Bài thực hành sắp tới chạy mượt ngay lần biên dịch đầu tiên, không dính bug ẩn.' },
     { title: 'Thượng Cát · Trúng Tủ', text: 'Đề thi cuối kỳ rơi đúng phần bạn vừa ôn kỹ tối hôm trước.' },
     { title: 'Trung Cát · Nhớ Backup', text: 'Vận may đang lên, nhưng nhớ Ctrl+S và push code lên GitHub trước giờ nộp bài.' },
