@@ -16,12 +16,19 @@ const META_FILE = path.join(DATA_DIR, 'meta.json');
 
 function readMeta() {
   ensureDataFile();
+  const defaults = { examVibes: 0, incense: 0, semicolon: 0, longlong: 0, bugsmash: 0 };
   try {
-    if (!fs.existsSync(META_FILE)) return { examVibes: 0 };
+    if (!fs.existsSync(META_FILE)) return defaults;
     const parsed = JSON.parse(fs.readFileSync(META_FILE, 'utf8'));
-    return { examVibes: Number(parsed.examVibes || 0) };
+    return {
+      examVibes: Number(parsed.examVibes || 0),
+      incense: Number(parsed.incense || 0),
+      semicolon: Number(parsed.semicolon || 0),
+      longlong: Number(parsed.longlong || 0),
+      bugsmash: Number(parsed.bugsmash || 0)
+    };
   } catch {
-    return { examVibes: 0 };
+    return defaults;
   }
 }
 
@@ -292,6 +299,17 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && pathname === '/api/meta/vibe') {
     const meta = readMeta();
     meta.examVibes += 1;
+    writeMeta(meta);
+    broadcastEvent('exam_vibe', meta);
+    return sendJson(res, 200, meta);
+  }
+
+  // API: POST /api/meta/ritual/:type (Thắp nhang, cúng ;, hiến tế long long, đập bug)
+  const ritualMatch = pathname.match(/^\/api\/meta\/ritual\/(incense|semicolon|longlong|bugsmash)$/);
+  if (req.method === 'POST' && ritualMatch) {
+    const type = ritualMatch[1];
+    const meta = readMeta();
+    meta[type] = Number(meta[type] || 0) + 1;
     writeMeta(meta);
     broadcastEvent('exam_vibe', meta);
     return sendJson(res, 200, meta);

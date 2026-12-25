@@ -5,10 +5,14 @@ window.BaobabApp = window.BaobabApp || {};
 
 window.BaobabApp.Fortune = (function () {
   const FORTUNES = [
-    { title: 'Đại Cát · AC 100% Test Case', text: 'Bài thi Lập trình cơ bản ngày mai nộp phát ăn trọn test case, không dính WA hay TLE.' },
-    { title: 'Thượng Cát · Không Quên Chấm Phẩy', text: 'Gõ code mạch lạc, không thiếu dấu chấm phẩy, không sai kiểu dữ liệu int/long long.' },
-    { title: 'Đại Cát · Vòng Lặp Dừng Đúng Lúc', text: 'Mọi vòng for, while đều chạy đúng biên, không bị tràn mảng hay lặp vô hạn.' },
-    { title: 'Thượng Cát · Đệ Quy Êm Ái', text: 'Hàm gọi gọn gàng, điều kiện dừng rõ ràng, test biên nào cũng qua nhẹ nhàng.' },
+    { title: 'Đại Cát · Xanh Nguyên Cây Upcoder', text: 'Nộp bài phát ăn 10/10 test case, đứng dậy sớm nhất phòng thi trong ánh mắt ngưỡng mộ của cả lớp.' },
+    { title: 'Thượng Cát · Thần Chấm Phẩy Độ', text: 'Gõ 200 dòng C++ không thiếu một dấu ";", bấm F11 compile phát ăn ngay không một dòng lỗi đỏ.' },
+    { title: 'Cảnh Báo Bựa · Nhớ cin.ignore()', text: 'Mai có bài chuỗi mà quên cin.ignore() trước getline() là WA khóc không ra tiếng đâu nhé!' },
+    { title: 'Đại Cát · long long Cứu Mạng', text: 'Nhờ đổi int sang long long phút chót, bạn thoát nạn tràn số ở test ẩn 10/10 ngoạn mục.' },
+    { title: 'Thượng Cát · Vòng Lặp Biết Điểm Dừng', text: 'Mọi vòng for, while đều chạy đúng biên, Upcoder không bao giờ dám báo TLE.' },
+    { title: 'Quẻ Cực Phẩm · Trúng Tủ Mảng 2 Chiều', text: 'Đề thi rơi đúng bài ma trận bạn vừa code nháp tối qua, gõ như cái máy.' },
+    { title: 'Tiểu Cát · Né Xa Runtime Error', text: 'Khai báo mảng dư thêm 5 phần tử cho chắc ăn, tuyệt đối không chia cho 0.' },
+    { title: 'Đại Cát · Server Upcoder Êm Ru', text: 'Ngày mai Upcoder chạy mượt như lụa, không quay vòng vòng lúc còn 2 phút cuối giờ.' },
     { title: 'Đại Cát · Code Xanh', text: 'Bài thực hành sắp tới chạy mượt ngay lần biên dịch đầu tiên, không dính bug ẩn.' },
     { title: 'Thượng Cát · Trúng Tủ', text: 'Đề thi cuối kỳ rơi đúng phần bạn vừa ôn kỹ tối hôm trước.' },
     { title: 'Trung Cát · Nhớ Backup', text: 'Vận may đang lên, nhưng nhớ Ctrl+S và push code lên GitHub trước giờ nộp bài.' },

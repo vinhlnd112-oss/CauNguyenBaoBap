@@ -61,7 +61,7 @@ window.BaobabApp.App = (function () {
           es.addEventListener('exam_vibe', (e) => {
         try {
           const meta = JSON.parse(e.data);
-          updateExamVibeDisplay(meta.examVibes);
+          updateExamMetaDisplay(meta);
         } catch {
           // Ignore malformed event
         }
@@ -84,7 +84,7 @@ window.BaobabApp.App = (function () {
           es.addEventListener('exam_vibe', (e) => {
         try {
           const meta = JSON.parse(e.data);
-          updateExamVibeDisplay(meta.examVibes);
+          updateExamMetaDisplay(meta);
         } catch {
           // Ignore malformed event
         }
@@ -96,7 +96,7 @@ window.BaobabApp.App = (function () {
       es.addEventListener('exam_vibe', (e) => {
         try {
           const meta = JSON.parse(e.data);
-          updateExamVibeDisplay(meta.examVibes);
+          updateExamMetaDisplay(meta);
         } catch {
           // Ignore malformed event
         }
@@ -640,33 +640,98 @@ window.BaobabApp.App = (function () {
       const res = await fetch('/api/meta', { cache: 'no-store' });
       if (!res.ok) return;
       const meta = await res.json();
-      updateExamVibeDisplay(meta.examVibes);
+      updateExamMetaDisplay(meta);
     } catch {
       // Ignore offline errors
     }
   }
 
-  function updateExamVibeDisplay(val) {
-    const el = document.getElementById('exam-vibe-count');
-    if (el) el.textContent = Number(val || 0);
+  function updateExamMetaDisplay(meta) {
+    if (!meta) return;
+    const map = {
+      'exam-vibe-count': meta.examVibes,
+      'ritual-incense': meta.incense,
+      'ritual-semicolon': meta.semicolon,
+      'ritual-longlong': meta.longlong,
+      'ritual-bugsmash': meta.bugsmash
+    };
+    for (const [id, val] of Object.entries(map)) {
+      const el = document.getElementById(id);
+      if (el && val !== undefined) el.textContent = Number(val || 0);
+    }
   }
 
   async function sendExamVibe() {
     Audio.playChime(659.25);
     const el = document.getElementById('exam-vibe-count');
     if (el) el.textContent = Number(el.textContent || 0) + 1;
-    showToast('Đã nhận vía thi Lập trình cơ bản — mai làm bài thật mượt nhé.', 'ph-code');
+    showToast('Đã nhận vía LTCB — mai lên Upcoder xanh lét 10/10!', 'ph-code');
 
     if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
     try {
       const res = await fetch('/api/meta/vibe', { method: 'POST' });
-      if (res.ok) {
-        const meta = await res.json();
-        updateExamVibeDisplay(meta.examVibes);
-      }
+      if (res.ok) updateExamMetaDisplay(await res.json());
     } catch {
       // Ignore offline errors
     }
+  }
+
+  const RITUAL_MSGS = {
+    incense: 'Đã thắp 1 nén nhang cho server Upcoder chạy mượt!',
+    semicolon: 'Đã cúng 1 dấu ";" — tránh xa Compile Error!',
+    longlong: 'Đã hiến tế int lên long long — tạm biệt tràn số!',
+    bugsmash: 'BỐP! Đã đập tan 1 con bug WA/TLE!'
+  };
+
+  async function doRitual(type) {
+    const idMap = {
+      incense: 'ritual-incense',
+      semicolon: 'ritual-semicolon',
+      longlong: 'ritual-longlong',
+      bugsmash: 'ritual-bugsmash'
+    };
+    const el = document.getElementById(idMap[type]);
+    if (el) el.textContent = Number(el.textContent || 0) + 1;
+    Audio.playChime(type === 'bugsmash' ? 440 : 740);
+    showToast(RITUAL_MSGS[type] || 'Đã thực hiện nghi lễ cầu AC!', 'ph-sparkle');
+
+    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+    try {
+      const res = await fetch(`/api/meta/ritual/${type}`, { method: 'POST' });
+      if (res.ok) updateExamMetaDisplay(await res.json());
+    } catch {
+      // Ignore offline errors
+    }
+  }
+
+  function simulateUpcoder() {
+    const box = document.getElementById('upcoder-verdict');
+    const btn = document.getElementById('upcoder-sim-btn');
+    if (!box || !btn) return;
+
+    btn.disabled = true;
+    box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-medium border border-amber-500/40 bg-amber-500/10 text-amber-400 flex items-center justify-between gap-2';
+    box.innerHTML = '<span>Đang chấm trên Upcoder... Test 1/10 → 6/10 → 10/10...</span>';
+
+    setTimeout(() => {
+      const outcomes = [
+        { ok: true, msg: 'ACCEPTED (10/10) · 0.012s — Xanh nguyên cây! Bao Báp độ thành công, chuẩn bị về sớm!' },
+        { ok: true, msg: 'ACCEPTED (10/10) · 0.008s — Code sạch không tì vết, thầy cô chấm điểm mỉm cười!' },
+        { ok: true, msg: 'ACCEPTED (10/10) · 0.015s — Qua luôn test ẩn cực đại nhờ hiến tế long long!' },
+        { ok: false, msg: 'WRONG ANSWER (9/10) — Dính test ẩn số 10 vì quên cin.ignore()! Bấm "Đập bug" ngay!' },
+        { ok: false, msg: 'COMPILE ERROR — Thiếu dấu ";" ở dòng 42! Bấm "Cúng dấu chấm phẩy ;" để giải hạn!' }
+      ];
+      const pick = outcomes[Math.floor(Math.random() * outcomes.length)];
+      if (pick.ok) {
+        box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 flex items-center justify-between gap-2';
+        Audio.playChime(783.99);
+      } else {
+        box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-500/40 bg-rose-500/15 text-rose-400 flex items-center justify-between gap-2';
+        Audio.playChime(311.13);
+      }
+      box.innerHTML = `<span>${pick.msg}</span>`;
+      btn.disabled = false;
+    }, 750);
   }
 
   return {
@@ -678,6 +743,8 @@ window.BaobabApp.App = (function () {
     exportWishCard,
     sendVibe,
     sendExamVibe,
+    doRitual,
+    simulateUpcoder,
     ringBell,
     quickFill,
     focusWishForm

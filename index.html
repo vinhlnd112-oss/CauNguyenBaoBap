@@ -128,24 +128,70 @@
     </header>
 
     <main id="main-content">
-      <!-- LTCB Exam Luck Strip -->
-      <div class="surface-card rounded-2xl px-4 sm:px-5 py-3 mb-4 border-l-4 border-l-amber-500 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 shrink-0">
-            <i class="ph ph-code text-lg"></i>
-          </span>
-          <div>
-            <div class="text-xs sm:text-sm font-semibold text-theme-main">Cầu may thi Lập trình cơ bản</div>
-            <p class="text-[11px] sm:text-xs text-theme-sub">Không thiếu dấu chấm phẩy · Không tràn mảng · AC 100% test case</p>
+      <!-- LTCB Upcoder Meme Ritual Strip (Live Synced) -->
+      <section class="surface-card rounded-2xl p-4 sm:p-5 mb-5 border-l-4 border-l-amber-500">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3.5">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 shrink-0">
+              <i class="ph ph-terminal-window text-xl"></i>
+            </span>
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-theme-main">Đàn lễ cầu AC Upcoder · COMP1010 (C++)</h2>
+              <p class="text-[11px] sm:text-xs text-theme-sub">Bấm cúng trực tiếp — số liệu nhảy live toàn lớp 52.01.CNTT.B</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="upcoder-sim-btn" type="button" onclick="window.BaobabApp.App.simulateUpcoder()" class="flex-1 sm:flex-none min-h-[40px] px-3.5 py-2 rounded-xl theme-pill border border-emerald-500/40 text-emerald-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+              <i class="ph ph-play-circle text-base"></i>
+              <span>Nộp thử Upcoder</span>
+            </button>
+            <button type="button" onclick="window.BaobabApp.App.sendExamVibe()" class="flex-1 sm:flex-none min-h-[40px] px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
+              <i class="ph ph-hands-praying text-base"></i>
+              <span>Xin vía LTCB</span>
+              <span id="exam-vibe-count" class="px-1.5 py-0.5 rounded bg-navy-950/15 text-xs font-bold">0</span>
+            </button>
           </div>
         </div>
 
-        <button type="button" onclick="window.BaobabApp.App.sendExamVibe()" class="w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
-          <i class="ph ph-hands-praying text-base"></i>
-          <span>Xin vía LTCB</span>
-          <span id="exam-vibe-count" class="px-2 py-0.5 rounded-md bg-navy-950/15 text-xs font-bold">0</span>
-        </button>
-      </div>
+        <!-- 4 Hilarious Live Ritual Buttons -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+          <button type="button" onclick="window.BaobabApp.App.doRitual('incense')" class="surface-sub hover:border-amber-500/50 rounded-xl px-3 py-2.5 text-left flex items-center justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-theme-main truncate">Thắp nhang server</div>
+              <div class="text-[11px] text-theme-sub truncate">Upcoder đừng sập</div>
+            </div>
+            <span id="ritual-incense" class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-500 text-xs font-bold tabular-nums shrink-0">0</span>
+          </button>
+
+          <button type="button" onclick="window.BaobabApp.App.doRitual('semicolon')" class="surface-sub hover:border-amber-500/50 rounded-xl px-3 py-2.5 text-left flex items-center justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-theme-main truncate">Cúng dấu chấm phẩy ;</div>
+              <div class="text-[11px] text-theme-sub truncate">Né Compile Error</div>
+            </div>
+            <span id="ritual-semicolon" class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-400 text-xs font-bold tabular-nums shrink-0">0</span>
+          </button>
+
+          <button type="button" onclick="window.BaobabApp.App.doRitual('longlong')" class="surface-sub hover:border-amber-500/50 rounded-xl px-3 py-2.5 text-left flex items-center justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-theme-main truncate">Hiến tế long long</div>
+              <div class="text-[11px] text-theme-sub truncate">Chống tràn số test ẩn</div>
+            </div>
+            <span id="ritual-longlong" class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold tabular-nums shrink-0">0</span>
+          </button>
+
+          <button type="button" onclick="window.BaobabApp.App.doRitual('bugsmash')" class="surface-sub hover:border-rose-500/50 rounded-xl px-3 py-2.5 text-left flex items-center justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-theme-main truncate">Đập bug WA / TLE</div>
+              <div class="text-[11px] text-theme-sub truncate">Diệt sạch test đỏ</div>
+            </div>
+            <span id="ritual-bugsmash" class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 text-xs font-bold tabular-nums shrink-0">0</span>
+          </button>
+        </div>
+
+        <!-- Upcoder Submit Simulator Result Banner -->
+        <div id="upcoder-verdict" class="hidden mt-3 px-3.5 py-2 rounded-xl text-xs font-medium border flex items-center justify-between gap-2"></div>
+      </section>
 
       <!-- Integrated Compact Metrics & Bell Bar -->
       <div class="surface-card rounded-2xl px-4 sm:px-5 py-3.5 mb-5 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
