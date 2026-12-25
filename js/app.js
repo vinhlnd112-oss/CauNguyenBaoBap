@@ -763,8 +763,8 @@ window.BaobabApp.App = (function () {
       'ritual-semicolon': meta.semicolon,
       'ritual-longlong': meta.longlong,
       'ritual-bugsmash': meta.bugsmash,
-      'ritual-bow_huyen': meta.bow_huyen,
-      'ritual-bow_huy': meta.bow_huy,
+      'ritual-bow_cst': meta.bow_cst,
+      'ritual-bow_trr': meta.bow_trr,
       'ritual-bow_vle_tl': meta.bow_vle_tl,
       'ritual-bow_vle_pl': meta.bow_vle_pl
     };
@@ -1040,22 +1040,22 @@ window.BaobabApp.App = (function () {
     sendDanmaku(`Xin vía qua môn ${subject}!`);
   }
 
-  const LECTURER_MEMES = {
-    bow_huyen: 'Lạy cô Lê Thị Huyền: Xin đừng sai dấu trừ ở dòng cuối định thức ma trận!',
-    bow_huy: 'Lạy thầy Trần Quang Huy: Cho em vẽ đồ thị Euler mượt mà chiều 31/12 đón Giao thừa!',
-    bow_vle_tl: 'Lạy Server VLE: Segmentation Fault em fix được, xin đừng lag lúc em làm Tâm lý học!',
-    bow_vle_pl: 'Lạy Server VLE: Não em dính Memory Leak với điều luật rồi, cho em khoanh đâu trúng đó!'
+  const SUBJECT_MEMES = {
+    bow_cst: 'Cơ sở toán B.111: Xin đừng sai dấu trừ ở dòng cuối định thức ma trận!',
+    bow_trr: 'Toán rời rạc B.110: Vẽ đồ thị Euler mượt mà chiều 31/12 đón Giao thừa!',
+    bow_vle_tl: 'Tâm lý học đại cương (VLE): Mạng mượt không lag, khoanh câu nào trúng câu đó!',
+    bow_vle_pl: 'Pháp luật đại cương (VLE): Không dính Memory Leak điều luật, chốt sổ HK1 toàn thắng!'
   };
 
-  async function bowLecturer(type, person, subject) {
+  async function bowSubject(type, subject) {
     const el = document.getElementById(`ritual-${type}`);
     if (el) el.textContent = Number(el.textContent || 0) + 1;
 
     Audio.playHeroFanfare();
     if (window.BaobabApp.FX) window.BaobabApp.FX.burst(46);
-    spawnMemePop(`LẠY ${person.toUpperCase()}!`);
-    showToast(LECTURER_MEMES[type] || `Đã lạy ${person} — mong qua môn ${subject}!`, 'ph-hands-praying');
-    sendDanmaku(`Lạy ${person} độ qua môn ${subject}!`);
+    spawnMemePop(`QUA MÔN ${subject.toUpperCase()}!`);
+    showToast(SUBJECT_MEMES[type] || `Đã xin vía qua môn ${subject}!`, 'ph-hands-praying');
+    sendDanmaku(`Xin vía qua môn ${subject}!`);
 
     if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
     try {
@@ -1074,7 +1074,7 @@ window.BaobabApp.App = (function () {
     sendVibe,
     sendExamVibe,
     doRitual,
-    bowLecturer,
+    bowSubject,
     simulateUpcoder,
     nextHcmueMeme,
     toggleBuaMode,
