@@ -13,18 +13,17 @@
   <!-- Phosphor Icons (Regular) -->
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
 
-  <!-- Google Fonts: Be Vietnam Pro & Playfair Display -->
+  <!-- Google Fonts: Be Vietnam Pro (Vietnamese Sans-Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'sans-serif'],
-            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
             navy: {
@@ -100,7 +99,7 @@
         <p class="text-[11px] font-semibold uppercase tracking-[0.15em] text-amber-300/90 mb-1.5">
           Lớp 52.01.CNTT.B · Đại học Sư phạm TP.HCM
         </p>
-        <h1 class="font-serif text-2xl sm:text-4xl font-semibold text-white tracking-tight leading-tight">
+        <h1 class="font-sans text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
           Cầu Nguyện Dưới Cây Bao Báp
         </h1>
         <p class="text-slate-200/85 text-xs sm:text-sm mt-1.5 max-w-lg leading-relaxed">

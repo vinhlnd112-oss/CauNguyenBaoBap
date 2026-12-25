@@ -392,7 +392,7 @@ window.BaobabApp.App = (function () {
 
     // Wrapped wish text
     ctx.fillStyle = '#f8fafc';
-    ctx.font = 'italic 600 32px "Playfair Display", Georgia, serif';
+    ctx.font = '600 30px "Be Vietnam Pro", sans-serif';
     const words = `"${wish.text}"`.split(' ');
     let line = '';
     let y = 210;
