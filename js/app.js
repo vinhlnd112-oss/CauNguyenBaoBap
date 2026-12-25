@@ -737,6 +737,25 @@ window.BaobabApp.App = (function () {
     }, 750);
   }
 
+  const HCMUE_MEMES = [
+    '"Cây Bao Báp 1993 từ Angola còn sống khỏe ở 280 ADV, huống chi anh em 52.01.CNTT.B trước đề Upcoder."',
+    '"Đừng để học lại như cây Bao Báp mọc rễ ở 280 An Dương Vương nhé mấy ông ơi!"',
+    '"Sáng đi thi chỉ sợ 2 thứ: 1 là kẹt xe ngập nước An Dương Vương, 2 là Upcoder báo WA ở test 10/10."',
+    '"Học ở đường An Dương Vương nhớ giữ kỹ nỏ thần, coi chừng trượt điểm chữ."',
+    '"Đi thang máy ở trường đau tim 1, bấm Submit Upcoder chờ chấm test đau tim 10."',
+    '"Cả trường âm thịnh dương suy, mấy anh em CNTT phải AC 100% mới giữ được uy tín."',
+    '"Code 2 tiếng chạy mượt trên máy, nộp lên Upcoder báo Compile Error vì thiếu 1 dấu chấm phẩy ;."',
+    '"Quên cin.ignore() trước getline() là bài học đắt giá nhất đời sinh viên COMP1010."'
+  ];
+  let memeIdx = 0;
+
+  function nextHcmueMeme() {
+    memeIdx = (memeIdx + 1) % HCMUE_MEMES.length;
+    const el = document.getElementById('hcmue-meme-line');
+    if (el) el.textContent = HCMUE_MEMES[memeIdx];
+    Audio.playChime(620);
+  }
+
   return {
     init,
     loadWishes,
@@ -748,6 +767,7 @@ window.BaobabApp.App = (function () {
     sendExamVibe,
     doRitual,
     simulateUpcoder,
+    nextHcmueMeme,
     ringBell,
     quickFill,
     focusWishForm
