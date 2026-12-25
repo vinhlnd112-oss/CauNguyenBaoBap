@@ -239,6 +239,29 @@ body.bua-mode h1 {
   animation: taAscend 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Live Danmaku (Floating comments across the Baobab scene) */
+@keyframes danmakuFly {
+  0% { transform: translateX(100%); opacity: 0.95; }
+  90% { opacity: 0.95; }
+  100% { transform: translateX(-140%); opacity: 0; }
+}
+
+.danmaku-item {
+  position: absolute;
+  right: 0;
+  white-space: nowrap;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(9, 14, 26, 0.72);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fef08a;
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  animation: danmakuFly var(--dm-dur, 7.5s) linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .canopy-sway,
   .canopy-sway-alt,

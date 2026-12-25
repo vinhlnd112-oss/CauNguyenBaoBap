@@ -224,10 +224,26 @@ const server = http.createServer(async (req, res) => {
     });
     res.write(': connected\n\n');
     sseClients.add(res);
+    broadcastEvent('online_count', { online: sseClients.size });
     req.on('close', () => {
       sseClients.delete(res);
+      broadcastEvent('online_count', { online: sseClients.size });
     });
     return;
+  }
+
+  // API: POST /api/danmaku (Live floating comments across the Baobab tree)
+  if (req.method === 'POST' && pathname === '/api/danmaku') {
+    try {
+      const body = await parseJsonBody(req);
+      const text = String(body.text || '').trim().slice(0, 64);
+      if (!text) return sendJson(res, 400, { error: 'Nội dung trống.' });
+      const payload = { id: 'dm_' + Date.now(), text };
+      broadcastEvent('danmaku', payload);
+      return sendJson(res, 200, payload);
+    } catch {
+      return sendJson(res, 400, { error: 'Yêu cầu không hợp lệ.' });
+    }
   }
 
   // API: GET /api/wishes

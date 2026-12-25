@@ -27,6 +27,7 @@ window.BaobabApp.App = (function () {
     loadWishes(false);
     loadExamMeta();
     connectLiveStream();
+    startExamCountdown();
 
     // Fallback sync every 45s while tab is visible
     setInterval(() => {
@@ -66,6 +67,25 @@ window.BaobabApp.App = (function () {
           // Ignore malformed event
         }
       });
+
+      es.addEventListener('online_count', (e) => {
+        try {
+          const data = JSON.parse(e.data);
+          const el = document.getElementById('online-count');
+          if (el) el.textContent = Math.max(1, Number(data.online || 1));
+        } catch {
+          // Ignore
+        }
+      });
+
+      es.addEventListener('danmaku', (e) => {
+        try {
+          const data = JSON.parse(e.data);
+          if (data && data.text) spawnDanmaku(data.text);
+        } catch {
+          // Ignore
+        }
+      });
     } catch {
           // Ignore malformed event
         }
@@ -89,6 +109,25 @@ window.BaobabApp.App = (function () {
           // Ignore malformed event
         }
       });
+
+      es.addEventListener('online_count', (e) => {
+        try {
+          const data = JSON.parse(e.data);
+          const el = document.getElementById('online-count');
+          if (el) el.textContent = Math.max(1, Number(data.online || 1));
+        } catch {
+          // Ignore
+        }
+      });
+
+      es.addEventListener('danmaku', (e) => {
+        try {
+          const data = JSON.parse(e.data);
+          if (data && data.text) spawnDanmaku(data.text);
+        } catch {
+          // Ignore
+        }
+      });
     } catch {
           // Ignore malformed event
         }
@@ -99,6 +138,25 @@ window.BaobabApp.App = (function () {
           updateExamMetaDisplay(meta);
         } catch {
           // Ignore malformed event
+        }
+      });
+
+      es.addEventListener('online_count', (e) => {
+        try {
+          const data = JSON.parse(e.data);
+          const el = document.getElementById('online-count');
+          if (el) el.textContent = Math.max(1, Number(data.online || 1));
+        } catch {
+          // Ignore
+        }
+      });
+
+      es.addEventListener('danmaku', (e) => {
+        try {
+          const data = JSON.parse(e.data);
+          if (data && data.text) spawnDanmaku(data.text);
+        } catch {
+          // Ignore
         }
       });
     } catch {
@@ -864,6 +922,85 @@ window.BaobabApp.App = (function () {
     showToast(`${name}: ${buff}`, 'ph-sparkle');
   }
 
+  let danmakuEnabled = true;
+
+  function spawnDanmaku(text) {
+    if (!danmakuEnabled) return;
+    const layer = document.getElementById('danmaku-layer');
+    if (!layer) return;
+    const el = document.createElement('div');
+    el.className = 'danmaku-item';
+    el.textContent = text;
+    el.style.top = `${14 + Math.random() * 68}%`;
+    el.style.setProperty('--dm-dur', `${6.5 + Math.random() * 3}s`);
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 10000);
+  }
+
+  async function sendDanmaku(text) {
+    if (!text) return;
+    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+      spawnDanmaku(text);
+      return;
+    }
+    try {
+      await fetch('/api/danmaku', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+    } catch {
+      spawnDanmaku(text);
+    }
+  }
+
+  function toggleDanmaku() {
+    danmakuEnabled = !danmakuEnabled;
+    const btn = document.getElementById('danmaku-toggle');
+    if (btn) btn.textContent = danmakuEnabled ? 'Ẩn chữ bay' : 'Hiện chữ bay';
+    if (!danmakuEnabled) {
+      const layer = document.getElementById('danmaku-layer');
+      if (layer) layer.innerHTML = '';
+    }
+  }
+
+  function startExamCountdown() {
+    const cdEl = document.getElementById('exam-countdown');
+    const msgEl = document.getElementById('exam-panic-msg');
+    if (!cdEl) return;
+
+    function tick() {
+      const now = new Date();
+      const target = new Date(now);
+      target.setHours(7, 30, 0, 0);
+      if (target <= now) {
+        target.setDate(target.getDate() + 1);
+      }
+      const diffSec = Math.max(0, Math.floor((target - now) / 1000));
+      const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+      const s = String(diffSec % 60).padStart(2, '0');
+      cdEl.textContent = `${h}:${m}:${s}`;
+
+      if (msgEl) {
+        if (diffSec > 6 * 3600) msgEl.textContent = 'Còn kịp ôn mảng 2 chiều & chuỗi, bình tĩnh!';
+        else if (diffSec > 2 * 3600) msgEl.textContent = 'Đừng học tủ nữa, niệm chú long long đi là vừa.';
+        else msgEl.textContent = 'Chú Ba Duy & Cây Bao Báp toàn quyền gánh team!';
+      }
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  function copySnippet(btn) {
+    const code = btn.closest('.surface-sub')?.querySelector('code')?.textContent || '';
+    if (!code) return;
+    navigator.clipboard?.writeText(code).then(() => {
+      showToast('Đã copy đoạn code C++ cứu mạng!', 'ph-check-circle');
+    });
+  }
+
   return {
     init,
     loadWishes,
@@ -878,6 +1015,9 @@ window.BaobabApp.App = (function () {
     nextHcmueMeme,
     toggleBuaMode,
     triggerLegend,
+    sendDanmaku,
+    toggleDanmaku,
+    copySnippet,
     ringBell,
     quickFill,
     focusWishForm
