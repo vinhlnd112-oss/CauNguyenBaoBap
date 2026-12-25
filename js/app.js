@@ -754,6 +754,7 @@ window.BaobabApp.App = (function () {
   }
 
   const HCMUE_MEMES = [
+    '"Chú Ba sáng ngời ngợi giữa đền · Aura Farming +9999." — Khánh Chi',
     '"Khi cây Bao Báp không còn là nhân vật chính... mà sang Anh Ba Duy." — Lê Nguyễn Đức Vinh',
     '"Cây Bao Báp 1993 từ Angola còn sống khỏe ở 280 ADV, huống chi anh em 52.01.CNTT.B trước đề Upcoder."',
     '"Đừng để học lại như cây Bao Báp mọc rễ ở 280 An Dương Vương nhé mấy ông ơi!"',
