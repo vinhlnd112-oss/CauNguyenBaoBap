@@ -1,0 +1,9 @@
+{
+  "name": "caunguyen-baobap",
+  "version": "1.0.0",
+  "description": "Cầu nguyện dưới cây Bao Báp - Lớp 52.01.CNTT.B (HCMUE)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

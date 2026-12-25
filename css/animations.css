@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Organic Motion, Lantern Physics & Reduced-Motion Support
+   ========================================================================== */
+
+@keyframes swaySlow {
+  0%, 100% { transform: rotate(-1deg) translateY(0px); }
+  50% { transform: rotate(1deg) translateY(-1.2px); }
+}
+
+@keyframes swayGentleLeaf {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes swayLantern {
+  0%, 100% { transform: rotate(-3.2deg); }
+  50% { transform: rotate(3.4deg); }
+}
+
+@keyframes candleFlicker {
+  0%, 100% { opacity: 0.30; transform: scale(1); }
+  35% { opacity: 0.42; transform: scale(1.05); }
+  70% { opacity: 0.26; transform: scale(0.97); }
+}
+
+@keyframes floatUpWish {
+  0% { transform: translateY(140px) scale(0.45); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.85); }
+  50% { opacity: 0.9; transform: scale(1.18); }
+}
+
+@keyframes rippleOut {
+  0% { transform: scale(0.2); opacity: 0.8; border-width: 2.5px; }
+  100% { transform: scale(4.6); opacity: 0; border-width: 1px; }
+}
+
+@keyframes fireflyDrift {
+  0% { transform: translate(0, 0) scale(0.75); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.6; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1.02); opacity: 0; }
+}
+
+@keyframes mistDrift {
+  0%, 100% { transform: translateX(-16px); opacity: 0.2; }
+  50% { transform: translateX(16px); opacity: 0.34; }
+}
+
+@keyframes leafFall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.8; }
+  85% { opacity: 0.55; }
+  100% { transform: translate(var(--lx, 40px), var(--ly, 240px)) rotate(200deg); opacity: 0; }
+}
+
+@keyframes bellSwing {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(11deg); }
+  45% { transform: rotate(-9deg); }
+  70% { transform: rotate(5deg); }
+  85% { transform: rotate(-2.5deg); }
+}
+
+.canopy-sway {
+  transform-origin: 400px 260px;
+  animation: swaySlow 9s ease-in-out infinite;
+}
+
+.canopy-sway-alt {
+  transform-origin: 400px 240px;
+  animation: swayGentleLeaf 12s ease-in-out infinite reverse;
+}
+
+.lantern-node {
+  cursor: pointer;
+  transform-origin: center top;
+  transition: filter 0.25s ease;
+}
+
+.lantern-node:hover {
+  filter: drop-shadow(0 0 12px rgba(217, 155, 38, 0.85));
+}
+
+.lantern-swing {
+  animation: swayLantern var(--dur, 5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  transform-origin: 0px 0px;
+}
+
+.lantern-glow-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: candleFlicker var(--glow-dur, 3.4s) ease-in-out infinite;
+}
+
+.wish-appear {
+  animation: floatUpWish 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.star {
+  animation: twinkle var(--tw-dur, 3.2s) ease-in-out infinite;
+  animation-delay: var(--tw-delay, 0s);
+}
+
+.ripple-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 2px solid #d99b26;
+  pointer-events: none;
+  animation: rippleOut 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.firefly {
+  position: absolute;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef08a 0%, #d99b26 60%, transparent 100%);
+  box-shadow: 0 0 8px 1.5px rgba(217, 155, 38, 0.55);
+  pointer-events: none;
+  animation: fireflyDrift var(--f-dur, 9s) linear infinite;
+}
+
+.mist-layer {
+  animation: mistDrift 15s ease-in-out infinite;
+}
+
+.falling-leaf {
+  animation: leafFall var(--leaf-dur, 10s) ease-in-out infinite;
+  animation-delay: var(--leaf-delay, 0s);
+}
+
+.bell-ringing {
+  transform-origin: 0px 0px;
+  animation: bellSwing 1.4s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canopy-sway,
+  .canopy-sway-alt,
+  .lantern-swing,
+  .lantern-glow-pulse,
+  .star,
+  .firefly,
+  .mist-layer,
+  .falling-leaf {
+    animation: none !important;
+  }
+}

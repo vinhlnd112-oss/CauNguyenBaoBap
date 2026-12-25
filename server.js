@@ -1,0 +1,244 @@
+/**
+ * Lightweight zero-dependency Node.js server for Cầu Nguyện Dưới Cây Bao Báp.
+ * Serves static frontend assets and persists wishes to data/wishes.json.
+ */
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+const PORT = Number(process.env.PORT) || 3636;
+const HOST = '0.0.0.0';
+const ROOT_DIR = __dirname;
+const DATA_DIR = path.join(ROOT_DIR, 'data');
+const DATA_FILE = path.join(DATA_DIR, 'wishes.json');
+const BACKUP_FILE = path.join(DATA_DIR, 'wishes.backup.json');
+
+// Simple in-memory IP rate limiter: max 5 new wishes per 60 seconds per IP
+const rateLimitMap = new Map();
+const RATE_WINDOW_MS = 60 * 1000;
+const RATE_MAX_REQUESTS = 5;
+
+function isRateLimited(req) {
+  const ip =
+    (req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
+    req.socket.remoteAddress ||
+    'unknown';
+  const now = Date.now();
+  const timestamps = (rateLimitMap.get(ip) || []).filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (timestamps.length >= RATE_MAX_REQUESTS) {
+    rateLimitMap.set(ip, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  rateLimitMap.set(ip, timestamps);
+  return false;
+}
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon'
+};
+
+const VALID_COLORS = new Set(['gold', 'blue', 'red', 'jade']);
+const VALID_CATEGORIES = new Set(['Qua môn', 'Điểm cao', 'Sức khỏe', 'Tình cảm', 'Khác']);
+
+function ensureDataFile() {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+  if (!fs.existsSync(DATA_FILE)) {
+    fs.writeFileSync(DATA_FILE, '[]', 'utf8');
+  }
+}
+
+function readWishes() {
+  ensureDataFile();
+  try {
+    const raw = fs.readFileSync(DATA_FILE, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeWishes(wishes) {
+  ensureDataFile();
+  const serialized = JSON.stringify(wishes, null, 2);
+  const tmpFile = DATA_FILE + '.tmp';
+  fs.writeFileSync(tmpFile, serialized, 'utf8');
+  if (fs.existsSync(DATA_FILE)) {
+    try {
+      fs.copyFileSync(DATA_FILE, BACKUP_FILE);
+    } catch {
+      // Ignore backup copy errors
+    }
+  }
+  fs.renameSync(tmpFile, DATA_FILE);
+}
+
+function sendJson(res, statusCode, payload) {
+  const body = JSON.stringify(payload);
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store'
+  });
+  res.end(body);
+}
+
+function parseJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', (chunk) => {
+      raw += chunk;
+      if (raw.length > 16 * 1024) {
+        reject(new Error('Payload too large'));
+        req.destroy();
+      }
+    });
+    req.on('end', () => {
+      try {
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch {
+        reject(new Error('Invalid JSON'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function formatViTimestamp() {
+  const now = new Date();
+  return now.toLocaleString('vi-VN', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    hour: '2-digit',
+    minute: '2-digit',
+    day: '2-digit',
+    month: '2-digit'
+  });
+}
+
+function serveStatic(req, res, pathname) {
+  const safePath = pathname === '/' ? '/index.html' : pathname;
+  const fullPath = path.normalize(path.join(ROOT_DIR, safePath));
+
+  // Prevent path traversal and block access to server/data files
+  if (
+    !fullPath.startsWith(ROOT_DIR) ||
+    fullPath.startsWith(DATA_DIR) ||
+    path.basename(fullPath) === 'server.js' ||
+    path.basename(fullPath) === 'package.json'
+  ) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Forbidden');
+    return;
+  }
+
+  fs.stat(fullPath, (err, stats) => {
+    if (err || !stats.isFile()) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not found');
+      return;
+    }
+
+    const ext = path.extname(fullPath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const cacheHeader = ext === '.jpg' || ext === '.png' || ext === '.svg' ? 'public, max-age=86400' : 'no-cache';
+
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'Cache-Control': cacheHeader
+    });
+    fs.createReadStream(fullPath).pipe(res);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  const pathname = decodeURIComponent(url.pathname);
+
+  // API: GET /api/wishes
+  if (req.method === 'GET' && pathname === '/api/wishes') {
+    const wishes = readWishes();
+    return sendJson(res, 200, wishes);
+  }
+
+  // API: POST /api/wishes
+  if (req.method === 'POST' && pathname === '/api/wishes') {
+    if (isRateLimited(req)) {
+      return sendJson(res, 429, { error: 'Bạn gửi hơi nhanh, chờ 1 phút rồi gửi tiếp nhé.' });
+    }
+    try {
+      const body = await parseJsonBody(req);
+      const text = String(body.text || '').trim().slice(0, 180);
+      if (!text) {
+        return sendJson(res, 400, { error: 'Nội dung lời ước không được để trống.' });
+      }
+
+      const author = String(body.author || '').trim().slice(0, 32) || 'Ẩn danh';
+      const category = VALID_CATEGORIES.has(body.category) ? body.category : 'Khác';
+      const color = VALID_COLORS.has(body.color) ? body.color : 'gold';
+      const anchorIndex = Number.isInteger(body.anchorIndex)
+        ? Math.abs(body.anchorIndex) % 15
+        : Math.floor(Math.random() * 15);
+
+      const newWish = {
+        id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        text,
+        category,
+        author,
+        color,
+        likes: 1,
+        timestamp: formatViTimestamp(),
+        anchorIndex
+      };
+
+      const wishes = readWishes();
+      wishes.unshift(newWish);
+      writeWishes(wishes);
+      return sendJson(res, 201, newWish);
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message || 'Yêu cầu không hợp lệ.' });
+    }
+  }
+
+  // API: POST /api/wishes/:id/like
+  const likeMatch = pathname.match(/^\/api\/wishes\/([^/]+)\/like$/);
+  if (req.method === 'POST' && likeMatch) {
+    const targetId = likeMatch[1];
+    const wishes = readWishes();
+    const wish = wishes.find((w) => w.id === targetId);
+    if (!wish) {
+      return sendJson(res, 404, { error: 'Không tìm thấy lời ước.' });
+    }
+    wish.likes = Number(wish.likes || 0) + 1;
+    writeWishes(wishes);
+    return sendJson(res, 200, wish);
+  }
+
+  // API: GET /api/health
+  if (req.method === 'GET' && pathname === '/api/health') {
+    return sendJson(res, 200, { status: 'ok', count: readWishes().length });
+  }
+
+  // Static files
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    return serveStatic(req, res, pathname);
+  }
+
+  res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('Method Not Allowed');
+});
+
+ensureDataFile();
+server.listen(PORT, HOST, () => {
+  console.log(`Baobab server listening on http://${HOST}:${PORT}`);
+});

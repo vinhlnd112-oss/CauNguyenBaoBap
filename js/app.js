@@ -1,0 +1,480 @@
+/**
+ * Main application controller: state, form handling, wishing slips wall, bell & toast.
+ */
+window.BaobabApp = window.BaobabApp || {};
+
+window.BaobabApp.App = (function () {
+  const { COLOR_MAP, TREE_ANCHORS } = window.BaobabApp.Config;
+  const { Audio, Environment, TreeRenderer, Api } = window.BaobabApp;
+
+  let wishes = [];
+  let selectedCategory = 'Qua môn';
+  let selectedColor = 'gold';
+  let currentFilter = 'Tất cả';
+  let searchQuery = '';
+  let sortMode = 'newest'; // 'newest' | 'popular'
+  let isLoading = true;
+  let toastTimer = null;
+
+  function init() {
+    Environment.buildAtmosphere();
+    Environment.setTheme(Environment.getSavedTheme());
+    if (window.BaobabApp.BaobabArt) {
+      window.BaobabApp.BaobabArt.render();
+    }
+    bindEvents();
+    loadWishes(false);
+
+    // Gentle auto-sync every 30s while tab is visible
+    setInterval(() => {
+      if (document.visibilityState === 'visible' && !isLoading) {
+        silentRefresh();
+      }
+    }, 30000);
+  }
+
+  async function silentRefresh() {
+    const { wishes: fetched, source } = await Api.fetchWishes();
+    if (source === 'server' && Array.isArray(fetched)) {
+      wishes = fetched;
+      TreeRenderer.renderTreeWishes(wishes, handleOpenPopover);
+      renderWishWall();
+      updateStats();
+    }
+  }
+
+  async function loadWishes(showFeedback = false) {
+    isLoading = true;
+    renderWishWall();
+
+    const { wishes: fetched, source } = await Api.fetchWishes();
+    wishes = fetched;
+    isLoading = false;
+
+    TreeRenderer.renderTreeWishes(wishes, handleOpenPopover);
+    renderWishWall();
+    updateStats();
+
+    if (showFeedback) {
+      if (source === 'server') {
+        showToast('Đã cập nhật lời ước mới nhất.', 'ph-check-circle');
+      } else if (source === 'local') {
+        showToast('Đang chạy ngoại tuyến, dùng dữ liệu trên máy.', 'ph-warning-circle');
+      } else {
+        showToast('Không kết nối được máy chủ, tạm hiện dữ liệu gần nhất.', 'ph-warning-circle');
+      }
+    }
+  }
+
+  function handleOpenPopover(wish) {
+    TreeRenderer.openPopover(wish, sendVibe);
+  }
+
+  function renderWishWall() {
+    const grid = document.getElementById('wish-wall-grid');
+    if (!grid) return;
+
+    if (isLoading) {
+      grid.innerHTML = Array.from({ length: 3 })
+        .map(
+          () => `
+          <div class="rounded-xl p-4 surface-sub animate-pulse space-y-3">
+            <div class="flex justify-between items-center">
+              <div class="h-4 w-16 rounded bg-slate-500/20"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="h-3.5 w-full rounded bg-slate-500/20"></div>
+              <div class="h-3.5 w-4/5 rounded bg-slate-500/20"></div>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-slate-500/15">
+              <div class="h-3 w-24 rounded bg-slate-500/20"></div>
+              <div class="h-6 w-12 rounded-lg bg-slate-500/20"></div>
+            </div>
+          </div>`
+        )
+        .join('');
+      return;
+    }
+
+    if (wishes.length === 0) {
+      grid.innerHTML = `
+        <div class="col-span-full flex flex-col items-center justify-center text-center py-12 px-4 rounded-2xl border border-dashed border-amber-500/30 surface-sub">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 mb-3">
+            <i class="ph ph-lamp text-2xl"></i>
+          </div>
+          <h3 class="text-base font-semibold text-theme-main mb-1">Cây chưa có chiếc đèn nào</h3>
+          <p class="text-xs sm:text-sm text-theme-sub max-w-md mb-5 leading-relaxed">
+            Mở bát lời ước đầu tiên cho lớp 52.01.CNTT.B đi nào.
+          </p>
+          <button type="button" onclick="window.BaobabApp.App.focusWishForm()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-semibold text-xs sm:text-sm active:scale-[0.98] transition cursor-pointer inline-flex items-center gap-2">
+            <i class="ph ph-paper-plane-tilt text-sm"></i>
+            <span>Viết lời ước đầu tiên</span>
+          </button>
+        </div>`;
+      return;
+    }
+
+    let filtered =
+      currentFilter === 'Tất cả'
+        ? [...wishes]
+        : wishes.filter((w) => w.category === currentFilter);
+
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      filtered = filtered.filter(
+        (w) =>
+          String(w.text || '').toLowerCase().includes(q) ||
+          String(w.author || '').toLowerCase().includes(q)
+      );
+    }
+
+    if (sortMode === 'popular') {
+      filtered.sort((a, b) => Number(b.likes || 0) - Number(a.likes || 0));
+    }
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-theme-sub">Không tìm thấy lời ước nào phù hợp.</div>`;
+      return;
+    }
+
+    const likedIds = Api.getLikedIds();
+
+    grid.innerHTML = filtered
+      .map((wish) => {
+        const palette = COLOR_MAP[wish.color] || COLOR_MAP.gold;
+        const isLiked = likedIds.has(wish.id);
+        const likeBtnClass = isLiked
+          ? 'bg-amber-500/20 text-amber-500 border border-amber-500/40'
+          : 'theme-pill text-theme-sub hover:text-amber-500 border border-transparent';
+
+        return `
+          <article class="rounded-xl p-4 surface-sub hover:border-amber-500/40 transition-colors flex flex-col justify-between gap-3" style="border-left: 3px solid ${palette.accentBorder}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${palette.badge}">${escapeHtml(wish.category || 'Khác')}</span>
+              </div>
+              <p class="text-sm text-theme-main leading-relaxed">"${escapeHtml(wish.text)}"</p>
+            </div>
+            <div class="flex items-center justify-between text-xs text-theme-sub pt-2.5 border-t border-slate-500/15">
+              <div class="truncate pr-2">
+                <span class="font-medium text-theme-main">${escapeHtml(wish.author || 'Ẩn danh')}</span>
+                <span class="mx-1 opacity-50">·</span>
+                <span>${escapeHtml(wish.timestamp || 'Vừa xong')}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="window.BaobabApp.App.exportWishCard('${escapeHtml(wish.id)}')" class="p-1.5 rounded-lg theme-pill text-theme-sub hover:text-theme-main transition cursor-pointer" title="Lưu ảnh thẻ gửi nhóm lớp" aria-label="Lưu ảnh thẻ">
+                  <i class="ph ph-download-simple text-xs"></i>
+                </button>
+                <button type="button" onclick="window.BaobabApp.App.sendVibe('${escapeHtml(wish.id)}')" class="px-2.5 py-1 rounded-lg ${likeBtnClass} font-medium inline-flex items-center gap-1 transition active:scale-95 cursor-pointer tabular-nums" title="Tiếp thêm vía">
+                  <i class="ph ph-sparkle text-xs"></i>
+                  <span>${Number(wish.likes || 0)}</span>
+                </button>
+              </div>
+            </div>
+          </article>`;
+      })
+      .join('');
+  }
+
+  function setFilter(cat) {
+    currentFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-filter') === cat;
+      if (isMatch) {
+        btn.className = 'filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-navy-950 transition cursor-pointer';
+      } else {
+        btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium theme-pill transition cursor-pointer';
+      }
+    });
+    renderWishWall();
+  }
+
+  async function sendVibe(id, fromPopover = false) {
+    const wish = wishes.find((w) => w.id === id);
+    if (!wish) return;
+
+    wish.likes = Number(wish.likes || 0) + 1;
+    updateStats();
+    renderWishWall();
+
+    if (fromPopover) {
+      const popLikes = document.getElementById('pop-likes');
+      if (popLikes) popLikes.textContent = wish.likes;
+    }
+
+    Audio.playChime(783.99);
+    await Api.sendLike(id, wishes);
+  }
+
+  function updateStats() {
+    const statWishes = document.getElementById('stat-wishes');
+    const statVibes = document.getElementById('stat-vibes');
+    if (statWishes) statWishes.textContent = wishes.length;
+    if (statVibes) {
+      statVibes.textContent = wishes.reduce((sum, w) => sum + Number(w.likes || 0), 0);
+    }
+  }
+
+  function ringBell() {
+    Audio.playBronzeBell(392);
+    setTimeout(() => Audio.playBronzeBell(523.25), 220);
+
+    const bellSvg = document.getElementById('temple-bell-group');
+    if (bellSvg) {
+      bellSvg.classList.remove('bell-ringing');
+      void bellSvg.offsetWidth;
+      bellSvg.classList.add('bell-ringing');
+    }
+
+    const layer = document.getElementById('ripple-layer');
+    if (layer) {
+      for (let i = 0; i < 2; i++) {
+        setTimeout(() => {
+          const ring = document.createElement('div');
+          ring.className = 'ripple-ring w-28 h-28';
+          layer.appendChild(ring);
+          setTimeout(() => ring.remove(), 2200);
+        }, i * 340);
+      }
+    }
+
+    showToast('Đã gõ chuông — chúc bạn thi tốt, gặp nhiều may mắn.', 'ph-bell-ringing');
+  }
+
+  function bindEvents() {
+    const input = document.getElementById('wish-input');
+    const count = document.getElementById('char-count');
+    const errorEl = document.getElementById('wish-error');
+
+    if (input && count) {
+      input.addEventListener('input', () => {
+        count.textContent = `${input.value.length}/180`;
+        if (errorEl && input.value.trim().length > 0) {
+          errorEl.classList.add('hidden');
+        }
+      });
+    }
+
+    document.querySelectorAll('.cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedCategory = btn.getAttribute('data-cat');
+        document.querySelectorAll('.cat-btn').forEach((b) => {
+          b.className = 'cat-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-500/25 text-theme-sub hover:border-amber-500/50 transition cursor-pointer';
+        });
+        btn.className = 'cat-btn active px-2 py-1.5 rounded-lg text-xs font-medium border border-amber-500 bg-amber-500/15 text-amber-500 transition cursor-pointer';
+      });
+    });
+
+    document.querySelectorAll('.color-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedColor = btn.getAttribute('data-color');
+        document.querySelectorAll('.color-btn').forEach((b) => {
+          b.classList.remove('border-2', 'border-amber-500', 'bg-amber-500/12');
+          b.classList.add('border', 'border-slate-500/25');
+        });
+        btn.classList.remove('border', 'border-slate-500/25');
+        btn.classList.add('border-2', 'border-amber-500', 'bg-amber-500/12');
+      });
+    });
+
+    const form = document.getElementById('wish-form');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) {
+          if (errorEl) errorEl.classList.remove('hidden');
+          input.focus();
+          return;
+        }
+
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-btn-text');
+        const author = document.getElementById('wish-author').value.trim() || 'Ẩn danh';
+        const timestamp = new Date().toLocaleString('vi-VN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          day: '2-digit',
+          month: '2-digit'
+        });
+
+        const newWish = {
+          id: 'w_' + Date.now(),
+          text,
+          category: selectedCategory,
+          author,
+          color: selectedColor,
+          likes: 1,
+          timestamp,
+          anchorIndex: Math.floor(Math.random() * TREE_ANCHORS.length)
+        };
+
+        submitBtn.disabled = true;
+        submitText.textContent = 'Đang treo lên cây...';
+
+        const result = await Api.submitWish(newWish, wishes);
+        if (result.ok) {
+          const savedWish = result.wish || newWish;
+          wishes.unshift(savedWish);
+          TreeRenderer.renderTreeWishes(wishes, handleOpenPopover, savedWish.id);
+          renderWishWall();
+          updateStats();
+          Audio.playChime(587.33);
+          showToast(
+            result.source === 'server'
+              ? 'Đã treo đèn lên cây.'
+              : 'Đã treo đèn lên cây (lưu tạm trên máy).',
+            'ph-check-circle'
+          );
+          input.value = '';
+          count.textContent = '0/180';
+          document.getElementById('wish-author').value = '';
+        } else {
+          showToast('Gửi không thành công, bạn thử lại nhé.', 'ph-warning-circle');
+        }
+
+        submitBtn.disabled = false;
+        submitText.textContent = 'Treo lên cây';
+      });
+    }
+
+    const scene = document.getElementById('baobab-scene');
+    if (scene) {
+      scene.addEventListener('click', () => TreeRenderer.closePopover());
+    }
+
+    const searchInput = document.getElementById('wish-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value.trim();
+        renderWishWall();
+      });
+    }
+  }
+
+  function toggleSort() {
+    sortMode = sortMode === 'newest' ? 'popular' : 'newest';
+    const label = document.getElementById('sort-label');
+    if (label) label.textContent = sortMode === 'newest' ? 'Mới nhất' : 'Nhiều vía nhất';
+    renderWishWall();
+  }
+
+  function exportWishCard(id) {
+    const wish = wishes.find((w) => w.id === id);
+    if (!wish) return;
+    const palette = COLOR_MAP[wish.color] || COLOR_MAP.gold;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 900;
+    canvas.height = 520;
+    const ctx = canvas.getContext('2d');
+
+    // Background gradient
+    const bg = ctx.createLinearGradient(0, 0, 900, 520);
+    bg.addColorStop(0, '#0b1324');
+    bg.addColorStop(1, '#182b49');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 900, 520);
+
+    // Accent left bar
+    ctx.fillStyle = palette.accentBorder;
+    ctx.fillRect(48, 56, 8, 408);
+
+    // Header eyebrow
+    ctx.fillStyle = '#f5d78e';
+    ctx.font = '600 18px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('CẦU NGUYỆN DƯỚI CÂY BAO BÁP · 52.01.CNTT.B (HCMUE)', 80, 92);
+
+    // Category pill text
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '500 18px "Be Vietnam Pro", sans-serif';
+    ctx.fillText(`Chủ đề: ${wish.category || 'Khác'}`, 80, 128);
+
+    // Wrapped wish text
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'italic 600 32px "Playfair Display", Georgia, serif';
+    const words = `"${wish.text}"`.split(' ');
+    let line = '';
+    let y = 210;
+    for (const word of words) {
+      const test = line ? `${line} ${word}` : word;
+      if (ctx.measureText(test).width > 740) {
+        ctx.fillText(line, 80, y);
+        line = word;
+        y += 46;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line, 80, y);
+
+    // Footer metadata
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '500 20px "Be Vietnam Pro", sans-serif';
+    ctx.fillText(`— ${wish.author || 'Ẩn danh'}  ·  ${wish.timestamp || ''}`, 80, 444);
+
+    const link = document.createElement('a');
+    link.download = `baobap-${wish.id}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('Đã tải ảnh thẻ lời ước.', 'ph-check-circle');
+  }
+
+  function quickFill(text) {
+    const input = document.getElementById('wish-input');
+    const count = document.getElementById('char-count');
+    const errorEl = document.getElementById('wish-error');
+    if (!input) return;
+    input.value = text;
+    if (count) count.textContent = `${text.length}/180`;
+    if (errorEl) errorEl.classList.add('hidden');
+    input.focus();
+  }
+
+  function focusWishForm() {
+    const input = document.getElementById('wish-input');
+    if (!input) return;
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => input.focus(), 420);
+  }
+
+  function showToast(msg, iconClass = 'ph-sparkle') {
+    const toast = document.getElementById('toast');
+    const toastIcon = document.getElementById('toast-icon');
+    if (!toast) return;
+    document.getElementById('toast-msg').textContent = msg;
+    if (toastIcon) {
+      toastIcon.className = `ph ${iconClass} text-base shrink-0`;
+    }
+    toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2');
+    }, 3400);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  return {
+    init,
+    loadWishes,
+    setFilter,
+    toggleSort,
+    exportWishCard,
+    sendVibe,
+    ringBell,
+    quickFill,
+    focusWishForm
+  };
+})();
+
+window.addEventListener('DOMContentLoaded', () => {
+  window.BaobabApp.App.init();
+});
