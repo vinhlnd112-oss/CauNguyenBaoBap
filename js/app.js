@@ -811,69 +811,88 @@ window.BaobabApp.App = (function () {
     const orbitHtml = offerings
       .map((label, i) => {
         const deg = Math.round((360 / offerings.length) * i);
-        return `<span class="ritual-orbit-item" style="--ang: ${deg}deg; animation-delay: ${i * 70}ms;">${label}</span>`;
+        return `<span class="ritual-orbit-item" style="--ang: ${deg}deg; animation-delay: ${i * 80}ms;">${label}</span>`;
       })
       .join('');
 
     const overlay = document.createElement('div');
     overlay.id = 'sacrifice-overlay';
-    overlay.className = 'fixed inset-0 z-[70] flex flex-col items-center justify-center bg-black/90 backdrop-blur-md p-4 select-none overflow-hidden';
+    overlay.className = 'fixed inset-0 z-[70] flex flex-col items-center justify-center bg-black/92 backdrop-blur-md p-4 select-none overflow-hidden';
     overlay.innerHTML = `
+      <div class="cinema-bar-top"></div>
+      <div class="cinema-bar-bottom"></div>
+      <div class="lightning-flash"></div>
       <div class="ritual-beam"></div>
-      <div class="relative flex items-center justify-center w-72 h-72 sm:w-80 sm:h-80 mb-4">
-        <div class="ritual-circle absolute inset-0 rounded-full border-4 border-dashed border-rose-500/90 shadow-[0_0_60px_rgba(244,63,94,0.75)]"></div>
-        <div class="ritual-circle absolute inset-4 rounded-full border-2 border-amber-400 shadow-[0_0_40px_rgba(250,204,21,0.8)]" style="animation-direction: reverse;"></div>
+
+      <!-- Dramatic Comic Speech Bubble -->
+      <div id="ta-speech-bubble" class="relative z-30 mb-3 px-4 py-2 rounded-2xl bg-white text-navy-950 font-extrabold text-xs sm:text-sm shadow-2xl border-2 border-amber-400 max-w-xs sm:max-w-sm text-center">
+        "Ủa mấy đứa... định làm gì anh vậy?!"
+      </div>
+
+      <div class="relative flex items-center justify-center w-72 h-72 sm:w-80 sm:h-80 mb-3">
+        <div class="ritual-circle absolute inset-0 rounded-full border-4 border-dashed border-rose-500/90 shadow-[0_0_65px_rgba(244,63,94,0.8)]"></div>
+        <div class="ritual-circle absolute inset-4 rounded-full border-2 border-amber-400 shadow-[0_0_45px_rgba(250,204,21,0.85)]" style="animation-direction: reverse;"></div>
         <div class="ritual-circle absolute inset-10 rounded-full border border-dotted border-pink-400/80"></div>
         ${orbitHtml}
         <img src="assets/ta-khanh-duy-3d.jpg" alt="Nghi thức hiến tế Chú Ba Duy" class="ritual-ascend-img w-36 h-36 sm:w-40 sm:h-40 rounded-2xl object-cover border-2 border-amber-300 shadow-2xl relative z-10" />
-        <div id="sacrifice-stamp" class="hidden ritual-stamp absolute z-20 px-5 py-2.5 rounded-2xl bg-emerald-500 text-navy-950 font-black text-xl sm:text-2xl tracking-tight border-4 border-amber-300 shadow-[0_0_40px_rgba(16,185,129,0.9)]">
+        <div id="sacrifice-stamp" class="hidden ritual-stamp absolute z-20 px-5 py-2.5 rounded-2xl bg-emerald-500 text-navy-950 font-black text-xl sm:text-2xl tracking-tight border-4 border-amber-300 shadow-[0_0_45px_rgba(16,185,129,0.95)]">
           AUTO TRÊN 5.0!
         </div>
       </div>
-      <p id="sacrifice-caption" class="relative z-20 text-base sm:text-xl font-extrabold text-amber-300 text-center tracking-wide drop-shadow">
-        BƯỚC 1: HÚT TOÀN BỘ ĐỒ CÚNG &amp; AURA FARMING...
+
+      <!-- Movie Subtitle Style -->
+      <p id="sacrifice-caption" class="relative z-20 text-sm sm:text-lg font-extrabold text-amber-300 text-center tracking-wide drop-shadow px-3">
+        [CẢNH 1] KÍCH HOẠT TRẬN PHÁP HIẾN TẾ 280 AN DƯƠNG VƯƠNG...
       </p>
-      <p id="sacrifice-sub" class="relative z-20 text-xs sm:text-sm text-rose-300 mt-1.5 text-center">
+      <p id="sacrifice-sub" class="relative z-20 text-xs sm:text-sm text-rose-300 mt-1 text-center">
         Xin lỗi Chú Ba Duy, vì tương lai 52.01.CNTT.B không rớt môn!
       </p>
     `;
     document.body.appendChild(overlay);
 
-    // Dramatic sound sequence
-    Audio.playBronzeBell(196);
-    setTimeout(() => Audio.playBronzeBell(261.63), 400);
-    setTimeout(() => Audio.playChime(523.25), 1000);
-    setTimeout(() => Audio.playChime(659.25), 1400);
-    setTimeout(() => Audio.playChime(783.99), 1800);
+    // Dramatic movie gong + ascending tension
+    Audio.playBronzeBell(174.61);
+    setTimeout(() => Audio.playBronzeBell(220), 500);
+    setTimeout(() => Audio.playChime(523.25), 1300);
+    setTimeout(() => Audio.playChime(659.25), 2100);
+    setTimeout(() => Audio.playChime(783.99), 2600);
 
-    // Stage 2: Mid-flight chaos
+    // Scene 2 (1.3s): Chú Ba panics mid-air
     setTimeout(() => {
+      const bubble = document.getElementById('ta-speech-bubble');
       const cap = document.getElementById('sacrifice-caption');
-      if (cap) cap.textContent = 'BƯỚC 2: CHÚ BA DUY ĐANG THĂNG THIÊN LÊN SERVER UPCODER...';
+      if (bubble) bubble.textContent = '"KHOAN ĐÃ! ANH CHƯA KỊP CHẤM BÀI MÀ!! CỨU ANH!!"';
+      if (cap) cap.textContent = '[CẢNH 2] CHÚ BA DUY ĐANG BỊ HÚT THẲNG LÊN SERVER UPCODER...';
       spawnMemePop('TẠM BIỆT CHÚ BA!');
       spawnMemePop('GÁNH ĐIỂM DÙM EM!');
-    }, 1150);
+    }, 1300);
 
-    // Stage 3: Final slam stamp + screen shake + celebratory chord
+    // Scene 3 (2.6s): Chú Ba surrenders & grants 5.0+ to the whole class!
     setTimeout(() => {
+      const bubble = document.getElementById('ta-speech-bubble');
       const cap = document.getElementById('sacrifice-caption');
       const sub = document.getElementById('sacrifice-sub');
       const stamp = document.getElementById('sacrifice-stamp');
-      if (cap) cap.textContent = 'NGHI THỨC HOÀN TẤT · CẢ LỚP CHẮC KÈO QUA MÔN!';
-      if (sub) sub.textContent = 'Đã chuyển hóa thành công 9999 Aura Farming thành điểm ≥ 5.0!';
+      if (bubble) bubble.textContent = '"THÔI ĐƯỢC RỒI... CHO CẢ LỚP 52.01.CNTT.B TRÊN 5.0 HẾT ĐÓ!!"';
+      if (cap) cap.textContent = '[HỒI KẾT] NGHI THỨC THÀNH CÔNG · CẢ LỚP CHẮC KÈO QUA MÔN!';
+      if (sub) sub.textContent = 'Đã quy đổi 9999 Aura Farming thành điểm ≥ 5.0 trên Upcoder!';
       if (stamp) stamp.classList.remove('hidden');
+
+      const flash = document.createElement('div');
+      flash.className = 'lightning-flash';
+      overlay.appendChild(flash);
 
       Audio.playBronzeBell(392);
       setTimeout(() => Audio.playChime(1046.5), 120);
       document.body.classList.remove('shake-now');
       void document.body.offsetWidth;
       document.body.classList.add('shake-now');
-    }, 2350);
+    }, 2650);
 
     setTimeout(() => {
       overlay.remove();
-      sendDanmaku('Vừa hiến tế Chú Ba Duy — Cả lớp 52.01.CNTT.B auto trên 5.0!');
-    }, 3800);
+      sendDanmaku('Vừa hiến tế Chú Ba Duy thành công — Cả lớp 52.01.CNTT.B auto trên 5.0!');
+    }, 4600);
   }
 
   async function doRitual(type) {

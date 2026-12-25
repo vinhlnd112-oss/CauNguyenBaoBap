@@ -346,6 +346,52 @@ body.bua-mode h1 {
   animation: stampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes letterboxIn {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes lightningFlash {
+  0%, 100% { opacity: 0; }
+  12% { opacity: 0.75; }
+  20% { opacity: 0; }
+  28% { opacity: 0.55; }
+  40% { opacity: 0; }
+}
+
+.cinema-bar-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: #000;
+  z-index: 80;
+  transform-origin: top;
+  animation: letterboxIn 0.35s ease-out forwards;
+}
+
+.cinema-bar-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: #000;
+  z-index: 80;
+  transform-origin: bottom;
+  animation: letterboxIn 0.35s ease-out forwards;
+}
+
+.lightning-flash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 75;
+  pointer-events: none;
+  animation: lightningFlash 0.7s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .canopy-sway,
   .canopy-sway-alt,
