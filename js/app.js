@@ -1105,41 +1105,74 @@ window.BaobabApp.App = (function () {
     }
   }
 
+  const HK1_EXAMS = [
+    { name: 'Triết học Mác – Lênin', iso: '2026-12-22T15:30:00+07:00' },
+    { name: 'Lập trình cơ bản', iso: '2026-12-26T07:30:00+07:00' },
+    { name: 'Cơ sở toán CNTT (B.111)', iso: '2026-12-30T07:00:00+07:00' },
+    { name: 'Toán rời rạc (B.110)', iso: '2026-12-31T15:30:00+07:00' },
+    { name: 'Tâm lý học đại cương (C.201)', iso: '2027-01-12T15:30:00+07:00' },
+    { name: 'Pháp luật đại cương (C.202)', iso: '2027-01-14T09:30:00+07:00' }
+  ];
+
+  function formatCountdown(diffSec) {
+    const days = Math.floor(diffSec / 86400);
+    const h = String(Math.floor((diffSec % 86400) / 3600)).padStart(2, '0');
+    const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+    const s = String(diffSec % 60).padStart(2, '0');
+    return days > 0 ? `${days}d ${h}:${m}:${s}` : `${h}:${m}:${s}`;
+  }
+
   function startExamCountdown() {
     const cdEl = document.getElementById('exam-countdown');
+    const nameEl = document.getElementById('exam-next-name');
     const msgEl = document.getElementById('exam-panic-msg');
+    const progText = document.getElementById('hk1-progress-text');
+    const progBar = document.getElementById('hk1-progress-bar');
     if (!cdEl) return;
 
     function tick() {
       const now = new Date();
-      const target = new Date(now);
-      target.setHours(7, 30, 0, 0);
-      if (target <= now) {
-        target.setDate(target.getDate() + 1);
-      }
-      const diffSec = Math.max(0, Math.floor((target - now) / 1000));
-      const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
-      const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
-      const s = String(diffSec % 60).padStart(2, '0');
-      cdEl.textContent = `${h}:${m}:${s}`;
+      let passedCount = 0;
+      let nextExam = null;
 
-      if (msgEl) {
-        if (diffSec > 6 * 3600) msgEl.textContent = 'Còn kịp ôn mảng 2 chiều & chuỗi, bình tĩnh!';
-        else if (diffSec > 2 * 3600) msgEl.textContent = 'Đừng học tủ nữa, niệm chú long long đi là vừa.';
-        else msgEl.textContent = 'Chú Ba Duy & Cây Bao Báp toàn quyền gánh team!';
+      for (const exam of HK1_EXAMS) {
+        const dt = new Date(exam.iso);
+        if (dt <= now) {
+          passedCount += 1;
+        } else if (!nextExam) {
+          nextExam = { ...exam, dt };
+        }
       }
 
-      // Update multi-subject HK1 countdown cards
+      if (progText) progText.textContent = `Tiến độ: ${passedCount} / ${HK1_EXAMS.length} môn ✓`;
+      if (progBar) progBar.style.width = `${Math.round((passedCount / HK1_EXAMS.length) * 100)}%`;
+
+      if (nextExam) {
+        const diffSec = Math.max(0, Math.floor((nextExam.dt - now) / 1000));
+        if (nameEl) nameEl.textContent = nextExam.name;
+        cdEl.textContent = formatCountdown(diffSec);
+        if (msgEl) {
+          if (diffSec > 24 * 3600) msgEl.textContent = 'Còn kịp ôn kỹ, bình tĩnh!';
+          else if (diffSec > 2 * 3600) msgEl.textContent = 'Sắp tới giờ G rồi, niệm chú qua môn đi!';
+          else msgEl.textContent = 'Chú Ba Duy & Cây Bao Báp toàn quyền gánh team!';
+        }
+      } else {
+        if (nameEl) nameEl.textContent = 'Học kỳ 1';
+        cdEl.textContent = '00:00:00';
+        if (msgEl) msgEl.textContent = 'Đã vượt hết toàn bộ môn HK1 — Chúc mừng cả lớp!';
+      }
+
+      // Live per-second countdown for every subject card
       document.querySelectorAll('[data-exam-cd]').forEach((el) => {
         const dt = new Date(el.getAttribute('data-exam-cd'));
         const sec = Math.floor((dt - now) / 1000);
         if (sec <= 0) {
-          el.textContent = 'Đã đến giờ thi!';
+          el.textContent = 'Đã thi ✓';
+          el.classList.remove('text-amber-400', 'text-rose-400', 'text-sky-400');
+          el.classList.add('text-emerald-400');
           return;
         }
-        const days = Math.floor(sec / 86400);
-        const hrs = Math.floor((sec % 86400) / 3600);
-        el.textContent = days > 0 ? `Còn ${days} ngày ${hrs}h` : `Còn ${hrs}h`;
+        el.textContent = formatCountdown(sec);
       });
     }
 
