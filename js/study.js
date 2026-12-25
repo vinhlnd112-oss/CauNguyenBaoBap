@@ -82,7 +82,7 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     long long L, R, cnt = 0, sum = 0;
-    if (!(cin >> L >> R)) return 0;
+    cin >> L >> R;
     for (long long x = L; x <= R; ++x) {
         if (isPrime(x)) {
             cnt++;
@@ -108,7 +108,7 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int n;
-    if (!(cin >> n)) return 0;
+    cin >> n;
     long long mx1 = LLONG_MIN, mx2 = LLONG_MIN;
     for (int i = 0; i < n; ++i) {
         long long x; cin >> x;
@@ -139,7 +139,7 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int n;
-    if (!(cin >> n)) return 0;
+    cin >> n;
     long long mainDiag = 0, subDiag = 0;
     for (int i = 0; i < n; ++i) {
         for (int j = 0; j < n; ++j) {
@@ -200,7 +200,7 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     string s;
-    if (!(cin >> s)) return 0;
+    cin >> s;
     string rev = s;
     reverse(rev.begin(), rev.end());
     cout << (s == rev ? "YES" : "NO") << "\\n";
@@ -235,6 +235,77 @@ int main() {
         long long g = getGcd(a, b);
         long long lcm = (a / g) * b;
         cout << g << " " << lcm << "\\n";
+    }
+    return 0;
+}`
+    },
+    {
+      id: 'p7',
+      level: 'Dễ · Vòng lặp while',
+      title: 'Bài 7: Đếm chữ số, tổng chữ số & chữ số lớn nhất của N',
+      desc: 'Cho số nguyên không âm N (0 ≤ N ≤ 10¹⁸). In ra số lượng chữ số, tổng các chữ số và chữ số lớn nhất của N.',
+      sampleIn: '5092',
+      sampleOut: '4 16 9',
+      trap: 'Bẫy test ẩn: Khi N = 0, vòng lặp while (n > 0) sẽ KHÔNG chạy → Phải xử lý riêng trường hợp n == 0 (in 1 0 0)!',
+      code: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    long long n;
+    cin >> n;
+    if (n == 0) {
+        cout << "1 0 0\\n";
+        return 0;
+    }
+    int cnt = 0, sum = 0, mx = 0;
+    while (n > 0) {
+        int d = n % 10;
+        cnt++;
+        sum += d;
+        if (d > mx) mx = d;
+        n /= 10;
+    }
+    cout << cnt << " " << sum << " " << mx << "\\n";
+    return 0;
+}`
+    },
+    {
+      id: 'p8',
+      level: 'Khá · Struct & Sắp xếp',
+      title: 'Bài 8: Struct Sinh viên — Sắp xếp giảm dần theo điểm TB',
+      desc: 'Nhập N sinh viên gồm: họ tên (có dấu cách) và điểm TB. Sắp xếp danh sách giảm dần theo điểm TB và in ra.',
+      sampleIn: '2\nNguyen Van A\n7.5\nTran Thi B\n8.8',
+      sampleOut: 'Tran Thi B 8.80\nNguyen Van A 7.50',
+      trap: 'Bẫy test ẩn: Nhớ cin.ignore() TRƯỚC mỗi lần getline(cin, sv.ten) sau khi nhập số (n hoặc điểm)!',
+      code: `#include <bits/stdc++.h>
+using namespace std;
+
+struct SinhVien {
+    string ten;
+    double dtb;
+};
+
+bool cmp(SinhVien a, SinhVien b) {
+    return a.dtb > b.dtb;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;
+    cin >> n;
+    SinhVien ds[105];
+    for (int i = 0; i < n; ++i) {
+        cin.ignore();
+        getline(cin, ds[i].ten);
+        cin >> ds[i].dtb;
+    }
+    sort(ds, ds + n, cmp);
+    cout << fixed << setprecision(2);
+    for (int i = 0; i < n; ++i) {
+        cout << ds[i].ten << " " << ds[i].dtb << "\\n";
     }
     return 0;
 }`
@@ -369,7 +440,12 @@ int main() {
     const pane = document.getElementById('study-problems-pane');
     if (!pane || pane.dataset.rendered === '1') return;
     pane.dataset.rendered = '1';
-    pane.innerHTML = UPCODER_PROBLEMS.map(
+    const checklist = `
+      <div class="rounded-xl bg-amber-500/10 border border-amber-500/35 p-3 text-xs space-y-1">
+        <div class="font-bold text-amber-400">Checklist cấp tốc trước khi bấm Submit Upcoder:</div>
+        <div class="text-theme-main leading-relaxed">1) Đổi <code class="text-amber-300">int → long long</code> nếu N ≥ 10⁹ · 2) Nhớ <code class="text-amber-300">cin.ignore()</code> trước <code class="text-amber-300">getline</code> · 3) Không in thừa chữ "Nhap n:" hay dấu cách cuối dòng · 4) Test thử trường hợp biên <code class="text-amber-300">n = 0, n = 1</code>, số âm.</div>
+      </div>`;
+    pane.innerHTML = checklist + UPCODER_PROBLEMS.map(
       (p, i) => `
       <details class="surface-sub rounded-xl p-3.5 space-y-2.5" ${i === 0 ? 'open' : ''}>
         <summary class="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2">
