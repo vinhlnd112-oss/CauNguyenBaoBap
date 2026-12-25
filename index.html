@@ -58,6 +58,7 @@
   <script defer src="js/baobab-art.js"></script>
   <script defer src="js/fortune.js"></script>
   <script defer src="js/minigame.js"></script>
+  <script defer src="js/study.js"></script>
   <script defer src="js/chat.js"></script>
   <script defer src="js/tree-renderer.js"></script>
   <script defer src="js/api.js"></script>
@@ -85,6 +86,38 @@
     <div class="marquee-track text-xs font-medium tracking-wide">
       <span class="px-6">THÔNG BÁO KHẨN: MAI THI LẬP TRÌNH CƠ BẢN (COMP1010) TRÊN UPCODER · CẤM QUÊN DẤU CHẤM PHẨY ; · NHỚ ĐỔI INT SANG LONG LONG · QUÊN CIN.IGNORE() LÀ WA KHÓC KHÔNG RA TIẾNG · ĂN BÒ BÍA NƯỚC MÍA CỔNG 280 AN DƯƠNG VƯƠNG LẤY SỨC AC 10/10 ·</span>
       <span class="px-6">THÔNG BÁO KHẨN: MAI THI LẬP TRÌNH CƠ BẢN (COMP1010) TRÊN UPCODER · CẤM QUÊN DẤU CHẤM PHẨY ; · NHỚ ĐỔI INT SANG LONG LONG · QUÊN CIN.IGNORE() LÀ WA KHÓC KHÔNG RA TIẾNG · ĂN BÒ BÍA NƯỚC MÍA CỔNG 280 AN DƯƠNG VƯƠNG LẤY SỨC AC 10/10 ·</span>
+    </div>
+  </div>
+
+  <!-- COMP1010 Study & Quiz Modal -->
+  <div id="study-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4" onclick="if(event.target===this) window.BaobabApp.Study.close()">
+    <div class="surface-floating rounded-2xl p-4 sm:p-5 max-w-2xl w-full max-h-[88dvh] flex flex-col border border-amber-500/40">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-500/20">
+        <div>
+          <h3 class="text-base font-bold text-theme-main flex items-center gap-2">
+            <i class="ph ph-graduation-cap text-amber-500 text-xl"></i>
+            <span>Ôn kiến thức COMP1010 (Lập trình cơ bản)</span>
+          </h3>
+          <p class="text-[11px] text-theme-sub mt-0.5">
+            Tài liệu tham khảo: <a href="https://github.com/remyvnkhiemtruong/fit-documents/tree/main/courses/COMP1010" target="_blank" rel="noopener" class="underline text-amber-400 hover:text-amber-300">FIT-HCMUE fit-documents</a>
+          </p>
+        </div>
+        <button type="button" onclick="window.BaobabApp.Study.close()" class="text-theme-sub hover:text-theme-main p-1 cursor-pointer" aria-label="Đóng">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="surface-sub rounded-xl p-1 inline-flex items-center gap-1 self-start mb-3">
+        <button type="button" onclick="window.BaobabApp.Study.setTab('read')" data-study-tab="read" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 transition cursor-pointer">
+          Đọc nhanh trọng tâm
+        </button>
+        <button type="button" onclick="window.BaobabApp.Study.setTab('quiz')" data-study-tab="quiz" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer">
+          Quiz trắc nghiệm (10 câu)
+        </button>
+      </div>
+
+      <div id="study-read-pane" class="overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
+      <div id="study-quiz-pane" class="hidden overflow-y-auto custom-scroll pr-1 flex-1"></div>
     </div>
   </div>
 
@@ -196,15 +229,23 @@
           </div>
 
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
-            <button type="button" onclick="window.BaobabApp.Minigame.open()" class="min-h-[40px] px-3 py-2 rounded-xl theme-pill border border-rose-500/40 text-rose-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+            <button type="button" onclick="window.BaobabApp.Study.open('read')" class="min-h-[38px] px-3 py-2 rounded-xl theme-pill border border-sky-500/40 text-sky-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+              <i class="ph ph-book-open text-base"></i>
+              <span>Ôn COMP1010</span>
+            </button>
+            <button type="button" onclick="window.BaobabApp.Study.open('quiz')" class="min-h-[38px] px-3 py-2 rounded-xl theme-pill border border-amber-500/40 text-amber-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+              <i class="ph ph-exam text-base"></i>
+              <span>Quiz C++</span>
+            </button>
+            <button type="button" onclick="window.BaobabApp.Minigame.open()" class="min-h-[38px] px-3 py-2 rounded-xl theme-pill border border-rose-500/40 text-rose-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
               <i class="ph ph-bug text-base"></i>
               <span>Diệt bug (15s)</span>
             </button>
-            <button id="upcoder-sim-btn" type="button" onclick="window.BaobabApp.App.simulateUpcoder()" class="min-h-[40px] px-3.5 py-2 rounded-xl theme-pill border border-emerald-500/40 text-emerald-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+            <button id="upcoder-sim-btn" type="button" onclick="window.BaobabApp.App.simulateUpcoder()" class="min-h-[38px] px-3 py-2 rounded-xl theme-pill border border-emerald-500/40 text-emerald-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
               <i class="ph ph-play-circle text-base"></i>
               <span>Nộp thử Upcoder</span>
             </button>
-            <button type="button" onclick="window.BaobabApp.App.sendExamVibe()" class="col-span-2 sm:col-span-1 min-h-[40px] px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
+            <button type="button" onclick="window.BaobabApp.App.sendExamVibe()" class="col-span-2 sm:col-span-1 min-h-[38px] px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
               <i class="ph ph-hands-praying text-base"></i>
               <span>Xin vía LTCB</span>
               <span id="exam-vibe-count" class="px-1.5 py-0.5 rounded bg-navy-950/15 text-xs font-bold">0</span>
