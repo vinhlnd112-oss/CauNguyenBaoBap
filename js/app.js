@@ -1025,14 +1025,14 @@ window.BaobabApp.App = (function () {
   const HCMUE_MEMES = [
     '"Chú Ba sáng ngời ngợi giữa đền · Aura Farming +9999." — Khánh Chi',
     '"Khi cây Bao Báp không còn là nhân vật chính... mà sang Anh Ba Duy." — Lê Nguyễn Đức Vinh',
+    '"Vào CNTT tưởng làm hacker màn hình đen chữ xanh, ai ngờ chiều 31/12 ngồi vẽ đồ thị Euler ở B.110."',
+    '"Tính định thức ma trận n×n rách cả giấy nháp, cuối cùng sai dấu trừ ở dòng cuối — Cơ sở toán B.111."',
+    '"Não quen if-else 0 với 1, học thuộc Pháp luật đại cương dính Memory Leak toàn tập."',
+    '"Segmentation Fault dòng 45 còn fix được, chứ tâm lý loài người thì VLE cũng bó tay."',
+    '"Người ta bảo giỏi code phải giỏi toán. Học Toán rời rạc xong thấy mình vừa dốt code lại vừa lú toán."',
     '"Cây Bao Báp 1993 từ Angola còn sống khỏe ở 280 ADV, huống chi anh em 52.01.CNTT.B trước đề Upcoder."',
-    '"Đừng để học lại như cây Bao Báp mọc rễ ở 280 An Dương Vương nhé mấy ông ơi!"',
-    '"Sáng đi thi chỉ sợ 2 thứ: 1 là kẹt xe ngập nước An Dương Vương, 2 là Upcoder báo WA ở test 10/10."',
-    '"Học ở đường An Dương Vương nhớ giữ kỹ nỏ thần, coi chừng trượt điểm chữ."',
-    '"Đi thang máy ở trường đau tim 1, bấm Submit Upcoder chờ chấm test đau tim 10."',
-    '"Cả trường âm thịnh dương suy, mấy anh em CNTT phải AC 100% mới giữ được uy tín."',
-    '"Code 2 tiếng chạy mượt trên máy, nộp lên Upcoder báo Compile Error vì thiếu 1 dấu chấm phẩy ;."',
-    '"Quên cin.ignore() trước getline() là bài học đắt giá nhất đời sinh viên COMP1010."'
+    '"Sáng đi thi chỉ sợ 2 thứ: 1 là kẹt xe An Dương Vương, 2 là Upcoder báo WA ở test 10/10."',
+    '"Đi thang máy ở trường đau tim 1, bấm Nộp bài VLE chờ mạng xoay đau tim 10."'
   ];
   let memeIdx = 0;
 
@@ -1200,14 +1200,21 @@ window.BaobabApp.App = (function () {
     sendDanmaku(`Xin vía qua môn ${subject}!`);
   }
 
+  const LECTURER_MEMES = {
+    bow_huyen: 'Lạy cô Lê Thị Huyền: Xin đừng sai dấu trừ ở dòng cuối định thức ma trận!',
+    bow_huy: 'Lạy thầy Trần Quang Huy: Cho em vẽ đồ thị Euler mượt mà chiều 31/12 đón Giao thừa!',
+    bow_vle_tl: 'Lạy Server VLE: Segmentation Fault em fix được, xin đừng lag lúc em làm Tâm lý học!',
+    bow_vle_pl: 'Lạy Server VLE: Não em dính Memory Leak với điều luật rồi, cho em khoanh đâu trúng đó!'
+  };
+
   async function bowLecturer(type, person, subject) {
     const el = document.getElementById(`ritual-${type}`);
     if (el) el.textContent = Number(el.textContent || 0) + 1;
 
     Audio.playHeroFanfare();
-    if (window.BaobabApp.FX) window.BaobabApp.FX.burst(42);
-    spawnMemePop(`LẠY ${person.toUpperCase()} ĐỘ ${subject.toUpperCase()}!`);
-    showToast(`Đã lạy ${person} 1 lạy — mong qua môn ${subject} thật êm!`, 'ph-hands-praying');
+    if (window.BaobabApp.FX) window.BaobabApp.FX.burst(46);
+    spawnMemePop(`LẠY ${person.toUpperCase()}!`);
+    showToast(LECTURER_MEMES[type] || `Đã lạy ${person} — mong qua môn ${subject}!`, 'ph-hands-praying');
     sendDanmaku(`Lạy ${person} độ qua môn ${subject}!`);
 
     if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
