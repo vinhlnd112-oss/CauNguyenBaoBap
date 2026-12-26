@@ -683,7 +683,7 @@ window.BaobabApp.App = (function () {
       fullTitle: 'Đàn lễ Cơ sở toán CNTT · COMP1800 (B.111)',
       metaKey: 'bow_cst',
       marquee: 'ĐANG ĐẾM NGƯỢC CƠ SỞ TOÁN TRONG CNTT (30/12 · 07:00 · B.111) · CẤM SAI DẤU TRỪ DÒNG CUỐI MA TRẬN · NHỚ MANG CASIO FX-580 ĐẦY PIN · ĂN BÒ BÍA NƯỚC MÍA 280 ADV LẤY SỨC VƯỢT B.111 ·',
-      wishPlaceholder: 'VD: Qua môn Cơ sở toán B.111 trên 5.0, tính định thức không sai dấu trừ, Casio bấm phát ra luôn...',
+      wishPlaceholder: 'VD: Qua môn Cơ sở toán B.111 trên 5.5, né 5.4 đau đớn, tính định thức không sai dấu trừ...',
       danmakuPresets: [
         { label: 'det(A) = 1!', text: 'DET(A) = 1 ĐẸP NHƯ MƠ!' },
         { label: 'Casio độ!', text: 'CASIO FX-580 ĐỘ PHÒNG B.111!' },
@@ -691,7 +691,7 @@ window.BaobabApp.App = (function () {
         { label: 'Bao Báp cứu!', text: 'CÂY BAO BÁP 1993 GÁNH CƠ SỞ TOÁN!' }
       ],
       quickWishes: [
-        { label: 'Qua Cơ sở toán B.111', text: 'Thi Cơ sở toán trong CNTT phòng B.111 qua mượt trên 5.0, không học lại' },
+        { label: 'Qua Cơ sở toán ≥ 5.5', text: 'Thi Cơ sở toán trong CNTT phòng B.111 qua mượt trên 5.5, né 5.4 không học lại' },
         { label: 'Không sai dấu trừ', text: 'Tính định thức ma trận 1 phát ra đúng, không sai dấu trừ ở dòng cuối' },
         { label: 'Cả lớp cùng qua', text: 'Cả lớp 52.01.CNTT.B qua gọn Cơ sở toán CNTT không ai rớt nhịp' }
       ],
@@ -708,14 +708,14 @@ window.BaobabApp.App = (function () {
         'KHÔNG SAI DẤU TRỪ DÒNG CUỐI!',
         'CASIO FX-580 ĐỘ!',
         'MA TRẬN KHẢ NGHỊCH 100%!',
-        'B.111 XANH MƯỢT TRÊN 5.0!',
-        'CẤM RÁCH GIẤY NHÁP!'
+        'B.111 XANH MƯỢT ≥ 5.5!',
+        'NÉ ÁN 5.4 ĐAU ĐỚN!'
       ],
       grandRitual: {
         badge: 'ĐẠI LỄ TRIỆU HỒI BUFF · PHÒNG B.111',
         title: 'KHAI ĐÀN GIẢI HẠN MA TRẬN',
         orbitItems: ['CASIO fx-580', 'det(A) = 1', 'Xấp giấy nháp', 'Cấm nhầm dấu -', 'Bò bía 280 ADV', 'B.111 PASS'],
-        stamp: 'CHỨNG NHẬN: 52.01.CNTT.B QUA CƠ SỞ TOÁN ≥ 5.0!',
+        stamp: 'CHỨNG NHẬN: 52.01.CNTT.B QUA CƠ SỞ TOÁN ≥ 5.5!',
         verdict: 'Cây Bao Báp 1993 đã niêm phong toàn bộ lỗi sai dấu trừ tại phòng B.111. Nhớ sạc pin não và mang Casio nhé!'
       },
       offerings: [
@@ -1215,6 +1215,7 @@ window.BaobabApp.App = (function () {
   }
 
   const HCMUE_MEMES = [
+    '"Ám ảnh lớn nhất đời sinh viên HCMUE không phải điểm 0, mà là 5.4 thiếu đúng 0.1 để qua môn (5.5 mới đậu!)."',
     '"Tính định thức ma trận n×n rách cả giấy nháp, cuối cùng sai dấu trừ ở dòng cuối — Cơ sở toán B.111."',
     '"Vào CNTT tưởng làm hacker màn hình đen chữ xanh, ai ngờ chiều 31/12 ngồi vẽ đồ thị Euler ở B.110."',
     '"Não quen if-else 0 với 1, học thuộc Pháp luật đại cương dính Memory Leak toàn tập."',
