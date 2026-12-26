@@ -1,6 +1,6 @@
 /**
  * Hardware-accelerated HTML5 Canvas particle burst (confetti & golden sparks)
- * for wishes, Upcoder AC, TA rituals, and subject blessings.
+ * for wishes, grand rituals, and subject blessings.
  */
 window.BaobabApp = window.BaobabApp || {};
 

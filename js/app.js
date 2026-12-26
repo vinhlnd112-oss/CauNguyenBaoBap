@@ -460,8 +460,6 @@ window.BaobabApp.App = (function () {
       if (e.key === 'Escape') {
         TreeRenderer.closePopover();
         if (window.BaobabApp.Fortune) window.BaobabApp.Fortune.close();
-        if (window.BaobabApp.Minigame) window.BaobabApp.Minigame.close();
-        if (window.BaobabApp.Study) window.BaobabApp.Study.close();
         if (window.BaobabApp.Chat) window.BaobabApp.Chat.close();
       }
     });
@@ -673,7 +671,6 @@ window.BaobabApp.App = (function () {
   }
 
   let lastMeta = {
-    examVibes: 0, incense: 0, semicolon: 0, longlong: 0, bugsmash: 0,
     bow_cst: 0, bow_trr: 0, bow_vle_tl: 0, bow_vle_pl: 0,
     off_1: 0, off_2: 0, off_3: 0, off_4: 0
   };
@@ -869,59 +866,12 @@ window.BaobabApp.App = (function () {
         { key: 'off_1', title: 'Chống Memory Leak luật', sub: 'Nhớ sạch điều khoản', pop: 'RAM ĐẦY ĐIỀU LUẬT!', toast: 'Đã chống tràn bộ nhớ — thuộc làu cấu thành vi phạm!' },
         { key: 'off_2', title: 'Thắp nhang server VLE', sub: 'Chốt sổ C.202 êm ru', pop: 'VLE KHÔNG LAG!', toast: 'Đã thắp nhang server VLE — nộp bài 1 phát ăn ngay!' },
         { key: 'off_3', title: 'Cúng câu tình huống', sub: 'Khoanh phát đúng luật', pop: 'ĐÚNG LUẬT 100%!', toast: 'Đã cúng câu tình huống — không nhầm lỗi cố ý/vô ý!' },
-        { key: 'off_4', title: 'Đập tan bóng ma học lại', sub: '6/6 môn về ăn Tết ngon', pop: 'AUTO VỀ ĂN TẾT!', toast: 'BỐP! Quét sạch môn cuối, hẹn gặp lại HK2!', shake: true }
-      ]
-    },
-    comp1010: {
-      id: 'comp1010',
-      shortName: 'Lập trình cơ bản',
-      fullTitle: 'Đàn lễ Lập trình cơ bản · COMP1010 (Upcoder C++)',
-      metaKey: 'examVibes',
-      marquee: 'LẬP TRÌNH CƠ BẢN (COMP1010) · CẤM QUÊN DẤU CHẤM PHẨY ; · ĐỔI INT SANG LONG LONG · NHỚ CIN.IGNORE() TRƯỚC GETLINE() ·',
-      wishPlaceholder: 'VD: Code C++ Upcoder xanh nguyên cây 10/10, không dính CE, không quên cin.ignore()...',
-      danmakuPresets: [
-        { label: 'AC 10/10!', text: 'AC 10/10 XANH LÉT UPCODER!' },
-        { label: 'Nhớ ; & long long', text: 'NHỚ DẤU ; VÀ LONG LONG!' },
-        { label: 'cin.ignore() độ!', text: 'NHỚ CIN.IGNORE() TRƯỚC GETLINE!' },
-        { label: 'Bao Báp độ!', text: 'CÂY BAO BÁP ĐỘ COMP1010!' }
-      ],
-      quickWishes: [
-        { label: 'AC 100% test case', text: 'Thi Lập trình cơ bản Upcoder AC 100% test case, xanh nguyên cây' },
-        { label: 'Không bug, không TLE', text: 'Không thiếu dấu chấm phẩy, không tràn mảng, không TLE' },
-        { label: 'Cả lớp qua COMP1010', text: 'Cả lớp 52.01.CNTT.B qua môn Lập trình cơ bản điểm cao' }
-      ],
-      simLabel: 'Nộp thử Upcoder',
-      simLoading: 'Đang chấm trên Upcoder... Test 1/10 → 6/10 → 10/10...',
-      simOutcomes: [
-        { ok: true, msg: 'ACCEPTED (10/10) · 0.012s — Xanh nguyên cây! Bao Báp độ thành công!' },
-        { ok: false, msg: 'WRONG ANSWER (9/10) — Dính test ẩn số 10 vì quên cin.ignore()!' },
-        { ok: false, msg: 'COMPILE ERROR — Thiếu dấu ";" ở dòng 42!' }
-      ],
-      blessings: [
-        'AC 10/10 XANH LÉT!',
-        'long long n; CỨU MẠNG!',
-        'CIN.IGNORE() ĐỘ!',
-        '; ; ; KHÔNG LỖI CE!'
-      ],
-      grandRitual: {
-        badge: 'ĐẠI LỄ PHÒNG MÁY UPCODER · COMP1010',
-        title: 'KHAI ĐÀN DIỆT SẠCH BUG C++',
-        orbitItems: ['long long n;', 'cin.ignore()', 'Dấu ; thần thánh', 'AC 10/10', 'No TLE', 'COMP1010 PASS'],
-        stamp: 'CHỨNG NHẬN: 52.01.CNTT.B XANH NGUYÊN CÂY UPCODER!',
-        verdict: 'Toàn bộ lỗi Compile Error, WA và tràn số int đã bị phong ấn dưới gốc Cây Bao Báp!'
-      },
-      offerings: [
-        { key: 'incense', title: 'Thắp nhang server', sub: 'Upcoder đừng sập', pop: 'NAM MÔ UPCODER!', toast: 'Đã thắp nhang server Upcoder!' },
-        { key: 'semicolon', title: 'Cúng dấu chấm phẩy ;', sub: 'Né Compile Error', pop: '; ; ; NO CE!', toast: 'Đã cúng 1 dấu ";"!' },
-        { key: 'longlong', title: 'Hiến tế long long', sub: 'Chống tràn số test ẩn', pop: 'long long n;', toast: 'Đã đổi int lên long long!' },
-        { key: 'bugsmash', title: 'Đập bug WA / TLE', sub: 'Diệt sạch test đỏ', pop: 'BỐP! DIỆT BUG!', toast: 'BỐP! Đã đập tan 1 con bug!', shake: true }
+        { key: 'off_4', title: 'Đập tan bóng ma học lại', sub: '4/4 môn còn lại về ăn Tết', pop: 'AUTO VỀ ĂN TẾT!', toast: 'BỐP! Quét sạch môn cuối, hẹn gặp lại HK2!', shake: true }
       ]
     }
   };
 
   const HK1_EXAMS = [
-    { id: 'triet', name: 'Triết học Mác – Lênin', iso: '2026-12-22T15:30:00+07:00' },
-    { id: 'comp1010', name: 'Lập trình cơ bản', iso: '2026-12-26T07:30:00+07:00' },
     { id: 'cst', name: 'Cơ sở toán CNTT (B.111)', iso: '2026-12-30T07:00:00+07:00' },
     { id: 'trr', name: 'Toán rời rạc (B.110)', iso: '2026-12-31T15:30:00+07:00' },
     { id: 'vle_tl', name: 'Tâm lý học đại cương (C.201)', iso: '2027-01-12T15:30:00+07:00' },
@@ -1012,7 +962,7 @@ window.BaobabApp.App = (function () {
   function selectShrineSubject(id) {
     if (!EXAM_PROFILES[id]) return;
     manualExamId = id === autoActiveExamId ? null : id;
-    const verdictBox = document.getElementById('upcoder-verdict');
+    const verdictBox = document.getElementById('subject-verdict');
     if (verdictBox) verdictBox.classList.add('hidden');
     renderActiveShrine();
     const shrine = document.getElementById('dynamic-shrine');
@@ -1238,8 +1188,8 @@ window.BaobabApp.App = (function () {
 
   function simulateActiveSubject() {
     const p = getActiveProfile();
-    const box = document.getElementById('upcoder-verdict');
-    const btn = document.getElementById('upcoder-sim-btn');
+    const box = document.getElementById('subject-verdict');
+    const btn = document.getElementById('subject-sim-btn');
     if (!box || !btn) return;
 
     btn.disabled = true;
@@ -1365,7 +1315,7 @@ window.BaobabApp.App = (function () {
         }
       }
 
-      if (progText) progText.textContent = `Tiến độ: ${passedCount} / ${HK1_EXAMS.length} môn ✓`;
+      if (progText) progText.textContent = `Đã vượt: ${passedCount} / ${HK1_EXAMS.length} môn${passedCount > 0 ? ' ✓' : ''}`;
       if (progBar) progBar.style.width = `${Math.round((passedCount / HK1_EXAMS.length) * 100)}%`;
 
       const detectedId = nextExam && EXAM_PROFILES[nextExam.id] ? nextExam.id : 'vle_pl';
@@ -1414,14 +1364,6 @@ window.BaobabApp.App = (function () {
     setInterval(tick, 1000);
   }
 
-  function copySnippet(btn) {
-    const code = btn.closest('.surface-sub')?.querySelector('code')?.textContent || '';
-    if (!code) return;
-    navigator.clipboard?.writeText(code).then(() => {
-      showToast('Đã copy đoạn code C++ cứu mạng!', 'ph-check-circle');
-    });
-  }
-
   async function bowSubject(type, subject) {
     lastMeta[type] = Number(lastMeta[type] || 0) + 1;
     updateExamMetaDisplay(lastMeta);
@@ -1457,7 +1399,6 @@ window.BaobabApp.App = (function () {
     nextHcmueMeme,
     sendDanmaku,
     toggleDanmaku,
-    copySnippet,
     ringBell,
     quickFill,
     focusWishForm

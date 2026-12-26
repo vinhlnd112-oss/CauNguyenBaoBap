@@ -34,7 +34,6 @@ function writeChat(messages) {
 function readMeta() {
   ensureDataFile();
   const defaults = {
-    examVibes: 0, incense: 0, semicolon: 0, longlong: 0, bugsmash: 0,
     bow_cst: 0, bow_trr: 0, bow_vle_tl: 0, bow_vle_pl: 0,
     off_1: 0, off_2: 0, off_3: 0, off_4: 0
   };
@@ -42,11 +41,6 @@ function readMeta() {
     if (!fs.existsSync(META_FILE)) return defaults;
     const parsed = JSON.parse(fs.readFileSync(META_FILE, 'utf8'));
     return {
-      examVibes: Number(parsed.examVibes || 0),
-      incense: Number(parsed.incense || 0),
-      semicolon: Number(parsed.semicolon || 0),
-      longlong: Number(parsed.longlong || 0),
-      bugsmash: Number(parsed.bugsmash || 0),
       bow_cst: Number(parsed.bow_cst || parsed.bow_huyen || 0),
       bow_trr: Number(parsed.bow_trr || parsed.bow_huy || 0),
       bow_vle_tl: Number(parsed.bow_vle_tl || 0),
@@ -340,17 +334,8 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, readMeta());
   }
 
-  // API: POST /api/meta/vibe (Xin vía thi Lập trình cơ bản)
-  if (req.method === 'POST' && pathname === '/api/meta/vibe') {
-    const meta = readMeta();
-    meta.examVibes += 1;
-    writeMeta(meta);
-    broadcastEvent('exam_vibe', meta);
-    return sendJson(res, 200, meta);
-  }
-
   // API: POST /api/meta/ritual/:type
-  const ritualMatch = pathname.match(/^\/api\/meta\/ritual\/(examVibes|incense|semicolon|longlong|bugsmash|bow_cst|bow_trr|bow_vle_tl|bow_vle_pl|off_1|off_2|off_3|off_4)$/);
+  const ritualMatch = pathname.match(/^\/api\/meta\/ritual\/(bow_cst|bow_trr|bow_vle_tl|bow_vle_pl|off_1|off_2|off_3|off_4)$/);
   if (req.method === 'POST' && ritualMatch) {
     const type = ritualMatch[1];
     const meta = readMeta();

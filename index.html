@@ -6,7 +6,7 @@
   <title>Cầu Nguyện Dưới Cây Bao Báp — Lớp 52.01.CNTT.B | HCMUE</title>
   <meta name="description" content="Không gian gửi gắm ước nguyện học tập, qua môn và bình an dưới tán cây Bao Báp dành cho tập thể lớp 52.01.CNTT.B — Trường Đại học Sư phạm TP.HCM (HCMUE)." />
   <meta property="og:title" content="Cầu Nguyện Dưới Cây Bao Báp — 52.01.CNTT.B | HCMUE" />
-  <meta property="og:description" content="Đàn lễ cầu qua môn tự động theo lịch thi HK1, ôn thi COMP1010 & treo đèn lồng ước nguyện dưới Cây Bao Báp cho lớp 52.01.CNTT.B (HCMUE)." />
+  <meta property="og:description" content="Đàn lễ cầu qua môn tự động theo lịch thi HK1 & treo đèn lồng ước nguyện dưới Cây Bao Báp cho lớp 52.01.CNTT.B (HCMUE)." />
   <meta property="og:image" content="https://36-50-134-84.nip.io/assets/baobab-hcmue.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -57,8 +57,6 @@
   <script defer src="js/environment.js"></script>
   <script defer src="js/baobab-art.js"></script>
   <script defer src="js/fortune.js"></script>
-  <script defer src="js/minigame.js"></script>
-  <script defer src="js/study.js"></script>
   <script defer src="js/chat.js"></script>
   <script defer src="js/tree-renderer.js"></script>
   <script defer src="js/api.js"></script>
@@ -92,83 +90,6 @@
   <!-- Fullscreen Cinematic Subject Grand Ritual Overlay -->
   <div id="grand-ritual-overlay" class="hidden fixed inset-0 z-[70] items-center justify-center bg-slate-950/92 backdrop-blur-sm overflow-hidden">
     <div id="grand-ritual-stage" class="relative w-full h-full flex items-center justify-center"></div>
-  </div>
-
-  <!-- COMP1010 Study & Quiz Modal -->
-  <div id="study-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/75 backdrop-blur-sm p-2.5 sm:p-4" onclick="if(event.target===this) window.BaobabApp.Study.close()">
-    <div class="surface-floating rounded-2xl p-4 sm:p-5 max-w-4xl w-full max-h-[90dvh] flex flex-col border border-amber-500/40">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-500/20">
-        <div>
-          <h3 class="text-base font-bold text-theme-main flex items-center gap-2">
-            <i class="ph ph-graduation-cap text-amber-500 text-xl"></i>
-            <span>Trung tâm ôn thi COMP1010 (Lập trình cơ bản · Upcoder)</span>
-          </h3>
-          <p class="text-[11px] text-theme-sub mt-0.5">
-            Đồng bộ kho 120 bài giải &amp; đề thi thử từ <a href="https://github.com/remyvnkhiemtruong/fit-documents/tree/main/courses/COMP1010" target="_blank" rel="noopener" class="underline text-amber-400 hover:text-amber-300">FIT-HCMUE fit-documents</a>
-          </p>
-        </div>
-        <button type="button" onclick="window.BaobabApp.Study.close()" class="text-theme-sub hover:text-theme-main p-1 cursor-pointer" aria-label="Đóng">
-          <i class="ph ph-x text-lg"></i>
-        </button>
-      </div>
-
-      <div class="surface-sub rounded-xl p-1 flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 self-start max-w-full mb-3">
-        <button type="button" onclick="window.BaobabApp.Study.setTab('mock')" data-study-tab="mock" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 transition cursor-pointer shrink-0">
-          5 Đề thi thử (20 bài UEC)
-        </button>
-        <button type="button" onclick="window.BaobabApp.Study.setTab('zero')" data-study-tab="zero" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0">
-          Từ số 0 (Mất gốc)
-        </button>
-        <button type="button" onclick="window.BaobabApp.Study.setTab('problems')" data-study-tab="problems" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0">
-          8 Dạng mẫu + Bẫy
-        </button>
-        <button type="button" onclick="window.BaobabApp.Study.setTab('bugs')" data-study-tab="bugs" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0">
-          Soi lỗi code (6 màn)
-        </button>
-        <button type="button" onclick="window.BaobabApp.Study.setTab('quiz')" data-study-tab="quiz" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0">
-          Quiz (15 câu)
-        </button>
-        <button type="button" onclick="window.BaobabApp.Study.setTab('read')" data-study-tab="read" class="px-3 py-1.5 rounded-lg text-xs font-medium text-theme-sub hover:text-theme-main transition cursor-pointer shrink-0">
-          Lý thuyết 8 chương
-        </button>
-      </div>
-
-      <div id="study-mock-pane" class="overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
-      <div id="study-zero-pane" class="hidden overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
-      <div id="study-problems-pane" class="hidden overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
-      <div id="study-bugs-pane" class="hidden overflow-y-auto custom-scroll pr-1 flex-1"></div>
-      <div id="study-quiz-pane" class="hidden overflow-y-auto custom-scroll pr-1 flex-1"></div>
-      <div id="study-read-pane" class="hidden overflow-y-auto custom-scroll space-y-2.5 pr-1 flex-1"></div>
-    </div>
-  </div>
-
-  <!-- 15s Upcoder Bug Hunter Minigame Modal -->
-  <div id="minigame-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="if(event.target===this) window.BaobabApp.Minigame.close()">
-    <div class="surface-floating rounded-2xl p-5 max-w-md w-full border border-amber-500/45">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-bold text-theme-main flex items-center gap-2">
-          <i class="ph ph-bug text-rose-400 text-lg"></i>
-          <span>Diệt Bug Cứu Bài Thi (15s)</span>
-        </h3>
-        <button type="button" onclick="window.BaobabApp.Minigame.close()" class="text-theme-sub hover:text-theme-main p-1 cursor-pointer" aria-label="Đóng">
-          <i class="ph ph-x text-base"></i>
-        </button>
-      </div>
-      <div class="flex items-center justify-between text-xs font-semibold mb-2.5 px-1 tabular-nums">
-        <span class="text-amber-400">Điểm: <strong id="mg-score">0</strong></span>
-        <span class="text-rose-400">Còn lại: <strong id="mg-time">15s</strong></span>
-      </div>
-      <div id="mg-arena" class="relative w-full h-56 rounded-xl bg-navy-950/85 border border-slate-500/25 overflow-hidden mb-3 select-none"></div>
-      <div id="mg-result" class="hidden mb-3 p-3 rounded-xl bg-amber-500/15 border border-amber-500/35 text-center">
-        <p id="mg-rank-title" class="text-sm font-bold text-amber-400 mb-2"></p>
-        <button type="button" onclick="window.BaobabApp.Minigame.bragScore()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs cursor-pointer">
-          Khoe điểm lên cây (Danmaku)
-        </button>
-      </div>
-      <button id="mg-start-btn" type="button" onclick="window.BaobabApp.Minigame.start()" class="w-full min-h-[42px] py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm cursor-pointer">
-        Bắt đầu diệt bug
-      </button>
-    </div>
   </div>
 
   <!-- Lucky Fortune Modal -->
@@ -454,15 +375,7 @@
           </div>
 
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
-            <button type="button" onclick="window.BaobabApp.Study.open('mock')" class="min-h-[38px] px-3 py-1.5 rounded-lg surface-sub hover:border-amber-500/45 text-theme-main font-medium text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
-              <i class="ph ph-book-open text-amber-500 text-sm"></i>
-              <span>Ôn COMP1010</span>
-            </button>
-            <button type="button" onclick="window.BaobabApp.Minigame.open()" class="min-h-[38px] px-3 py-1.5 rounded-lg surface-sub hover:border-amber-500/45 text-theme-main font-medium text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
-              <i class="ph ph-bug text-amber-500 text-sm"></i>
-              <span>Diệt bug (15s)</span>
-            </button>
-            <button id="upcoder-sim-btn" type="button" onclick="window.BaobabApp.App.simulateActiveSubject()" class="min-h-[38px] px-3 py-1.5 rounded-lg surface-sub hover:border-amber-500/45 text-theme-main font-medium text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+            <button id="subject-sim-btn" type="button" onclick="window.BaobabApp.App.simulateActiveSubject()" class="min-h-[38px] px-3 py-1.5 rounded-lg surface-sub hover:border-amber-500/45 text-theme-main font-medium text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
               <i class="ph ph-play-circle text-amber-500 text-sm"></i>
               <span id="sim-btn-label">Bấm thử Casio định thức</span>
             </button>
@@ -482,7 +395,7 @@
         <div id="shrine-offerings-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2 items-stretch"></div>
 
         <!-- Dynamic Simulator Result Banner -->
-        <div id="upcoder-verdict" class="hidden mt-3 px-3.5 py-2 rounded-lg text-xs font-medium border flex items-center justify-between gap-2"></div>
+        <div id="subject-verdict" class="hidden mt-3 px-3.5 py-2 rounded-lg text-xs font-medium border flex items-center justify-between gap-2"></div>
 
         <!-- HCMUE 280 ADV Meme Line -->
         <div class="mt-3 pt-2.5 border-t border-slate-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -507,11 +420,11 @@
             <p class="text-[11px] sm:text-xs text-theme-sub">Tự động đếm ngược tới môn tiếp theo · Bấm vào tên môn để đổi đàn lễ sang môn đó</p>
           </div>
           <span id="hk1-progress-text" class="self-start sm:self-auto text-[11px] font-semibold px-2.5 py-1 rounded-md surface-sub text-amber-400 tabular-nums">
-            Tiến độ: 2 / 6 môn ✓
+            Đã vượt: 0 / 4 môn
           </span>
         </div>
         <div class="w-full h-1.5 rounded-full bg-slate-700/35 overflow-hidden mb-3.5">
-          <div id="hk1-progress-bar" class="h-full rounded-full bg-amber-500 transition-all duration-500" style="width: 33%"></div>
+          <div id="hk1-progress-bar" class="h-full rounded-full bg-amber-500 transition-all duration-500" style="width: 0%"></div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-stretch" id="exam-gauntlet-grid">
@@ -639,70 +552,6 @@
         </div>
 
         <div id="wish-wall-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5 sm:gap-4 lg:max-h-[580px] lg:overflow-y-auto custom-scroll lg:pr-1"></div>
-      </section>
-      <!-- Quick Upcoder C++ Survival Cheat-Sheet -->
-      <section class="mt-4 surface-card rounded-xl p-4">
-        <details class="group">
-          <summary class="list-none flex items-center justify-between cursor-pointer select-none">
-            <div class="flex items-center gap-2.5">
-              <i class="ph ph-book-open-text text-amber-500 text-xl"></i>
-              <div>
-                <h2 class="text-base sm:text-lg font-semibold text-theme-main">Cẩm nang sống sót Upcoder 30 giây (C++)</h2>
-                <p class="text-xs text-theme-sub">Bấm để mở các đoạn code cứu mạng hay quên nhất trước giờ thi</p>
-              </div>
-            </div>
-            <i class="ph ph-caret-down text-theme-sub text-lg transition-transform group-open:rotate-180"></i>
-          </summary>
-
-          <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="surface-sub rounded-xl p-3.5">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-amber-400">1. Template chuẩn + Fast I/O</span>
-                <button type="button" onclick="window.BaobabApp.App.copySnippet(this)" class="text-[11px] px-2 py-1 rounded-md theme-pill cursor-pointer">Copy</button>
-              </div>
-              <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>#include &lt;bits/stdc++.h&gt;
-using namespace std;
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    return 0;
-}</code></pre>
-            </div>
-
-            <div class="surface-sub rounded-xl p-3.5">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-amber-400">2. Nhập chuỗi không dính lỗi trôi lệnh</span>
-                <button type="button" onclick="window.BaobabApp.App.copySnippet(this)" class="text-[11px] px-2 py-1 rounded-md theme-pill cursor-pointer">Copy</button>
-              </div>
-              <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>int n; cin &gt;&gt; n;
-cin.ignore(); // Bắt buộc trước getline!
-string s;
-getline(cin, s);</code></pre>
-            </div>
-
-            <div class="surface-sub rounded-xl p-3.5">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-amber-400">3. In số thực làm tròn 2 chữ số</span>
-                <button type="button" onclick="window.BaobabApp.App.copySnippet(this)" class="text-[11px] px-2 py-1 rounded-md theme-pill cursor-pointer">Copy</button>
-              </div>
-              <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>double ans = 9.567;
-cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; ans &lt;&lt; "\n";</code></pre>
-            </div>
-
-            <div class="surface-sub rounded-xl p-3.5">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-amber-400">4. Kiểm tra số nguyên tố (long long)</span>
-                <button type="button" onclick="window.BaobabApp.App.copySnippet(this)" class="text-[11px] px-2 py-1 rounded-md theme-pill cursor-pointer">Copy</button>
-              </div>
-              <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>bool isPrime(long long n) {
-    if (n &lt; 2) return false;
-    for (long long i = 2; i * i &lt;= n; ++i)
-        if (n % i == 0) return false;
-    return true;
-}</code></pre>
-            </div>
-          </div>
-        </details>
       </section>
     </main>
 
