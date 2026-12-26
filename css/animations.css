@@ -275,7 +275,7 @@ body.bua-mode h1 {
   animation: danmakuFly var(--dm-dur, 8s) linear forwards;
 }
 
-/* Dramatic Multi-Stage TA Sacrifice Ritual Overlay */
+/* Dramatic Multi-Stage Subject Grand Ritual Overlay */
 @keyframes ritualSpin {
   0% { transform: rotate(0deg) scale(0.6); opacity: 0; }
   20% { opacity: 1; }

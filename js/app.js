@@ -60,43 +60,7 @@ window.BaobabApp.App = (function () {
           renderWishWall();
           updateStats();
           showToast(`${incoming.author || 'Ai đó'} vừa treo một chiếc đèn mới.`, 'ph-lamp');
-          es.addEventListener('exam_vibe', (e) => {
-        try {
-          const meta = JSON.parse(e.data);
-          updateExamMetaDisplay(meta);
         } catch {
-          // Ignore malformed event
-        }
-      });
-
-      es.addEventListener('online_count', (e) => {
-        try {
-          const data = JSON.parse(e.data);
-          const el = document.getElementById('online-count');
-          if (el) el.textContent = Math.max(1, Number(data.online || 1));
-        } catch {
-          // Ignore
-        }
-      });
-
-      es.addEventListener('danmaku', (e) => {
-        try {
-          const data = JSON.parse(e.data);
-          if (data && data.text) spawnDanmaku(data.text);
-        } catch {
-          // Ignore
-        }
-      });
-
-      es.addEventListener('chat_message', (e) => {
-        try {
-          const msg = JSON.parse(e.data);
-          if (window.BaobabApp.Chat) window.BaobabApp.Chat.receiveLiveMessage(msg);
-        } catch {
-          // Ignore
-        }
-      });
-    } catch {
           // Ignore malformed event
         }
       });
@@ -111,46 +75,11 @@ window.BaobabApp.App = (function () {
           updateStats();
           renderLeaderboard();
           renderWishWall();
-          es.addEventListener('exam_vibe', (e) => {
-        try {
-          const meta = JSON.parse(e.data);
-          updateExamMetaDisplay(meta);
         } catch {
           // Ignore malformed event
         }
       });
 
-      es.addEventListener('online_count', (e) => {
-        try {
-          const data = JSON.parse(e.data);
-          const el = document.getElementById('online-count');
-          if (el) el.textContent = Math.max(1, Number(data.online || 1));
-        } catch {
-          // Ignore
-        }
-      });
-
-      es.addEventListener('danmaku', (e) => {
-        try {
-          const data = JSON.parse(e.data);
-          if (data && data.text) spawnDanmaku(data.text);
-        } catch {
-          // Ignore
-        }
-      });
-
-      es.addEventListener('chat_message', (e) => {
-        try {
-          const msg = JSON.parse(e.data);
-          if (window.BaobabApp.Chat) window.BaobabApp.Chat.receiveLiveMessage(msg);
-        } catch {
-          // Ignore
-        }
-      });
-    } catch {
-          // Ignore malformed event
-        }
-      });
       es.addEventListener('exam_vibe', (e) => {
         try {
           const meta = JSON.parse(e.data);
@@ -743,6 +672,359 @@ window.BaobabApp.App = (function () {
       .join('');
   }
 
+  let lastMeta = {
+    examVibes: 0, incense: 0, semicolon: 0, longlong: 0, bugsmash: 0,
+    bow_cst: 0, bow_trr: 0, bow_vle_tl: 0, bow_vle_pl: 0,
+    off_1: 0, off_2: 0, off_3: 0, off_4: 0
+  };
+
+  // Complete subject-specific hilarious ritual profiles linked to the live HK1 countdown
+  const EXAM_PROFILES = {
+    cst: {
+      id: 'cst',
+      shortName: 'Cơ sở toán CNTT',
+      fullTitle: 'Đàn lễ Cơ sở toán CNTT · COMP1800 (B.111)',
+      metaKey: 'bow_cst',
+      marquee: 'ĐANG ĐẾM NGƯỢC CƠ SỞ TOÁN TRONG CNTT (30/12 · 07:00 · B.111) · CẤM SAI DẤU TRỪ DÒNG CUỐI MA TRẬN · NHỚ MANG CASIO FX-580 ĐẦY PIN · ĂN BÒ BÍA NƯỚC MÍA 280 ADV LẤY SỨC VƯỢT B.111 ·',
+      wishPlaceholder: 'VD: Qua môn Cơ sở toán B.111 trên 5.0, tính định thức không sai dấu trừ, Casio bấm phát ra luôn...',
+      danmakuPresets: [
+        { label: 'det(A) = 1!', text: 'DET(A) = 1 ĐẸP NHƯ MƠ!' },
+        { label: 'Casio độ!', text: 'CASIO FX-580 ĐỘ PHÒNG B.111!' },
+        { label: 'Cấm sai dấu -', text: 'CẤM SAI DẤU TRỪ DÒNG CUỐI!' },
+        { label: 'Bao Báp cứu!', text: 'CÂY BAO BÁP 1993 GÁNH CƠ SỞ TOÁN!' }
+      ],
+      quickWishes: [
+        { label: 'Qua Cơ sở toán B.111', text: 'Thi Cơ sở toán trong CNTT phòng B.111 qua mượt trên 5.0, không học lại' },
+        { label: 'Không sai dấu trừ', text: 'Tính định thức ma trận 1 phát ra đúng, không sai dấu trừ ở dòng cuối' },
+        { label: 'Cả lớp cùng qua', text: 'Cả lớp 52.01.CNTT.B qua gọn Cơ sở toán CNTT không ai rớt nhịp' }
+      ],
+      simLabel: 'Bấm thử Casio định thức',
+      simLoading: 'Đang bấm Casio fx-580 tính det(A) cấp 4... Khử Gauss dòng 1 → dòng 4...',
+      simOutcomes: [
+        { ok: true, msg: 'det(A) = 1 ĐẸP NHƯ MƠ! Ma trận khả nghịch ra toàn số nguyên, rời phòng B.111 sớm 15 phút!' },
+        { ok: true, msg: 'Giải hệ phương trình ra nghiệm đẹp x = 1, y = 2, z = 3! Bao Báp độ thành công!' },
+        { ok: false, msg: 'TOANG! Sai đúng 1 dấu trừ ở dòng 3 biến đổi sơ cấp — bấm "Cúng ma trận" giải hạn ngay!' },
+        { ok: false, msg: 'Casio báo Math ERROR vì ma trận suy biến det(A) = 0! Thắp nhang Casio liền!' }
+      ],
+      blessings: [
+        'DET(A) = 1 ĐẸP NHƯ MƠ!',
+        'KHÔNG SAI DẤU TRỪ DÒNG CUỐI!',
+        'CASIO FX-580 ĐỘ!',
+        'MA TRẬN KHẢ NGHỊCH 100%!',
+        'B.111 XANH MƯỢT TRÊN 5.0!',
+        'CẤM RÁCH GIẤY NHÁP!'
+      ],
+      grandRitual: {
+        badge: 'ĐẠI LỄ TRIỆU HỒI BUFF · PHÒNG B.111',
+        title: 'KHAI ĐÀN GIẢI HẠN MA TRẬN',
+        orbitItems: ['CASIO fx-580', 'det(A) = 1', 'Xấp giấy nháp', 'Cấm nhầm dấu -', 'Bò bía 280 ADV', 'B.111 PASS'],
+        stamp: 'CHỨNG NHẬN: 52.01.CNTT.B QUA CƠ SỞ TOÁN ≥ 5.0!',
+        verdict: 'Cây Bao Báp 1993 đã niêm phong toàn bộ lỗi sai dấu trừ tại phòng B.111. Nhớ sạc pin não và mang Casio nhé!'
+      },
+      offerings: [
+        { key: 'off_1', title: 'Cúng ma trận khả nghịch', sub: 'Cấm sai dấu trừ dòng cuối', pop: 'DET(A) != 0!', toast: 'Đã cúng ma trận — biến đổi sơ cấp phát nào chuẩn phát đó!' },
+        { key: 'off_2', title: 'Thắp nhang Casio fx-580', sub: 'Bấm phát ra đúng nghiệm', pop: 'CASIO ĐỘ!', toast: 'Đã thắp nhang cho máy tính Casio hết lú, pin đầy 100%!' },
+        { key: 'off_3', title: 'Hiến tế 1 xấp giấy nháp', sub: 'Tích phân không đi ngõ cụt', pop: 'NGUYÊN HÀM MƯỢT!', toast: 'Đã hiến tế xấp giấy nháp — tính định thức sạch sẽ!' },
+        { key: 'off_4', title: 'Đập tan lỗi nhầm dấu trừ', sub: 'Né kiếp học lại mùa hè', pop: 'BỐP! HẾT NHẦM DẤU!', toast: 'BỐP! Đã diệt sạch lỗi sai dấu trừ dòng cuối!', shake: true }
+      ]
+    },
+    trr: {
+      id: 'trr',
+      shortName: 'Toán rời rạc',
+      fullTitle: 'Đàn lễ Toán rời rạc · COMP1801 (B.110 · Chiều 31/12)',
+      metaKey: 'bow_trr',
+      marquee: 'ĐANG ĐẾM NGƯỢC TOÁN RỜI RẠC & ỨNG DỤNG (31/12 · 15:30 · B.110) · THI CHIỀU GIAO THỪA · QUA GỌN EULER & HAMILTON RỒI TỐI ĐI COI PHÁO HOA · CẤM LÚ BẢNG CHÂN TRỊ ·',
+      wishPlaceholder: 'VD: Qua môn Toán rời rạc chiều 31/12, vẽ chu trình Euler 1 phát ăn luôn rồi tối đi coi pháo hoa...',
+      danmakuPresets: [
+        { label: 'Euler độ!', text: 'EULER & HAMILTON ĐỘ B.110!' },
+        { label: 'Đón Giao thừa!', text: 'QUA MÔN CHIỀU 31/12 TỐI COI PHÁO HOA!' },
+        { label: 'Chân trị TRUE!', text: 'BẢNG CHÂN TRỊ TRUE 100%!' },
+        { label: 'Hết lú tổ hợp!', text: 'TỔ HỢP KHÔNG ĐẾM THIẾU CA NÀO!' }
+      ],
+      quickWishes: [
+        { label: 'Qua Toán rời rạc 31/12', text: 'Thi Toán rời rạc chiều 31/12 phòng B.110 qua mượt để tối đón năm mới cực vui' },
+        { label: 'Euler & Hamilton độ', text: 'Nhìn phát ra ngay chu trình Euler, bảng chân trị không sai một bit nào' },
+        { label: 'Cả lớp ăn Giao thừa', text: 'Cả lớp 52.01.CNTT.B xử đẹp COMP1801, nộp bài sớm về coi pháo hoa' }
+      ],
+      simLabel: 'Vẽ thử đồ thị 31/12',
+      simLoading: 'Đang đếm bậc đỉnh đồ thị... Kiểm tra chu trình Euler & đường đi ngắn nhất...',
+      simOutcomes: [
+        { ok: true, msg: 'TÌM RA CHU TRÌNH EULER TRONG 30 GIÂY! Nộp bài sớm về tắm rửa đi đón Giao thừa cực cháy!' },
+        { ok: true, msg: 'Bảng chân trị 16 dòng đúng sạch không lệch 1 bit! B.110 chốt kèo trên 8.0!' },
+        { ok: false, msg: 'LÚ RỒI! Đếm thiếu 1 đỉnh bậc lẻ ở câu đồ thị — bấm "Cúng đồ thị Euler" ngay kẻo đón năm mới trong B.110!' },
+        { ok: false, msg: 'Nhầm phép kéo theo (p → q) với tương đương! Thắp nhang bảng chân trị gấp!' }
+      ],
+      blessings: [
+        'EULER & HAMILTON ĐỘ!',
+        'QUA MÔN ĐÓN GIAO THỪA!',
+        'BẢNG CHÂN TRỊ TRUE 100%!',
+        'TỔ HỢP KHÔNG SÓT CA NÀO!',
+        'B.110 VỀ SỚM COI PHÁO HOA!',
+        'CÂY KHUNG NHỎ NHẤT MƯỢT!'
+      ],
+      grandRitual: {
+        badge: 'ĐẠI LỄ CHIỀU 31/12 · PHÒNG B.110',
+        title: 'TRIỆU HỒI TỔ SƯ EULER & HAMILTON',
+        orbitItems: ['Chu trình Euler', 'p → q = TRUE', 'Đồ thị phẳng', 'Pháo hoa 2027', 'Cây khung MST', 'B.110 PASS'],
+        stamp: 'CHỨNG NHẬN: 52.01.CNTT.B XỬ GỌN TOÁN RỜI RẠC!',
+        verdict: 'Đồ thị đã mở đường thẳng ra phố đi bộ đón năm mới. Tuyệt đối không ai phải ở lại B.110 đếm bậc đỉnh!'
+      },
+      offerings: [
+        { key: 'off_1', title: 'Cúng đồ thị Euler', sub: 'Mọi đỉnh bậc chẵn đẹp', pop: 'EULER ĐỘ!', toast: 'Đã cúng đồ thị Euler — nhìn phát ra ngay chu trình!' },
+        { key: 'off_2', title: 'Thắp nhang bảng chân trị', sub: 'Không nhầm p → q', pop: 'TRUE 100%!', toast: 'Đã thắp nhang logic mệnh đề — chân trị sáng trưng!' },
+        { key: 'off_3', title: 'Hiến tế kèo đi chơi 31/12', sub: 'Qua môn rồi mới quẩy', pop: 'QUA MÔN ĐÓN TẾT TÂY!', toast: 'Đã tạm gác kèo 31/12 — quyết tâm xử gọn B.110!' },
+        { key: 'off_4', title: 'Đập tan tổ hợp lú não', sub: 'Không đếm trùng/thiếu', pop: 'BỐP! HẾT LÚ TỔ HỢP!', toast: 'BỐP! Đã diệt sạch nỗi sợ đếm tổ hợp!', shake: true }
+      ]
+    },
+    vle_tl: {
+      id: 'vle_tl',
+      shortName: 'Tâm lý học đại cương',
+      fullTitle: 'Đàn lễ Tâm lý học đại cương · VLE (C.201)',
+      metaKey: 'bow_vle_tl',
+      marquee: 'ĐANG ĐẾM NGƯỢC TÂM LÝ HỌC ĐẠI CƯƠNG (12/01 · 15:30 · C.201 · VLE) · CẦU SERVER VLE KHÔNG QUAY VÒNG VÒNG · CODER THẤU HIỂU TÂM LÝ LOÀI NGƯỜI · KHOANH ĐÂU TRÚNG ĐÓ ·',
+      wishPlaceholder: 'VD: Thi VLE Tâm lý học C.201 mạng mượt không lag, khoanh câu nào trúng câu đó...',
+      danmakuPresets: [
+        { label: 'Wifi VLE mượt!', text: 'WIFI VLE FULL VẠCH KHÔNG QUAY!' },
+        { label: 'Chọn C chân ái!', text: 'PHÂN VÂN CHỌN C TRÚNG 100%!' },
+        { label: 'Chữa lành coder!', text: 'CODER THẤU HIỂU TÂM LÝ LOÀI NGƯỜI!' },
+        { label: 'C.201 xanh lét!', text: 'C.201 NỘP BÀI VLE MƯỢT NHƯ LỤA!' }
+      ],
+      quickWishes: [
+        { label: 'Server VLE không lag', text: 'Thi Tâm lý học phòng C.201 mạng VLE mượt như lụa, bấm nộp phát ăn ngay' },
+        { label: 'Khoanh đâu trúng đó', text: 'Trực giác bật tối đa, phân vân hai đáp án chọn đúng đáp án ăn điểm' },
+        { label: 'Chữa lành cuối kỳ', text: 'Cả lớp 52.01.CNTT.B qua nhẹ Tâm lý học đại cương với điểm cao chót vót' }
+      ],
+      simLabel: 'Khoanh thử 1 câu VLE',
+      simLoading: 'Đang gửi câu trả lời lên vle.hcmue.edu.vn... Chờ mạng không rớt...',
+      simOutcomes: [
+        { ok: true, msg: 'KHOANH ĐẠI ĐÁP ÁN C MÀ TRÚNG LUÔN! Tâm linh tương thông 100% với ngân hàng câu hỏi VLE!' },
+        { ok: true, msg: 'Nộp bài VLE mượt như lụa, điểm xanh lè! C.201 qua nhẹ tênh!' },
+        { ok: false, msg: 'Mạng VLE quay vòng tròn lúc còn 10 giây cuối! Bấm "Thắp nhang mạng VLE" ngay!' },
+        { ok: false, msg: 'Phân vân giữa A và D xong chọn nhầm! Bấm "Xin vía khoanh lụi" giải vận gấp!' }
+      ],
+      blessings: [
+        'WIFI VLE FULL VẠCH!',
+        'KHOANH ĐÂU TRÚNG ĐÓ!',
+        'CHỌN C LÀ CHÂN ÁI!',
+        'C.201 QUA MƯỢT!',
+        'CHỮA LÀNH TÂM LÝ CODER!',
+        'NỘP BÀI VLE KHÔNG LAG!'
+      ],
+      grandRitual: {
+        badge: 'ĐẠI LỄ PHÒNG MÁY VLE · C.201',
+        title: 'KHAI ĐÀN CHỮA LÀNH TÂM LÝ CODER',
+        orbitItems: ['Wifi VLE 5G', 'Đáp án C', 'Nút Nộp bài', 'Trực giác +999', 'Chữa lành', 'C.201 PASS'],
+        stamp: 'CHỨNG NHẬN: 52.01.CNTT.B QUA TÂM LÝ HỌC ĐIỂM CAO!',
+        verdict: 'Server vle.hcmue.edu.vn đã được Cây Bao Báp cấp 100% băng thông ưu tiên. Chúc anh em khoanh phát nào ăn phát đó!'
+      },
+      offerings: [
+        { key: 'off_1', title: 'Thắp nhang mạng VLE', sub: 'Không quay vòng vòng', pop: 'WIFI FULL VẠCH!', toast: 'Đã thắp nhang server vle.hcmue.edu.vn chạy mượt như lụa!' },
+        { key: 'off_2', title: 'Cúng nút Nộp bài', sub: 'Bấm phát ăn điểm luôn', pop: 'SUBMIT XANH!', toast: 'Đã cúng nút Nộp bài — nộp kịp trước khi hết giờ!' },
+        { key: 'off_3', title: 'Xin vía khoanh lụi', sub: 'Phân vân 2 câu chọn đúng', pop: 'CHỌN C LÀ CHÂN ÁI!', toast: 'Đã nhận vía trực giác — khoanh đâu trúng đó!' },
+        { key: 'off_4', title: 'Chữa lành tâm lý coder', sub: 'Hiểu tâm lý loài người', pop: 'CHỮA LÀNH +100!', toast: 'BỐP! Đã giải nén thành công tâm lý loài người!', shake: true }
+      ]
+    },
+    vle_pl: {
+      id: 'vle_pl',
+      shortName: 'Pháp luật đại cương',
+      fullTitle: 'Đàn lễ chốt sổ HK1 · Pháp luật đại cương · VLE (C.202)',
+      metaKey: 'bow_vle_pl',
+      marquee: 'ĐANG ĐẾM NGƯỢC PHÁP LUẬT ĐẠI CƯƠNG (14/01 · 09:30 · C.202 · VLE) · MÔN CUỐI CÙNG HK1 · CHỐNG MEMORY LEAK ĐIỀU LUẬT · QUA MÔN XÁCH BALO VỀ ĂN TẾT ·',
+      wishPlaceholder: 'VD: Chốt sổ môn cuối Pháp luật đại cương C.202 thật mượt, 6/6 môn HK1 qua sạch về ăn Tết...',
+      danmakuPresets: [
+        { label: 'Chốt sổ 6/6!', text: 'CHỐT SỔ 6/6 MÔN HK1 TOÀN THẮNG!' },
+        { label: 'No Memory Leak!', text: 'NÃO CODER KHÔNG MEMORY LEAK ĐIỀU LUẬT!' },
+        { label: 'Về ăn Tết!', text: 'QUA C.202 XÁCH BALO VỀ ĂN TẾT!' },
+        { label: 'VLE xanh lét!', text: 'SERVER VLE CHỐT SỔ ÊM RU!' }
+      ],
+      quickWishes: [
+        { label: 'Chốt sổ 6/6 môn HK1', text: 'Thi Pháp luật đại cương C.202 điểm cao, chốt sổ 6/6 môn HK1 không rớt môn nào' },
+        { label: 'Không Memory Leak', text: 'Thuộc làu các điều luật và tình huống, bấm nộp VLE 1 phát xanh lét' },
+        { label: 'Xách balo về ăn Tết', text: 'Chúc cả lớp 52.01.CNTT.B qua sạch HK1 về nhà ăn Tết thật rực rỡ' }
+      ],
+      simLabel: 'Chốt thử điểm HK1',
+      simLoading: 'Đang bấm "Nộp bài và kết thúc" môn cuối HK1 trên VLE...',
+      simOutcomes: [
+        { ok: true, msg: 'CHỐT SỔ 6/6 MÔN HK1 TOÀN THẮNG! Ra cổng 280 ADV làm ly nước mía rồi về ăn Tết thôi!' },
+        { ok: true, msg: 'Phân tích tình huống pháp lý sắc bén như luật sư! C.202 điểm cao chót vót!' },
+        { ok: false, msg: 'Não coder dính Memory Leak giữa lỗi cố ý trực tiếp và gián tiếp! Cúng điều luật ngay!' },
+        { ok: false, msg: 'VLE hỏi đăng nhập lại ngay lúc bấm nộp! Thắp nhang server VLE liền!' }
+      ],
+      blessings: [
+        'CHỐT SỔ 6/6 MÔN HK1!',
+        'RAM ĐẦY ĐIỀU LUẬT!',
+        'KHÔNG MEMORY LEAK!',
+        'C.202 XANH MƯỢT!',
+        'XÁCH BALO VỀ ĂN TẾT!',
+        'VLE MƯỢT NHƯ LỤA!'
+      ],
+      grandRitual: {
+        badge: 'ĐẠI LỄ CHỐT SỔ HK1 · PHÒNG C.202',
+        title: 'KHAI ĐÀN TOÀN THẮNG 6/6 MÔN HK1',
+        orbitItems: ['Hiến pháp', 'No Memory Leak', 'Server VLE', '6/6 Môn PASS', 'Nước mía ADV', 'VỀ ĂN TẾT!'],
+        stamp: 'CHỨNG NHẬN: 52.01.CNTT.B TOÀN THẮNG HK1 — VỀ ĂN TẾT!',
+        verdict: 'Học kỳ 1 chính thức đóng sổ xanh mướt! Hẹn anh em tại sân Cây Bao Báp vào HK2 với GPA chói lọi!'
+      },
+      offerings: [
+        { key: 'off_1', title: 'Chống Memory Leak luật', sub: 'Nhớ sạch điều khoản', pop: 'RAM ĐẦY ĐIỀU LUẬT!', toast: 'Đã chống tràn bộ nhớ — thuộc làu cấu thành vi phạm!' },
+        { key: 'off_2', title: 'Thắp nhang server VLE', sub: 'Chốt sổ C.202 êm ru', pop: 'VLE KHÔNG LAG!', toast: 'Đã thắp nhang server VLE — nộp bài 1 phát ăn ngay!' },
+        { key: 'off_3', title: 'Cúng câu tình huống', sub: 'Khoanh phát đúng luật', pop: 'ĐÚNG LUẬT 100%!', toast: 'Đã cúng câu tình huống — không nhầm lỗi cố ý/vô ý!' },
+        { key: 'off_4', title: 'Đập tan bóng ma học lại', sub: '6/6 môn về ăn Tết ngon', pop: 'AUTO VỀ ĂN TẾT!', toast: 'BỐP! Quét sạch môn cuối, hẹn gặp lại HK2!', shake: true }
+      ]
+    },
+    comp1010: {
+      id: 'comp1010',
+      shortName: 'Lập trình cơ bản',
+      fullTitle: 'Đàn lễ Lập trình cơ bản · COMP1010 (Upcoder C++)',
+      metaKey: 'examVibes',
+      marquee: 'LẬP TRÌNH CƠ BẢN (COMP1010) · CẤM QUÊN DẤU CHẤM PHẨY ; · ĐỔI INT SANG LONG LONG · NHỚ CIN.IGNORE() TRƯỚC GETLINE() ·',
+      wishPlaceholder: 'VD: Code C++ Upcoder xanh nguyên cây 10/10, không dính CE, không quên cin.ignore()...',
+      danmakuPresets: [
+        { label: 'AC 10/10!', text: 'AC 10/10 XANH LÉT UPCODER!' },
+        { label: 'Nhớ ; & long long', text: 'NHỚ DẤU ; VÀ LONG LONG!' },
+        { label: 'cin.ignore() độ!', text: 'NHỚ CIN.IGNORE() TRƯỚC GETLINE!' },
+        { label: 'Bao Báp độ!', text: 'CÂY BAO BÁP ĐỘ COMP1010!' }
+      ],
+      quickWishes: [
+        { label: 'AC 100% test case', text: 'Thi Lập trình cơ bản Upcoder AC 100% test case, xanh nguyên cây' },
+        { label: 'Không bug, không TLE', text: 'Không thiếu dấu chấm phẩy, không tràn mảng, không TLE' },
+        { label: 'Cả lớp qua COMP1010', text: 'Cả lớp 52.01.CNTT.B qua môn Lập trình cơ bản điểm cao' }
+      ],
+      simLabel: 'Nộp thử Upcoder',
+      simLoading: 'Đang chấm trên Upcoder... Test 1/10 → 6/10 → 10/10...',
+      simOutcomes: [
+        { ok: true, msg: 'ACCEPTED (10/10) · 0.012s — Xanh nguyên cây! Bao Báp độ thành công!' },
+        { ok: false, msg: 'WRONG ANSWER (9/10) — Dính test ẩn số 10 vì quên cin.ignore()!' },
+        { ok: false, msg: 'COMPILE ERROR — Thiếu dấu ";" ở dòng 42!' }
+      ],
+      blessings: [
+        'AC 10/10 XANH LÉT!',
+        'long long n; CỨU MẠNG!',
+        'CIN.IGNORE() ĐỘ!',
+        '; ; ; KHÔNG LỖI CE!'
+      ],
+      grandRitual: {
+        badge: 'ĐẠI LỄ PHÒNG MÁY UPCODER · COMP1010',
+        title: 'KHAI ĐÀN DIỆT SẠCH BUG C++',
+        orbitItems: ['long long n;', 'cin.ignore()', 'Dấu ; thần thánh', 'AC 10/10', 'No TLE', 'COMP1010 PASS'],
+        stamp: 'CHỨNG NHẬN: 52.01.CNTT.B XANH NGUYÊN CÂY UPCODER!',
+        verdict: 'Toàn bộ lỗi Compile Error, WA và tràn số int đã bị phong ấn dưới gốc Cây Bao Báp!'
+      },
+      offerings: [
+        { key: 'incense', title: 'Thắp nhang server', sub: 'Upcoder đừng sập', pop: 'NAM MÔ UPCODER!', toast: 'Đã thắp nhang server Upcoder!' },
+        { key: 'semicolon', title: 'Cúng dấu chấm phẩy ;', sub: 'Né Compile Error', pop: '; ; ; NO CE!', toast: 'Đã cúng 1 dấu ";"!' },
+        { key: 'longlong', title: 'Hiến tế long long', sub: 'Chống tràn số test ẩn', pop: 'long long n;', toast: 'Đã đổi int lên long long!' },
+        { key: 'bugsmash', title: 'Đập bug WA / TLE', sub: 'Diệt sạch test đỏ', pop: 'BỐP! DIỆT BUG!', toast: 'BỐP! Đã đập tan 1 con bug!', shake: true }
+      ]
+    }
+  };
+
+  const HK1_EXAMS = [
+    { id: 'triet', name: 'Triết học Mác – Lênin', iso: '2026-12-22T15:30:00+07:00' },
+    { id: 'comp1010', name: 'Lập trình cơ bản', iso: '2026-12-26T07:30:00+07:00' },
+    { id: 'cst', name: 'Cơ sở toán CNTT (B.111)', iso: '2026-12-30T07:00:00+07:00' },
+    { id: 'trr', name: 'Toán rời rạc (B.110)', iso: '2026-12-31T15:30:00+07:00' },
+    { id: 'vle_tl', name: 'Tâm lý học đại cương (C.201)', iso: '2027-01-12T15:30:00+07:00' },
+    { id: 'vle_pl', name: 'Pháp luật đại cương (C.202)', iso: '2027-01-14T09:30:00+07:00' }
+  ];
+
+  let autoActiveExamId = 'cst';
+  let manualExamId = null;
+  let activeBowCombo = 0;
+  let activeBowTimer = null;
+
+  function getActiveProfile() {
+    const id = manualExamId || autoActiveExamId;
+    return EXAM_PROFILES[id] || EXAM_PROFILES.cst;
+  }
+
+  function renderActiveShrine() {
+    const p = getActiveProfile();
+    const titleEl = document.getElementById('shrine-title');
+    const bowLabelEl = document.getElementById('active-bow-label');
+    const bowCountEl = document.getElementById('active-bow-count');
+    const simLabelEl = document.getElementById('sim-btn-label');
+    const autoResetBtn = document.getElementById('shrine-auto-btn');
+    const marquee1 = document.getElementById('marquee-text-1');
+    const marquee2 = document.getElementById('marquee-text-2');
+
+    if (titleEl) titleEl.textContent = p.fullTitle;
+    if (bowLabelEl) bowLabelEl.textContent = `Lạy qua ${p.shortName}`;
+    if (bowCountEl) bowCountEl.textContent = Number(lastMeta[p.metaKey] || 0);
+    if (simLabelEl) simLabelEl.textContent = p.simLabel;
+    if (autoResetBtn) autoResetBtn.classList.toggle('hidden', !manualExamId || manualExamId === autoActiveExamId);
+    if (marquee1) marquee1.textContent = p.marquee;
+    if (marquee2) marquee2.textContent = p.marquee;
+
+    // Update Danmaku preset pills under Baobab tree to match active exam
+    const dmPresetsEl = document.getElementById('danmaku-presets');
+    if (dmPresetsEl && Array.isArray(p.danmakuPresets)) {
+      dmPresetsEl.innerHTML = p.danmakuPresets
+        .map(
+          (item) =>
+            `<button type="button" onclick="window.BaobabApp.App.sendDanmaku('${escapeHtml(item.text)}')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">${escapeHtml(item.label)}</button>`
+        )
+        .join('');
+    }
+
+    // Update Wish form quick-fill buttons & placeholder to match active exam
+    const wishQuickEl = document.getElementById('wish-quickfills');
+    if (wishQuickEl && Array.isArray(p.quickWishes)) {
+      wishQuickEl.innerHTML = p.quickWishes
+        .map(
+          (item) =>
+            `<button type="button" onclick="window.BaobabApp.App.quickFill('${escapeHtml(item.text)}')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">${escapeHtml(item.label)}</button>`
+        )
+        .join('');
+    }
+    const wishInputEl = document.getElementById('wish-input');
+    if (wishInputEl && p.wishPlaceholder) {
+      wishInputEl.placeholder = p.wishPlaceholder;
+    }
+
+    // Render the 4 subject-specific live offerings
+    const grid = document.getElementById('shrine-offerings-grid');
+    if (grid) {
+      grid.innerHTML = p.offerings
+        .map(
+          (off, idx) => `
+          <button type="button" onclick="window.BaobabApp.App.doDynamicOffering(${idx})" class="surface-sub hover:border-amber-500/50 rounded-xl px-3.5 py-2.5 min-h-[58px] h-full text-left flex items-center justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-theme-main truncate">${off.title}</div>
+              <div class="text-[11px] text-theme-sub truncate">${off.sub}</div>
+            </div>
+            <span id="dyn-off-${idx}" class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 text-xs font-bold tabular-nums shrink-0">${Number(lastMeta[off.key] || 0)}</span>
+          </button>`
+        )
+        .join('');
+    }
+
+    // Highlight active card in HK1 gauntlet
+    document.querySelectorAll('[data-subject-card]').forEach((card) => {
+      const cid = card.getAttribute('data-subject-card');
+      const isCurrent = cid === p.id;
+      card.classList.toggle('border-amber-500/70', isCurrent);
+      card.classList.toggle('ring-1', isCurrent);
+      card.classList.toggle('ring-amber-500/40', isCurrent);
+    });
+  }
+
+  function selectShrineSubject(id) {
+    if (!EXAM_PROFILES[id]) return;
+    manualExamId = id === autoActiveExamId ? null : id;
+    const verdictBox = document.getElementById('upcoder-verdict');
+    if (verdictBox) verdictBox.classList.add('hidden');
+    renderActiveShrine();
+    const shrine = document.getElementById('dynamic-shrine');
+    if (shrine) shrine.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast(`Đã chuyển đàn lễ sang môn ${EXAM_PROFILES[id].shortName}!`, 'ph-hands-praying');
+  }
+
+  function resetToAutoSubject() {
+    manualExamId = null;
+    renderActiveShrine();
+  }
+
   async function loadExamMeta() {
     if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
     try {
@@ -750,129 +1032,247 @@ window.BaobabApp.App = (function () {
       if (!res.ok) return;
       const meta = await res.json();
       updateExamMetaDisplay(meta);
-    } catch {
-      // Ignore offline errors
-    }
+    } catch {}
   }
 
   function updateExamMetaDisplay(meta) {
     if (!meta) return;
-    const map = {
-      'exam-vibe-count': meta.examVibes,
-      'ritual-incense': meta.incense,
-      'ritual-semicolon': meta.semicolon,
-      'ritual-longlong': meta.longlong,
-      'ritual-bugsmash': meta.bugsmash,
-      'ritual-bow_cst': meta.bow_cst,
-      'ritual-bow_trr': meta.bow_trr,
-      'ritual-bow_vle_tl': meta.bow_vle_tl,
-      'ritual-bow_vle_pl': meta.bow_vle_pl
-    };
-    for (const [id, val] of Object.entries(map)) {
-      const el = document.getElementById(id);
-      if (el && val !== undefined) el.textContent = Number(val || 0);
-    }
+    lastMeta = { ...lastMeta, ...meta };
+    const p = getActiveProfile();
+    const activeBowEl = document.getElementById('active-bow-count');
+    if (activeBowEl) activeBowEl.textContent = Number(lastMeta[p.metaKey] || 0);
+
+    p.offerings.forEach((off, idx) => {
+      const el = document.getElementById(`dyn-off-${idx}`);
+      if (el) el.textContent = Number(lastMeta[off.key] || 0);
+    });
+
+    ['bow_cst', 'bow_trr', 'bow_vle_tl', 'bow_vle_pl'].forEach((k) => {
+      const el = document.getElementById(`ritual-${k}`);
+      if (el && lastMeta[k] !== undefined) el.textContent = Number(lastMeta[k] || 0);
+    });
   }
 
-  async function sendExamVibe() {
-    Audio.playChime(659.25);
-    spawnMemePop('+1 VÍA AC 10/10!');
-    const el = document.getElementById('exam-vibe-count');
-    if (el) el.textContent = Number(el.textContent || 0) + 1;
-    showToast('Đã nhận vía LTCB — mai lên Upcoder xanh lét 10/10!', 'ph-code');
+  async function bowActiveSubject() {
+    const p = getActiveProfile();
+    activeBowCombo += 1;
+    clearTimeout(activeBowTimer);
+    activeBowTimer = setTimeout(() => {
+      activeBowCombo = 0;
+    }, 3500);
+
+    // Optimistic update
+    lastMeta[p.metaKey] = Number(lastMeta[p.metaKey] || 0) + 1;
+    updateExamMetaDisplay(lastMeta);
+
+    // Hilarious over-the-top subject-specific blessing effect!
+    const flash = document.createElement('div');
+    flash.className = 'holy-flash-overlay';
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 800);
+
+    document.body.classList.remove('shake-now');
+    void document.body.offsetWidth;
+    document.body.classList.add('shake-now');
+
+    Audio.playHeroFanfare();
+    if (window.BaobabApp.FX) window.BaobabApp.FX.burst(55);
+
+    const shower = [
+      activeBowCombo >= 3
+        ? `LẠY ${p.shortName.toUpperCase()} COMBO x${activeBowCombo}!`
+        : `LẠY QUA ${p.shortName.toUpperCase()}!`,
+      ...p.blessings.slice(0, 4)
+    ];
+    shower.forEach((txt, idx) => {
+      setTimeout(() => {
+        const pop = document.createElement('div');
+        pop.className = 'meme-float-pop';
+        pop.textContent = txt;
+        pop.style.left = `${14 + Math.random() * 72}%`;
+        pop.style.top = `${22 + Math.random() * 48}%`;
+        pop.style.fontSize = idx === 0 ? '1.15rem' : '0.92rem';
+        document.body.appendChild(pop);
+        setTimeout(() => pop.remove(), 1200);
+      }, idx * 80);
+    });
+
+    const comboTitle =
+      activeBowCombo >= 10
+        ? 'Đệ tử chân truyền Cây Bao Báp 1993'
+        : activeBowCombo >= 5
+          ? 'Trùm tâm linh 280 ADV'
+          : activeBowCombo >= 3
+            ? 'Chiến thần nhang khói'
+            : '';
+
+    showToast(
+      comboTitle
+        ? `${comboTitle} (Combo x${activeBowCombo})! Đã gom siêu vía qua môn ${p.shortName}!`
+        : `Đã lạy qua môn ${p.shortName} — chúc phòng thi xanh mượt!`,
+      'ph-hands-praying'
+    );
+    sendDanmaku(`Lạy qua môn ${p.shortName}!`);
 
     if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
     try {
-      const res = await fetch('/api/meta/vibe', { method: 'POST' });
+      const res = await fetch(`/api/meta/ritual/${p.metaKey}`, { method: 'POST' });
       if (res.ok) updateExamMetaDisplay(await res.json());
-    } catch {
-      // Ignore offline errors
-    }
+    } catch {}
   }
 
-  const RITUAL_MSGS = {
-    incense: 'Đã thắp 1 nén nhang cho server Upcoder chạy mượt!',
-    semicolon: 'Đã cúng 1 dấu ";" — tránh xa Compile Error!',
-    longlong: 'Đã hiến tế int lên long long — tạm biệt tràn số!',
-    bugsmash: 'BỐP! Đã đập tan 1 con bug WA/TLE!'
-  };
+  let ritualRunning = false;
 
-  async function doRitual(type) {
-    const idMap = {
-      incense: 'ritual-incense',
-      semicolon: 'ritual-semicolon',
-      longlong: 'ritual-longlong',
-      bugsmash: 'ritual-bugsmash'
-    };
-    const el = document.getElementById(idMap[type]);
-    if (el) el.textContent = Number(el.textContent || 0) + 1;
+  async function triggerGrandRitual() {
+    if (ritualRunning) return;
+    ritualRunning = true;
 
-    Audio.playChime(type === 'bugsmash' ? 440 : 740);
-    const popTexts = {
-      incense: 'NAM MÔ UPCODER!',
-      semicolon: '; ; ; NO CE!',
-      longlong: 'long long n;',
-      bugsmash: 'BỐP! DIỆT BUG!'
-    };
-    spawnMemePop(popTexts[type] || '+1 VÍA!');
-    if (type === 'bugsmash') {
+    const p = getActiveProfile();
+    const r = p.grandRitual;
+    const overlay = document.getElementById('grand-ritual-overlay');
+    const stage = document.getElementById('grand-ritual-stage');
+    if (!overlay || !stage || !r) {
+      ritualRunning = false;
+      return;
+    }
+
+    // Increment live counter for active subject
+    lastMeta[p.metaKey] = Number(lastMeta[p.metaKey] || 0) + 1;
+    updateExamMetaDisplay(lastMeta);
+    sendDanmaku(`Vừa khai đàn đại lễ qua môn ${p.shortName}!`);
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      fetch(`/api/meta/ritual/${p.metaKey}`, { method: 'POST' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => data && updateExamMetaDisplay(data))
+        .catch(() => {});
+    }
+
+    const orbitHtml = r.orbitItems
+      .map(
+        (label, idx) =>
+          `<div class="ritual-orbit-item" style="--ang: ${idx * 60}deg;">${escapeHtml(label)}</div>`
+      )
+      .join('');
+
+    stage.innerHTML = `
+      <div class="cinema-bar-top"></div>
+      <div class="cinema-bar-bottom"></div>
+      <div class="lightning-flash"></div>
+      <div class="ritual-beam"></div>
+
+      <div class="relative z-10 flex flex-col items-center text-center px-5 max-w-lg w-full">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400 mb-2">${escapeHtml(r.badge)}</p>
+        <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-6">${escapeHtml(r.title)}</h3>
+
+        <div class="relative w-56 h-56 flex items-center justify-center mb-6">
+          <div class="ritual-circle absolute inset-0 rounded-full border-2 border-dashed border-amber-400/80 flex items-center justify-center">
+            <div class="w-40 h-40 rounded-full border border-amber-300/60"></div>
+          </div>
+          ${orbitHtml}
+          <div class="relative z-10 w-24 h-24 rounded-full bg-amber-500/20 border-2 border-amber-400 flex flex-col items-center justify-center shadow-2xl">
+            <i class="ph ph-hands-praying text-4xl text-amber-300"></i>
+            <span class="text-[10px] font-bold text-amber-200 mt-0.5 uppercase">${escapeHtml(p.shortName.split(' ')[0])}</span>
+          </div>
+        </div>
+
+        <div id="ritual-final-stamp" class="hidden space-y-2.5">
+          <div class="ritual-stamp px-4 py-2.5 rounded-xl bg-amber-500 text-navy-950 font-extrabold text-xs sm:text-sm tracking-wide shadow-2xl border-2 border-amber-200">
+            ${escapeHtml(r.stamp)}
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(r.verdict)}</p>
+        </div>
+      </div>`;
+
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+
+    Audio.playRitualEpicTheme();
+    document.body.classList.remove('shake-now');
+    void document.body.offsetWidth;
+    document.body.classList.add('shake-now');
+
+    setTimeout(() => {
+      const stampEl = document.getElementById('ritual-final-stamp');
+      if (stampEl) stampEl.classList.remove('hidden');
+      const bolt = document.createElement('div');
+      bolt.className = 'lightning-flash';
+      stage.appendChild(bolt);
+      if (window.BaobabApp.FX) window.BaobabApp.FX.burst(90);
+      document.body.classList.remove('shake-now');
+      void document.body.offsetWidth;
+      document.body.classList.add('shake-now');
+    }, 2400);
+
+    setTimeout(() => {
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      stage.innerHTML = '';
+      ritualRunning = false;
+      showToast(`Đã hoàn tất đại lễ qua môn ${p.shortName}!`, 'ph-sparkle');
+    }, 5200);
+  }
+
+  async function doDynamicOffering(idx) {
+    const p = getActiveProfile();
+    const off = p.offerings[idx];
+    if (!off) return;
+
+    lastMeta[off.key] = Number(lastMeta[off.key] || 0) + 1;
+    updateExamMetaDisplay(lastMeta);
+
+    Audio.playChime(off.shake ? 440 : 740);
+    spawnMemePop(off.pop);
+    if (off.shake) {
       document.body.classList.remove('shake-now');
       void document.body.offsetWidth;
       document.body.classList.add('shake-now');
     }
-
-    showToast(RITUAL_MSGS[type] || 'Đã thực hiện nghi lễ cầu AC!', 'ph-sparkle');
+    showToast(off.toast, 'ph-sparkle');
 
     if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
     try {
-      const res = await fetch(`/api/meta/ritual/${type}`, { method: 'POST' });
+      const res = await fetch(`/api/meta/ritual/${off.key}`, { method: 'POST' });
       if (res.ok) updateExamMetaDisplay(await res.json());
-    } catch {
-      // Ignore offline errors
-    }
+    } catch {}
   }
 
-  function simulateUpcoder() {
+  function simulateActiveSubject() {
+    const p = getActiveProfile();
     const box = document.getElementById('upcoder-verdict');
     const btn = document.getElementById('upcoder-sim-btn');
     if (!box || !btn) return;
 
     btn.disabled = true;
-    box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-medium border border-amber-500/40 bg-amber-500/10 text-amber-400 flex items-center justify-between gap-2';
-    box.innerHTML = '<span>Đang chấm trên Upcoder... Test 1/10 → 6/10 → 10/10...</span>';
+    box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-medium border border-amber-500/35 bg-amber-500/10 text-amber-400 flex items-center justify-between gap-2';
+    box.innerHTML = `<span>${p.simLoading}</span>`;
 
     setTimeout(() => {
-      const outcomes = [
-        { ok: true, msg: 'ACCEPTED (10/10) · 0.012s — Xanh nguyên cây! Bao Báp độ thành công, chuẩn bị về sớm!' },
-        { ok: true, msg: 'ACCEPTED (10/10) · 0.008s — Code sạch không tì vết, thầy cô chấm điểm mỉm cười!' },
-        { ok: true, msg: 'ACCEPTED (10/10) · 0.015s — Qua luôn test ẩn cực đại nhờ hiến tế long long!' },
-        { ok: false, msg: 'WRONG ANSWER (9/10) — Dính test ẩn số 10 vì quên cin.ignore()! Bấm "Đập bug" ngay!' },
-        { ok: false, msg: 'COMPILE ERROR — Thiếu dấu ";" ở dòng 42! Bấm "Cúng dấu chấm phẩy ;" để giải hạn!' }
-      ];
-      const pick = outcomes[Math.floor(Math.random() * outcomes.length)];
+      const pick = p.simOutcomes[Math.floor(Math.random() * p.simOutcomes.length)];
       if (pick.ok) {
-        box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 flex items-center justify-between gap-2';
+        box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border border-emerald-500/35 bg-emerald-500/12 text-emerald-400 flex items-center justify-between gap-2';
         Audio.playHeroFanfare();
         if (window.BaobabApp.FX) window.BaobabApp.FX.burst(48);
       } else {
-        box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-500/40 bg-rose-500/15 text-rose-400 flex items-center justify-between gap-2';
+        box.className = 'mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-500/35 bg-rose-500/12 text-rose-400 flex items-center justify-between gap-2';
         Audio.playChime(311.13);
+        document.body.classList.remove('shake-now');
+        void document.body.offsetWidth;
+        document.body.classList.add('shake-now');
       }
       box.innerHTML = `<span>${pick.msg}</span>`;
       btn.disabled = false;
-    }, 750);
+    }, 700);
   }
 
   const HCMUE_MEMES = [
-    '"Cây Bao Báp 1993 từ Angola còn sống khỏe ở 280 ADV, huống chi anh em 52.01.CNTT.B trước đề Upcoder."',
-    '"Vào CNTT tưởng làm hacker màn hình đen chữ xanh, ai ngờ chiều 31/12 ngồi vẽ đồ thị Euler ở B.110."',
     '"Tính định thức ma trận n×n rách cả giấy nháp, cuối cùng sai dấu trừ ở dòng cuối — Cơ sở toán B.111."',
+    '"Vào CNTT tưởng làm hacker màn hình đen chữ xanh, ai ngờ chiều 31/12 ngồi vẽ đồ thị Euler ở B.110."',
     '"Não quen if-else 0 với 1, học thuộc Pháp luật đại cương dính Memory Leak toàn tập."',
     '"Segmentation Fault dòng 45 còn fix được, chứ tâm lý loài người thì VLE cũng bó tay."',
     '"Người ta bảo giỏi code phải giỏi toán. Học Toán rời rạc xong thấy mình vừa dốt code lại vừa lú toán."',
-    '"Cây Bao Báp 1993 từ Angola còn sống khỏe ở 280 ADV, huống chi anh em 52.01.CNTT.B trước đề Upcoder."',
-    '"Sáng đi thi chỉ sợ 2 thứ: 1 là kẹt xe An Dương Vương, 2 là Upcoder báo WA ở test 10/10."',
-    '"Đi thang máy ở trường đau tim 1, bấm Nộp bài VLE chờ mạng xoay đau tim 10."'
+    '"Cây Bao Báp 1993 từ Angola còn sống khỏe ở 280 ADV, huống chi anh em 52.01.CNTT.B trước đề thi HK1."',
+    '"Đi thang máy ở trường đau tim 1, bấm Nộp bài VLE chờ mạng xoay đau tim 10."',
+    '"Sáng đi thi chỉ sợ kẹt xe An Dương Vương + quên mang máy tính Casio đầy pin."'
   ];
   let memeIdx = 0;
 
@@ -887,24 +1287,10 @@ window.BaobabApp.App = (function () {
     const pop = document.createElement('div');
     pop.className = 'meme-float-pop';
     pop.textContent = text;
-    pop.style.left = `${30 + Math.random() * 40}%`;
-    pop.style.top = `${35 + Math.random() * 25}%`;
+    pop.style.left = `${24 + Math.random() * 52}%`;
+    pop.style.top = `${30 + Math.random() * 30}%`;
     document.body.appendChild(pop);
     setTimeout(() => pop.remove(), 1200);
-  }
-
-  function toggleBuaMode() {
-    const active = document.body.classList.toggle('bua-mode');
-    const label = document.getElementById('bua-label');
-    if (label) label.textContent = active ? 'Chế độ Bựa: BẬT' : 'Chế độ Bựa: Tắt';
-    spawnMemePop(active ? 'BỰA MAX PING!' : 'VỀ BÌNH THƯỜNG');
-    Audio.playChime(active ? 880 : 523.25);
-  }
-
-  function triggerLegend(name, buff) {
-    spawnMemePop(buff);
-    Audio.playChime(740);
-    showToast(`${name}: ${buff}`, 'ph-sparkle');
   }
 
   let danmakuEnabled = true;
@@ -949,15 +1335,6 @@ window.BaobabApp.App = (function () {
     }
   }
 
-  const HK1_EXAMS = [
-    { name: 'Triết học Mác – Lênin', iso: '2026-12-22T15:30:00+07:00' },
-    { name: 'Lập trình cơ bản', iso: '2026-12-26T07:30:00+07:00' },
-    { name: 'Cơ sở toán CNTT (B.111)', iso: '2026-12-30T07:00:00+07:00' },
-    { name: 'Toán rời rạc (B.110)', iso: '2026-12-31T15:30:00+07:00' },
-    { name: 'Tâm lý học đại cương (C.201)', iso: '2027-01-12T15:30:00+07:00' },
-    { name: 'Pháp luật đại cương (C.202)', iso: '2027-01-14T09:30:00+07:00' }
-  ];
-
   function formatCountdown(diffSec) {
     const days = Math.floor(diffSec / 86400);
     const h = String(Math.floor((diffSec % 86400) / 3600)).padStart(2, '0');
@@ -991,19 +1368,31 @@ window.BaobabApp.App = (function () {
       if (progText) progText.textContent = `Tiến độ: ${passedCount} / ${HK1_EXAMS.length} môn ✓`;
       if (progBar) progBar.style.width = `${Math.round((passedCount / HK1_EXAMS.length) * 100)}%`;
 
-      if (nextExam) {
-        const diffSec = Math.max(0, Math.floor((nextExam.dt - now) / 1000));
-        if (nameEl) nameEl.textContent = nextExam.name;
-        cdEl.textContent = formatCountdown(diffSec);
-        if (msgEl) {
-          if (diffSec > 24 * 3600) msgEl.textContent = 'Còn kịp ôn kỹ, bình tĩnh!';
-          else if (diffSec > 2 * 3600) msgEl.textContent = 'Sắp tới giờ G rồi, niệm chú qua môn đi!';
-          else msgEl.textContent = 'Cây Bao Báp 1993 toàn quyền gánh team!';
+      const detectedId = nextExam && EXAM_PROFILES[nextExam.id] ? nextExam.id : 'vle_pl';
+      if (detectedId !== autoActiveExamId) {
+        autoActiveExamId = detectedId;
+        if (!manualExamId) renderActiveShrine();
+      }
+
+      // Show countdown for the currently selected (or auto-upcoming) subject
+      const activeProfile = getActiveProfile();
+      const targetExam = HK1_EXAMS.find((e) => e.id === activeProfile.id) || nextExam;
+
+      if (targetExam) {
+        const dt = new Date(targetExam.iso);
+        const diffSec = Math.floor((dt - now) / 1000);
+        if (nameEl) nameEl.textContent = targetExam.name;
+        if (diffSec <= 0) {
+          cdEl.textContent = 'Đã thi ✓';
+          if (msgEl) msgEl.textContent = 'Môn này đã qua ải — bấm "Về môn sắp thi" để lạy môn tiếp theo!';
+        } else {
+          cdEl.textContent = formatCountdown(diffSec);
+          if (msgEl) {
+            if (diffSec > 24 * 3600) msgEl.textContent = 'Còn kịp ôn kỹ, bình tĩnh!';
+            else if (diffSec > 2 * 3600) msgEl.textContent = 'Sắp tới giờ G rồi, lạy qua môn mạnh tay lên!';
+            else msgEl.textContent = 'Cây Bao Báp 1993 toàn quyền gánh team!';
+          }
         }
-      } else {
-        if (nameEl) nameEl.textContent = 'Học kỳ 1';
-        cdEl.textContent = '00:00:00';
-        if (msgEl) msgEl.textContent = 'Đã vượt hết toàn bộ môn HK1 — Chúc mừng cả lớp!';
       }
 
       // Live per-second countdown for every subject card
@@ -1012,7 +1401,7 @@ window.BaobabApp.App = (function () {
         const sec = Math.floor((dt - now) / 1000);
         if (sec <= 0) {
           el.textContent = 'Đã thi ✓';
-          el.classList.remove('text-amber-400', 'text-rose-400', 'text-sky-400');
+          el.classList.remove('text-amber-400');
           el.classList.add('text-emerald-400');
           return;
         }
@@ -1020,6 +1409,7 @@ window.BaobabApp.App = (function () {
       });
     }
 
+    renderActiveShrine();
     tick();
     setInterval(tick, 1000);
   }
@@ -1032,30 +1422,15 @@ window.BaobabApp.App = (function () {
     });
   }
 
-  function blessSubject(subject, msg) {
-    Audio.playHeroFanfare();
-    if (window.BaobabApp.FX) window.BaobabApp.FX.burst(40);
-    spawnMemePop(`QUA MÔN ${subject.toUpperCase()}!`);
-    showToast(`${subject}: ${msg}`, 'ph-sparkle');
-    sendDanmaku(`Xin vía qua môn ${subject}!`);
-  }
-
-  const SUBJECT_MEMES = {
-    bow_cst: 'Cơ sở toán B.111: Xin đừng sai dấu trừ ở dòng cuối định thức ma trận!',
-    bow_trr: 'Toán rời rạc B.110: Vẽ đồ thị Euler mượt mà chiều 31/12 đón Giao thừa!',
-    bow_vle_tl: 'Tâm lý học đại cương (VLE): Mạng mượt không lag, khoanh câu nào trúng câu đó!',
-    bow_vle_pl: 'Pháp luật đại cương (VLE): Không dính Memory Leak điều luật, chốt sổ HK1 toàn thắng!'
-  };
-
   async function bowSubject(type, subject) {
-    const el = document.getElementById(`ritual-${type}`);
-    if (el) el.textContent = Number(el.textContent || 0) + 1;
+    lastMeta[type] = Number(lastMeta[type] || 0) + 1;
+    updateExamMetaDisplay(lastMeta);
 
     Audio.playHeroFanfare();
     if (window.BaobabApp.FX) window.BaobabApp.FX.burst(46);
     spawnMemePop(`QUA MÔN ${subject.toUpperCase()}!`);
-    showToast(SUBJECT_MEMES[type] || `Đã xin vía qua môn ${subject}!`, 'ph-hands-praying');
-    sendDanmaku(`Xin vía qua môn ${subject}!`);
+    showToast(`Đã lạy qua môn ${subject} — chúc làm bài thật mượt!`, 'ph-hands-praying');
+    sendDanmaku(`Lạy qua môn ${subject}!`);
 
     if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
     try {
@@ -1072,17 +1447,17 @@ window.BaobabApp.App = (function () {
     setLeaderboardTab,
     exportWishCard,
     sendVibe,
-    sendExamVibe,
-    doRitual,
+    bowActiveSubject,
+    triggerGrandRitual,
+    doDynamicOffering,
+    simulateActiveSubject,
+    selectShrineSubject,
+    resetToAutoSubject,
     bowSubject,
-    simulateUpcoder,
     nextHcmueMeme,
-    toggleBuaMode,
-    triggerLegend,
     sendDanmaku,
     toggleDanmaku,
     copySnippet,
-    blessSubject,
     ringBell,
     quickFill,
     focusWishForm

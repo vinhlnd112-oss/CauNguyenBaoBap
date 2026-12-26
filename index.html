@@ -6,7 +6,7 @@
   <title>Cầu Nguyện Dưới Cây Bao Báp — Lớp 52.01.CNTT.B | HCMUE</title>
   <meta name="description" content="Không gian gửi gắm ước nguyện học tập, qua môn và bình an dưới tán cây Bao Báp dành cho tập thể lớp 52.01.CNTT.B — Trường Đại học Sư phạm TP.HCM (HCMUE)." />
   <meta property="og:title" content="Cầu Nguyện Dưới Cây Bao Báp — 52.01.CNTT.B | HCMUE" />
-  <meta property="og:description" content="Đàn lễ cầu AC Upcoder, ôn thi COMP1010 & treo đèn lồng ước nguyện dưới Cây Bao Báp cho lớp 52.01.CNTT.B (HCMUE)." />
+  <meta property="og:description" content="Đàn lễ cầu qua môn tự động theo lịch thi HK1, ôn thi COMP1010 & treo đèn lồng ước nguyện dưới Cây Bao Báp cho lớp 52.01.CNTT.B (HCMUE)." />
   <meta property="og:image" content="https://36-50-134-84.nip.io/assets/baobab-hcmue.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -81,12 +81,17 @@
     <span id="toast-msg">Đã gửi tâm nguyện lên cây Bao Báp.</span>
   </div>
 
-  <!-- Subtle Ticker Bar -->
+  <!-- Dynamic Subject Ticker Bar -->
   <div class="relative z-20 w-full overflow-hidden bg-slate-950 text-amber-300/90 py-1.5 border-b border-white/10 select-none">
     <div class="marquee-track text-xs font-medium tracking-wide">
-      <span class="px-6">THÔNG BÁO KHẨN: MAI THI LẬP TRÌNH CƠ BẢN (COMP1010) TRÊN UPCODER · CẤM QUÊN DẤU CHẤM PHẨY ; · NHỚ ĐỔI INT SANG LONG LONG · QUÊN CIN.IGNORE() LÀ WA KHÓC KHÔNG RA TIẾNG · ĂN BÒ BÍA NƯỚC MÍA CỔNG 280 AN DƯƠNG VƯƠNG LẤY SỨC AC 10/10 ·</span>
-      <span class="px-6">THÔNG BÁO KHẨN: MAI THI LẬP TRÌNH CƠ BẢN (COMP1010) TRÊN UPCODER · CẤM QUÊN DẤU CHẤM PHẨY ; · NHỚ ĐỔI INT SANG LONG LONG · QUÊN CIN.IGNORE() LÀ WA KHÓC KHÔNG RA TIẾNG · ĂN BÒ BÍA NƯỚC MÍA CỔNG 280 AN DƯƠNG VƯƠNG LẤY SỨC AC 10/10 ·</span>
+      <span id="marquee-text-1" class="px-6">ĐANG ĐẾM NGƯỢC CƠ SỞ TOÁN TRONG CNTT (30/12 · 07:00 · B.111) · CẤM SAI DẤU TRỪ DÒNG CUỐI MA TRẬN · NHỚ MANG CASIO FX-580 ĐẦY PIN ·</span>
+      <span id="marquee-text-2" class="px-6">ĐANG ĐẾM NGƯỢC CƠ SỞ TOÁN TRONG CNTT (30/12 · 07:00 · B.111) · CẤM SAI DẤU TRỪ DÒNG CUỐI MA TRẬN · NHỚ MANG CASIO FX-580 ĐẦY PIN ·</span>
     </div>
+  </div>
+
+  <!-- Fullscreen Cinematic Subject Grand Ritual Overlay -->
+  <div id="grand-ritual-overlay" class="hidden fixed inset-0 z-[70] items-center justify-center bg-slate-950/92 backdrop-blur-sm overflow-hidden">
+    <div id="grand-ritual-stage" class="relative w-full h-full flex items-center justify-center"></div>
   </div>
 
   <!-- COMP1010 Study & Quiz Modal -->
@@ -312,10 +317,12 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[11px] font-semibold text-amber-400 mr-1">Bắn chữ live:</span>
-                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('AC 10/10 XANH LÉT!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">AC 10/10!</button>
-                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CÂY BAO BÁP ĐỘ EM!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Bao Báp độ!</button>
-                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('NHỚ ; VÀ long long!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Nhớ ; &amp; long long</button>
-                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CỨU EM VỚI BAO BÁP ƠI!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Cứu em với!</button>
+                <div id="danmaku-presets" class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="window.BaobabApp.App.sendDanmaku('DET(A) = 1 ĐẸP NHƯ MƠ!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">det(A) = 1!</button>
+                  <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CASIO FX-580 ĐỘ PHÒNG B.111!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Casio độ!</button>
+                  <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CẤM SAI DẤU TRỪ DÒNG CUỐI!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Cấm sai dấu -</button>
+                  <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CÂY BAO BÁP 1993 GÁNH CƠ SỞ TOÁN!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Bao Báp cứu!</button>
+                </div>
               </div>
               <button id="danmaku-toggle" type="button" onclick="window.BaobabApp.App.toggleDanmaku()" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">Ẩn chữ bay</button>
             </div>
@@ -338,14 +345,14 @@
               <label for="wish-input" class="block text-xs font-medium text-theme-main mb-1">
                 Bạn muốn ước gì? <span class="text-rose-500">*</span>
               </label>
-              <textarea id="wish-input" rows="2" maxlength="180" required placeholder="VD: Qua môn Giải tích, code chạy không lỗi, kỳ này GPA 3.6+..." class="w-full rounded-xl px-3 py-2 text-sm theme-input resize-none"></textarea>
+              <textarea id="wish-input" rows="2" maxlength="180" required placeholder="VD: Qua môn Cơ sở toán B.111 trên 5.0, tính định thức không sai dấu trừ, Casio bấm phát ra luôn..." class="w-full rounded-xl px-3 py-2 text-sm theme-input resize-none"></textarea>
               <p id="wish-error" class="hidden text-xs text-rose-400 mt-1">Nhập lời ước trước đã nhé.</p>
 
               <div class="flex items-start justify-between gap-2 mt-2">
-                <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="window.BaobabApp.App.quickFill('Mai thi Lập trình cơ bản AC 100% test case')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Thi LTCB AC 100%</button>
-                  <button type="button" onclick="window.BaobabApp.App.quickFill('Không thiếu dấu chấm phẩy, không tràn mảng, không TLE')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Không bug, không TLE</button>
-                  <button type="button" onclick="window.BaobabApp.App.quickFill('Cả lớp 52.01.CNTT.B qua môn Lập trình cơ bản điểm cao')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Chúc cả lớp qua môn</button>
+                <div id="wish-quickfills" class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="window.BaobabApp.App.quickFill('Thi Cơ sở toán trong CNTT phòng B.111 qua mượt trên 5.0, không học lại')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Qua Cơ sở toán B.111</button>
+                  <button type="button" onclick="window.BaobabApp.App.quickFill('Tính định thức ma trận 1 phát ra đúng, không sai dấu trừ ở dòng cuối')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Không sai dấu trừ</button>
+                  <button type="button" onclick="window.BaobabApp.App.quickFill('Cả lớp 52.01.CNTT.B qua gọn Cơ sở toán CNTT không ai rớt nhịp')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Cả lớp cùng qua</button>
                 </div>
                 <span id="char-count" class="text-[11px] text-theme-sub shrink-0 tabular-nums pt-1">0/180</span>
               </div>
@@ -433,196 +440,142 @@
         </div>
       </div>
 
-      <!-- LTCB Upcoder Meme Ritual Strip (Live Synced) -->
-      <section class="surface-card rounded-xl p-3.5 mb-3.5 border-l-4 border-l-amber-500">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 mb-3">
-          <div class="flex items-center gap-3">
-            <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 shrink-0">
-              <i class="ph ph-terminal-window text-xl"></i>
-            </span>
-            <div>
-              <h2 class="text-sm sm:text-base font-bold text-theme-main">Đàn lễ cầu AC Upcoder · COMP1010 (C++)</h2>
-              <p class="text-[11px] sm:text-xs text-theme-sub">
-                Môn kế tiếp (<strong id="exam-next-name" class="text-theme-main">Lập trình cơ bản</strong>): <strong id="exam-countdown" class="text-amber-400 tabular-nums">--:--:--</strong> · <span id="exam-panic-msg">Đang tính...</span>
-              </p>
+      <!-- Dynamic Countdown-Linked Subject Shrine (Zero Rainbow Slop, Maximum Comedy) -->
+      <section id="dynamic-shrine" class="surface-card rounded-xl p-4 mb-3.5 border-l-4 border-l-amber-500">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-3.5">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h2 id="shrine-title" class="text-sm sm:text-base font-bold text-theme-main">Đàn lễ Cơ sở toán CNTT · COMP1800 (B.111)</h2>
+              <button id="shrine-auto-btn" type="button" onclick="window.BaobabApp.App.resetToAutoSubject()" class="hidden text-[11px] font-semibold text-amber-400 underline cursor-pointer">Về môn sắp thi</button>
             </div>
+            <p class="text-xs text-theme-sub">
+              Đếm ngược <strong id="exam-next-name" class="text-theme-main">Cơ sở toán CNTT</strong>: <strong id="exam-countdown" class="text-amber-400 tabular-nums">--:--:--</strong> · <span id="exam-panic-msg">Đang tính...</span>
+            </p>
           </div>
 
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
-            <button type="button" onclick="window.BaobabApp.Study.open('mock')" class="min-h-[38px] px-3 py-2 rounded-xl theme-pill border border-sky-500/40 text-sky-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
-              <i class="ph ph-book-open text-base"></i>
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
+            <button type="button" onclick="window.BaobabApp.Study.open('mock')" class="min-h-[38px] px-3 py-1.5 rounded-lg surface-sub hover:border-amber-500/45 text-theme-main font-medium text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+              <i class="ph ph-book-open text-amber-500 text-sm"></i>
               <span>Ôn COMP1010</span>
             </button>
-            <button type="button" onclick="window.BaobabApp.Study.open('quiz')" class="min-h-[38px] px-3 py-2 rounded-xl theme-pill border border-amber-500/40 text-amber-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
-              <i class="ph ph-exam text-base"></i>
-              <span>Quiz C++</span>
-            </button>
-            <button type="button" onclick="window.BaobabApp.Minigame.open()" class="min-h-[38px] px-3 py-2 rounded-xl theme-pill border border-rose-500/40 text-rose-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
-              <i class="ph ph-bug text-base"></i>
+            <button type="button" onclick="window.BaobabApp.Minigame.open()" class="min-h-[38px] px-3 py-1.5 rounded-lg surface-sub hover:border-amber-500/45 text-theme-main font-medium text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+              <i class="ph ph-bug text-amber-500 text-sm"></i>
               <span>Diệt bug (15s)</span>
             </button>
-            <button id="upcoder-sim-btn" type="button" onclick="window.BaobabApp.App.simulateUpcoder()" class="min-h-[38px] px-3 py-2 rounded-xl theme-pill border border-emerald-500/40 text-emerald-400 font-semibold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
-              <i class="ph ph-play-circle text-base"></i>
-              <span>Nộp thử Upcoder</span>
+            <button id="upcoder-sim-btn" type="button" onclick="window.BaobabApp.App.simulateActiveSubject()" class="min-h-[38px] px-3 py-1.5 rounded-lg surface-sub hover:border-amber-500/45 text-theme-main font-medium text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+              <i class="ph ph-play-circle text-amber-500 text-sm"></i>
+              <span id="sim-btn-label">Bấm thử Casio định thức</span>
             </button>
-            <button type="button" onclick="window.BaobabApp.App.sendExamVibe()" class="col-span-2 sm:col-span-1 min-h-[38px] px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
+            <button type="button" onclick="window.BaobabApp.App.triggerGrandRitual()" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 font-bold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+              <i class="ph ph-lightning text-sm"></i>
+              <span>Khai đàn siêu buff</span>
+            </button>
+            <button type="button" onclick="window.BaobabApp.App.bowActiveSubject()" class="col-span-2 sm:col-span-1 min-h-[38px] px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer shrink-0 tabular-nums">
               <i class="ph ph-hands-praying text-base"></i>
-              <span>Xin vía LTCB</span>
-              <span id="exam-vibe-count" class="px-1.5 py-0.5 rounded bg-navy-950/15 text-xs font-bold">0</span>
+              <span id="active-bow-label">Lạy qua Cơ sở toán</span>
+              <span id="active-bow-count" class="px-1.5 py-0.5 rounded bg-navy-950/15 text-xs font-bold">0</span>
             </button>
           </div>
         </div>
 
-        <!-- 4 Hilarious Live Ritual Buttons -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 items-stretch">
-          <button type="button" onclick="window.BaobabApp.App.doRitual('incense')" class="surface-sub hover:border-amber-500/50 rounded-xl px-3.5 py-3 min-h-[64px] h-full text-left flex items-center justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
-            <div class="min-w-0">
-              <div class="text-xs font-semibold text-theme-main truncate">Thắp nhang server</div>
-              <div class="text-[11px] text-theme-sub truncate">Upcoder đừng sập</div>
-            </div>
-            <span id="ritual-incense" class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-500 text-xs font-bold tabular-nums shrink-0">0</span>
-          </button>
+        <!-- 4 Dynamic Subject-Specific Live Offerings -->
+        <div id="shrine-offerings-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2 items-stretch"></div>
 
-          <button type="button" onclick="window.BaobabApp.App.doRitual('semicolon')" class="surface-sub hover:border-amber-500/50 rounded-xl px-3.5 py-3 min-h-[64px] h-full text-left flex items-center justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
-            <div class="min-w-0">
-              <div class="text-xs font-semibold text-theme-main truncate">Cúng dấu chấm phẩy ;</div>
-              <div class="text-[11px] text-theme-sub truncate">Né Compile Error</div>
-            </div>
-            <span id="ritual-semicolon" class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-400 text-xs font-bold tabular-nums shrink-0">0</span>
-          </button>
+        <!-- Dynamic Simulator Result Banner -->
+        <div id="upcoder-verdict" class="hidden mt-3 px-3.5 py-2 rounded-lg text-xs font-medium border flex items-center justify-between gap-2"></div>
 
-          <button type="button" onclick="window.BaobabApp.App.doRitual('longlong')" class="surface-sub hover:border-amber-500/50 rounded-xl px-3.5 py-3 min-h-[64px] h-full text-left flex items-center justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
-            <div class="min-w-0">
-              <div class="text-xs font-semibold text-theme-main truncate">Hiến tế long long</div>
-              <div class="text-[11px] text-theme-sub truncate">Chống tràn số test ẩn</div>
-            </div>
-            <span id="ritual-longlong" class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold tabular-nums shrink-0">0</span>
-          </button>
-
-          <button type="button" onclick="window.BaobabApp.App.doRitual('bugsmash')" class="surface-sub hover:border-rose-500/50 rounded-xl px-3.5 py-3 min-h-[64px] h-full text-left flex items-center justify-between gap-2 active:scale-[0.98] transition cursor-pointer">
-            <div class="min-w-0">
-              <div class="text-xs font-semibold text-theme-main truncate">Đập bug WA / TLE</div>
-              <div class="text-[11px] text-theme-sub truncate">Diệt sạch test đỏ</div>
-            </div>
-            <span id="ritual-bugsmash" class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 text-xs font-bold tabular-nums shrink-0">0</span>
-          </button>
-        </div>
-
-        <!-- Upcoder Submit Simulator Result Banner -->
-        <div id="upcoder-verdict" class="hidden mt-3 px-3.5 py-2 rounded-xl text-xs font-medium border flex items-center justify-between gap-2"></div>
-
-        <!-- HCMUE 280 ADV Meme Ticker -->
-        <div class="mt-3 pt-3 border-t border-slate-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <!-- HCMUE 280 ADV Meme Line -->
+        <div class="mt-3 pt-2.5 border-t border-slate-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <p id="hcmue-meme-line" class="text-xs text-theme-sub italic leading-relaxed">
-            "Cây Bao Báp 1993 từ Angola còn sống khỏe ở 280 ADV, huống chi anh em 52.01.CNTT.B trước đề Upcoder."
+            "Tính định thức ma trận n×n rách cả giấy nháp, cuối cùng sai dấu trừ ở dòng cuối — Cơ sở toán B.111."
           </p>
           <button type="button" onclick="window.BaobabApp.App.nextHcmueMeme()" class="self-start sm:self-auto shrink-0 text-[11px] font-semibold text-amber-500 hover:text-amber-400 inline-flex items-center gap-1 cursor-pointer">
             <i class="ph ph-shuffle text-xs"></i>
-            <span>Đổi câu meme HCMUE</span>
-          </button>
-        </div>
-
-        <!-- HCMUE 280 ADV Campus Legends Buffs -->
-        <div class="mt-3 pt-3 border-t border-slate-500/15 grid grid-cols-2 lg:grid-cols-4 gap-2.5 items-stretch">
-          <button type="button" onclick="window.BaobabApp.App.triggerLegend('Cây Bao Báp 1993 Angola', '+100% Sức sống, cấm mọc rễ lại lớp!')" class="surface-sub hover:border-amber-500/50 rounded-xl px-3.5 py-2.5 min-h-[60px] h-full flex flex-col justify-center text-left transition active:scale-[0.98] cursor-pointer">
-            <div class="text-[11px] font-bold text-amber-500">Huyền thoại #1</div>
-            <div class="text-xs font-semibold text-theme-main truncate">Bao Báp 1993 Angola</div>
-          </button>
-          <button type="button" onclick="window.BaobabApp.App.triggerLegend('Bò bía & Nước mía cổng 280 ADV', '+50% Tinh thần, giải khát trước giờ G!')" class="surface-sub hover:border-amber-500/50 rounded-xl px-3.5 py-2.5 min-h-[60px] h-full flex flex-col justify-center text-left transition active:scale-[0.98] cursor-pointer">
-            <div class="text-[11px] font-bold text-emerald-400">Huyền thoại #2</div>
-            <div class="text-xs font-semibold text-theme-main truncate">Bò bía &amp; Nước mía ADV</div>
-          </button>
-          <button type="button" onclick="window.BaobabApp.App.triggerLegend('Cơm tấm sườn to & Cacao đá', '+80% Mana gõ 200 dòng C++ không mỏi tay!')" class="surface-sub hover:border-amber-500/50 rounded-xl px-3.5 py-2.5 min-h-[60px] h-full flex flex-col justify-center text-left transition active:scale-[0.98] cursor-pointer">
-            <div class="text-[11px] font-bold text-sky-400">Huyền thoại #3</div>
-            <div class="text-xs font-semibold text-theme-main truncate">Cơm tấm &amp; Cacao đá</div>
-          </button>
-          <button type="button" onclick="window.BaobabApp.App.triggerLegend('Hội Trai Hiếm 52.01.CNTT.B', '+999% Uy tín giữa ngôi trường màu hồng!')" class="surface-sub hover:border-pink-500/50 rounded-xl px-3.5 py-2.5 min-h-[60px] h-full flex flex-col justify-center text-left transition active:scale-[0.98] cursor-pointer">
-            <div class="text-[11px] font-bold text-pink-400">Huyền thoại #4</div>
-            <div class="text-xs font-semibold text-theme-main truncate">Trai hiếm CNTT HCMUE</div>
+            <span>Đổi câu meme</span>
           </button>
         </div>
       </section>
 
-      <!-- HK1 Exam Gauntlet Schedule (52.01.CNTT.B - 280 ADV) -->
-      <section class="surface-card rounded-xl p-3.5 mb-3.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-            <div>
-              <h2 class="text-sm sm:text-base font-bold text-theme-main flex items-center gap-2">
-                <i class="ph ph-calendar-check text-amber-500 text-lg"></i>
-                <span>Lộ trình vượt kiếp nạn HK1 · 52.01.CNTT.B (ADV)</span>
-              </h2>
-              <p class="text-[11px] sm:text-xs text-theme-sub">Đã qua ải Triết học Mác – Lênin (22/12) · Bấm từng môn để xin vía &amp; bắn chữ live</p>
-            </div>
-            <span id="hk1-progress-text" class="self-start sm:self-auto text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 tabular-nums">
-              Tiến độ: 1 / 6 môn ✓
-            </span>
+      <!-- HK1 Exam Gauntlet Schedule (Click any subject to switch shrine or bow directly) -->
+      <section class="surface-card rounded-xl p-4 mb-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-theme-main flex items-center gap-2">
+              <i class="ph ph-calendar-check text-amber-500 text-lg"></i>
+              <span>Lộ trình vượt kiếp nạn HK1 · 52.01.CNTT.B</span>
+            </h2>
+            <p class="text-[11px] sm:text-xs text-theme-sub">Tự động đếm ngược tới môn tiếp theo · Bấm vào tên môn để đổi đàn lễ sang môn đó</p>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-700/40 overflow-hidden mb-3.5">
-            <div id="hk1-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-500" style="width: 17%"></div>
-          </div>
+          <span id="hk1-progress-text" class="self-start sm:self-auto text-[11px] font-semibold px-2.5 py-1 rounded-md surface-sub text-amber-400 tabular-nums">
+            Tiến độ: 2 / 6 môn ✓
+          </span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-slate-700/35 overflow-hidden mb-3.5">
+          <div id="hk1-progress-bar" class="h-full rounded-full bg-amber-500 transition-all duration-500" style="width: 33%"></div>
+        </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-stretch" id="exam-gauntlet-grid">
-          <div class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5">
-            <div>
+          <div data-subject-card="cst" class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5 transition">
+            <div onclick="window.BaobabApp.App.selectShrineSubject('cst')" class="cursor-pointer">
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">30/12 · 07:00</span>
                 <span class="text-[10px] text-theme-sub font-semibold">B.111 · ADV</span>
               </div>
-              <div class="text-xs font-bold text-theme-main">Cơ sở toán trong CNTT</div>
+              <div class="text-xs font-bold text-theme-main hover:text-amber-400 transition">Cơ sở toán trong CNTT</div>
               <div class="text-[11px] text-theme-sub mt-0.5">Mã học phần: COMP1800</div>
               <div data-exam-cd="2026-12-30T07:00:00+07:00" class="text-[11px] text-amber-400 font-semibold tabular-nums mt-1">--</div>
             </div>
-            <button type="button" onclick="window.BaobabApp.App.bowSubject('bow_cst', 'Cơ sở toán CNTT')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-400 text-[11px] font-bold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
-              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying"></i>Lạy qua môn</span>
-              <span id="ritual-bow_cst" class="px-1.5 py-0.5 rounded bg-amber-500/20">0</span>
+            <button type="button" onclick="window.BaobabApp.App.bowSubject('bow_cst', 'Cơ sở toán CNTT')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg theme-pill hover:border-amber-500/50 border border-slate-500/20 text-theme-main text-[11px] font-semibold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
+              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying text-amber-500"></i>Lạy qua môn</span>
+              <span id="ritual-bow_cst" class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">0</span>
             </button>
           </div>
 
-          <div class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5">
-            <div>
+          <div data-subject-card="trr" class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5 transition">
+            <div onclick="window.BaobabApp.App.selectShrineSubject('trr')" class="cursor-pointer">
               <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-400">31/12 · 15:30</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">31/12 · 15:30</span>
                 <span class="text-[10px] text-theme-sub font-semibold">B.110 · ADV</span>
               </div>
-              <div class="text-xs font-bold text-theme-main">Toán rời rạc &amp; ứng dụng</div>
+              <div class="text-xs font-bold text-theme-main hover:text-amber-400 transition">Toán rời rạc &amp; ứng dụng</div>
               <div class="text-[11px] text-theme-sub mt-0.5">Mã học phần: COMP1801</div>
-              <div data-exam-cd="2026-12-31T15:30:00+07:00" class="text-[11px] text-rose-400 font-semibold tabular-nums mt-1">--</div>
+              <div data-exam-cd="2026-12-31T15:30:00+07:00" class="text-[11px] text-amber-400 font-semibold tabular-nums mt-1">--</div>
             </div>
-            <button type="button" onclick="window.BaobabApp.App.bowSubject('bow_trr', 'Toán rời rạc')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-400 text-[11px] font-bold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
-              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying"></i>Lạy qua môn</span>
-              <span id="ritual-bow_trr" class="px-1.5 py-0.5 rounded bg-rose-500/20">0</span>
+            <button type="button" onclick="window.BaobabApp.App.bowSubject('bow_trr', 'Toán rời rạc')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg theme-pill hover:border-amber-500/50 border border-slate-500/20 text-theme-main text-[11px] font-semibold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
+              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying text-amber-500"></i>Lạy qua môn</span>
+              <span id="ritual-bow_trr" class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">0</span>
             </button>
           </div>
 
-          <div class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5">
-            <div>
+          <div data-subject-card="vle_tl" class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5 transition">
+            <div onclick="window.BaobabApp.App.selectShrineSubject('vle_tl')" class="cursor-pointer">
               <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-400">12/01 · 15:30</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">12/01 · 15:30</span>
                 <span class="text-[10px] text-theme-sub font-semibold">C.201 · VLE</span>
               </div>
-              <div class="text-xs font-bold text-theme-main">Tâm lý học đại cương</div>
+              <div class="text-xs font-bold text-theme-main hover:text-amber-400 transition">Tâm lý học đại cương</div>
               <div class="text-[11px] text-theme-sub mt-0.5">Trắc nghiệm · vle.hcmue.edu.vn</div>
-              <div data-exam-cd="2027-01-12T15:30:00+07:00" class="text-[11px] text-sky-400 font-semibold tabular-nums mt-1">--</div>
+              <div data-exam-cd="2027-01-12T15:30:00+07:00" class="text-[11px] text-amber-400 font-semibold tabular-nums mt-1">--</div>
             </div>
-            <button type="button" onclick="window.BaobabApp.App.bowSubject('bow_vle_tl', 'Tâm lý học đại cương')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-400 text-[11px] font-bold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
-              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying"></i>Lạy qua môn</span>
-              <span id="ritual-bow_vle_tl" class="px-1.5 py-0.5 rounded bg-sky-500/20">0</span>
+            <button type="button" onclick="window.BaobabApp.App.bowSubject('bow_vle_tl', 'Tâm lý học đại cương')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg theme-pill hover:border-amber-500/50 border border-slate-500/20 text-theme-main text-[11px] font-semibold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
+              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying text-amber-500"></i>Lạy qua môn</span>
+              <span id="ritual-bow_vle_tl" class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">0</span>
             </button>
           </div>
 
-          <div class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5">
-            <div>
+          <div data-subject-card="vle_pl" class="surface-sub rounded-xl p-3 flex flex-col justify-between gap-2.5 transition">
+            <div onclick="window.BaobabApp.App.selectShrineSubject('vle_pl')" class="cursor-pointer">
               <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">14/01 · 09:30</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">14/01 · 09:30</span>
                 <span class="text-[10px] text-theme-sub font-semibold">C.202 · VLE</span>
               </div>
-              <div class="text-xs font-bold text-theme-main">Pháp luật đại cương</div>
+              <div class="text-xs font-bold text-theme-main hover:text-amber-400 transition">Pháp luật đại cương</div>
               <div class="text-[11px] text-theme-sub mt-0.5">Trắc nghiệm · vle.hcmue.edu.vn</div>
-              <div data-exam-cd="2027-01-14T09:30:00+07:00" class="text-[11px] text-emerald-400 font-semibold tabular-nums mt-1">--</div>
+              <div data-exam-cd="2027-01-14T09:30:00+07:00" class="text-[11px] text-amber-400 font-semibold tabular-nums mt-1">--</div>
             </div>
-            <button type="button" onclick="window.BaobabApp.App.bowSubject('bow_vle_pl', 'Pháp luật đại cương')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-400 text-[11px] font-bold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
-              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying"></i>Lạy qua môn</span>
-              <span id="ritual-bow_vle_pl" class="px-1.5 py-0.5 rounded bg-emerald-500/20">0</span>
+            <button type="button" onclick="window.BaobabApp.App.bowSubject('bow_vle_pl', 'Pháp luật đại cương')" class="w-full min-h-[34px] px-2.5 py-1.5 rounded-lg theme-pill hover:border-amber-500/50 border border-slate-500/20 text-theme-main text-[11px] font-semibold inline-flex items-center justify-between gap-1 active:scale-[0.98] transition cursor-pointer tabular-nums">
+              <span class="inline-flex items-center gap-1"><i class="ph ph-hands-praying text-amber-500"></i>Lạy qua môn</span>
+              <span id="ritual-bow_vle_pl" class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">0</span>
             </button>
           </div>
         </div>
@@ -718,7 +671,7 @@ int main() {
 
             <div class="surface-sub rounded-xl p-3.5">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-emerald-500">2. Nhập chuỗi không dính lỗi trôi lệnh</span>
+                <span class="text-xs font-bold text-amber-400">2. Nhập chuỗi không dính lỗi trôi lệnh</span>
                 <button type="button" onclick="window.BaobabApp.App.copySnippet(this)" class="text-[11px] px-2 py-1 rounded-md theme-pill cursor-pointer">Copy</button>
               </div>
               <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>int n; cin &gt;&gt; n;
@@ -729,7 +682,7 @@ getline(cin, s);</code></pre>
 
             <div class="surface-sub rounded-xl p-3.5">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-sky-500">3. In số thực làm tròn 2 chữ số</span>
+                <span class="text-xs font-bold text-amber-400">3. In số thực làm tròn 2 chữ số</span>
                 <button type="button" onclick="window.BaobabApp.App.copySnippet(this)" class="text-[11px] px-2 py-1 rounded-md theme-pill cursor-pointer">Copy</button>
               </div>
               <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>double ans = 9.567;
@@ -738,7 +691,7 @@ cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; ans &lt;&lt; "\n";</code><
 
             <div class="surface-sub rounded-xl p-3.5">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-rose-500">4. Kiểm tra số nguyên tố (long long)</span>
+                <span class="text-xs font-bold text-amber-400">4. Kiểm tra số nguyên tố (long long)</span>
                 <button type="button" onclick="window.BaobabApp.App.copySnippet(this)" class="text-[11px] px-2 py-1 rounded-md theme-pill cursor-pointer">Copy</button>
               </div>
               <pre class="text-[11px] bg-slate-950/90 text-slate-100 p-3 rounded-lg border border-slate-800 overflow-x-auto leading-relaxed"><code>bool isPrime(long long n) {

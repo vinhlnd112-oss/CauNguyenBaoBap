@@ -13,12 +13,12 @@
   --campus-fill: #0a1221;
   --campus-window: rgba(234, 179, 8, 0.52);
 
-  /* Clean grounded neutral surfaces (Zero AI slop) */
-  --surface-card: #11151f;
-  --surface-sub: #171c28;
-  --surface-floating: rgba(17, 21, 31, 0.96);
-  --surface-border: rgba(255, 255, 255, 0.08);
-  --surface-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  /* Grounded, crisp matte surfaces (zero AI slop) */
+  --surface-card: #12151d;
+  --surface-sub: #181c26;
+  --surface-floating: rgba(18, 21, 29, 0.96);
+  --surface-border: rgba(255, 255, 255, 0.085);
+  --surface-shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
 
   --text-main: #f1f5f9;
   --text-sub: #94a3b8;

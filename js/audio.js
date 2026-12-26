@@ -87,7 +87,7 @@ window.BaobabApp.Audio = (function () {
   }
 
   /**
-   * Tokusatsu / Superhero transformation fanfare (for Lạy Trợ Giảng & Upcoder AC!).
+   * Tokusatsu / Superhero transformation fanfare (for subject blessings & exam pass).
    */
   function playHeroFanfare() {
     if (!soundEnabled) return;
@@ -104,7 +104,7 @@ window.BaobabApp.Audio = (function () {
   }
 
   /**
-   * Full dramatic anime-boss / movie sacrifice soundtrack (4.2s).
+   * Full dramatic anime-boss / movie grand ritual soundtrack (4.2s).
    */
   function playRitualEpicTheme() {
     if (!soundEnabled) return;

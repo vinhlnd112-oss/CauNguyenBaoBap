@@ -35,7 +35,8 @@ function readMeta() {
   ensureDataFile();
   const defaults = {
     examVibes: 0, incense: 0, semicolon: 0, longlong: 0, bugsmash: 0,
-    bow_cst: 0, bow_trr: 0, bow_vle_tl: 0, bow_vle_pl: 0
+    bow_cst: 0, bow_trr: 0, bow_vle_tl: 0, bow_vle_pl: 0,
+    off_1: 0, off_2: 0, off_3: 0, off_4: 0
   };
   try {
     if (!fs.existsSync(META_FILE)) return defaults;
@@ -49,7 +50,11 @@ function readMeta() {
       bow_cst: Number(parsed.bow_cst || parsed.bow_huyen || 0),
       bow_trr: Number(parsed.bow_trr || parsed.bow_huy || 0),
       bow_vle_tl: Number(parsed.bow_vle_tl || 0),
-      bow_vle_pl: Number(parsed.bow_vle_pl || 0)
+      bow_vle_pl: Number(parsed.bow_vle_pl || 0),
+      off_1: Number(parsed.off_1 || 0),
+      off_2: Number(parsed.off_2 || 0),
+      off_3: Number(parsed.off_3 || 0),
+      off_4: Number(parsed.off_4 || 0)
     };
   } catch {
     return defaults;
@@ -345,7 +350,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // API: POST /api/meta/ritual/:type
-  const ritualMatch = pathname.match(/^\/api\/meta\/ritual\/(incense|semicolon|longlong|bugsmash|bow_cst|bow_trr|bow_vle_tl|bow_vle_pl)$/);
+  const ritualMatch = pathname.match(/^\/api\/meta\/ritual\/(examVibes|incense|semicolon|longlong|bugsmash|bow_cst|bow_trr|bow_vle_tl|bow_vle_pl|off_1|off_2|off_3|off_4)$/);
   if (req.method === 'POST' && ritualMatch) {
     const type = ritualMatch[1];
     const meta = readMeta();
