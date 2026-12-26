@@ -229,6 +229,210 @@
     </header>
 
     <main id="main-content">
+      <!-- Main Workspace: Realistic Baobab Scene + Balanced Wish Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch mb-4">
+        <!-- Left: Interactive Botanical Baobab Scene -->
+        <div class="lg:col-span-7 rounded-xl overflow-hidden shadow-xl border border-white/10 bg-navy-950/40 flex flex-col">
+          <div class="relative flex-1 flex flex-col">
+          <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/50 text-slate-200 text-[11px] border border-white/10 pointer-events-none">
+            Nhấn vào đèn lồng để xem lời ước
+          </div>
+
+          <!-- Live Danmaku Floating Comments Layer -->
+          <div id="danmaku-layer" class="absolute inset-0 z-20 pointer-events-none overflow-hidden"></div>
+
+          <svg id="baobab-scene" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" class="w-full flex-1 h-[300px] sm:h-[360px] lg:h-[400px] block select-none" aria-label="Ảnh thực tế Cây Bao Báp tại sân trường Đại học Sư phạm TP.HCM">
+            <defs>
+              <linearGradient id="bronze-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#92400e" />
+                <stop offset="40%" stop-color="#d99b26" />
+                <stop offset="75%" stop-color="#b45309" />
+                <stop offset="100%" stop-color="#78350f" />
+              </linearGradient>
+
+              <linearGradient id="vignette-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#050a14" stop-opacity="0" />
+                <stop offset="100%" stop-color="#050a14" stop-opacity="0.45" />
+              </linearGradient>
+            </defs>
+
+            <!-- Photorealistic HCMUE Baobab Photograph -->
+            <image href="assets/baobab-hcmue.jpg" x="0" y="0" width="800" height="600" preserveAspectRatio="xMidYMid slice" class="baobab-photo" />
+
+            <!-- Theme-Responsive Atmospheric Lighting Tint -->
+            <rect x="0" y="0" width="800" height="600" class="baobab-atmosphere" style="mix-blend-mode: multiply;" />
+            <rect x="0" y="420" width="800" height="180" fill="url(#vignette-bottom)" pointer-events="none" />
+
+            <!-- Gentle Falling Leaves -->
+            <g pointer-events="none" opacity="0.72">
+              <ellipse cx="260" cy="215" rx="3.5" ry="1.8" fill="#3e6e48" class="falling-leaf" style="--lx: 35px; --ly: 260px; --leaf-dur: 10s; --leaf-delay: 0s;" />
+              <ellipse cx="525" cy="205" rx="3.5" ry="1.8" fill="#3e6e48" class="falling-leaf" style="--lx: -45px; --ly: 270px; --leaf-dur: 12s; --leaf-delay: 3.5s;" />
+              <ellipse cx="385" cy="185" rx="3" ry="1.6" fill="#f5d78e" class="falling-leaf" style="--lx: 25px; --ly: 280px; --leaf-dur: 11s; --leaf-delay: 6s;" />
+            </g>
+
+            <!-- Interactive Bronze Temple Bell -->
+            <g id="temple-bell-group" transform="translate(485, 290)" onclick="window.BaobabApp.App.ringBell()" class="cursor-pointer hover:opacity-100 opacity-95 transition-opacity" role="button" tabindex="0" aria-label="Rung chuông cầu may">
+              <circle cx="0" cy="38" r="24" fill="transparent" />
+              <line x1="0" y1="0" x2="0" y2="26" stroke="#d99b26" stroke-width="1.6" />
+              <circle cx="0" cy="25" r="2.5" fill="#f5d78e" />
+              <path d="M-10 40 C-10 29, -5 26, 0 26 C5 26, 10 29, 10 40 L14 46 L-14 46 Z" fill="url(#bronze-grad)" stroke="#f5d78e" stroke-width="0.7" />
+              <ellipse cx="0" cy="46" rx="14" ry="2.2" fill="#78350f" />
+              <circle cx="0" cy="47.5" r="3" fill="#d99b26" />
+              <line x1="0" y1="50" x2="0" y2="60" stroke="#c83e4d" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Dynamic Hanging Lanterns & Silk Ribbons Layer -->
+            <g id="tree-wishes-layer"></g>
+          </svg>
+
+          <!-- Wish Inspection Popover (Bottom Sheet on Mobile, Floating Card on Tablet/Desktop) -->
+          <div id="wish-popover" class="hidden fixed inset-x-3 bottom-3 safe-bottom z-50 sm:absolute sm:inset-x-auto sm:bottom-4 sm:right-4 sm:w-80 sm:pb-4 surface-floating rounded-2xl sm:rounded-xl p-4 border border-amber-500/45 transition-all">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span id="pop-tag" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-500 border border-amber-500/30">Qua môn</span>
+              <button type="button" onclick="window.BaobabApp.TreeRenderer.closePopover()" class="text-theme-sub hover:text-theme-main p-1 cursor-pointer" aria-label="Đóng">
+                <i class="ph ph-x text-base"></i>
+              </button>
+            </div>
+            <p id="pop-text" class="text-sm sm:text-base font-medium text-theme-main leading-relaxed mb-3 italic"></p>
+            <div class="flex items-center justify-between text-xs text-theme-sub pt-2.5 border-t border-slate-500/15">
+              <div class="truncate pr-2">
+                <span id="pop-author" class="font-medium text-theme-main"></span>
+                <span class="mx-1 opacity-50">·</span>
+                <span id="pop-time"></span>
+              </div>
+              <button id="pop-like-btn" type="button" class="shrink-0 min-h-[34px] px-3 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-500 font-medium inline-flex items-center gap-1 transition active:scale-95 cursor-pointer tabular-nums">
+                <i class="ph ph-sparkle text-xs"></i>
+                <span id="pop-likes">0</span>
+              </button>
+            </div>
+          </div>
+          </div>
+          <!-- Quick Live Danmaku Bar below Tree -->
+          <div class="px-3 py-2.5 bg-navy-950/85 border-t border-white/10 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-amber-400 mr-1">Bắn chữ live:</span>
+                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('AC 10/10 XANH LÉT!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">AC 10/10!</button>
+                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CÂY BAO BÁP ĐỘ EM!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Bao Báp độ!</button>
+                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('NHỚ ; VÀ long long!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Nhớ ; &amp; long long</button>
+                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CỨU EM VỚI BAO BÁP ƠI!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Cứu em với!</button>
+              </div>
+              <button id="danmaku-toggle" type="button" onclick="window.BaobabApp.App.toggleDanmaku()" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">Ẩn chữ bay</button>
+            </div>
+            <form id="danmaku-form" class="flex items-center gap-1.5">
+              <input id="danmaku-input" type="text" maxlength="60" placeholder="Tự gõ câu bắn bay ngang cây (Enter để bắn)..." class="flex-1 min-h-[34px] px-3 py-1 rounded-lg text-xs bg-white/10 border border-white/15 text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-400" />
+              <button type="submit" class="shrink-0 min-h-[34px] px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs cursor-pointer">Bắn</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Send Wish Form -->
+        <div class="lg:col-span-5 surface-card rounded-xl p-4 flex flex-col justify-between">
+          <div class="mb-3">
+            <h2 class="text-base font-semibold text-theme-main">Viết lời ước</h2>
+            <p class="text-xs text-theme-sub mt-0.5">Gửi xong sẽ có một chiếc đèn lồng treo lên tán cây.</p>
+          </div>
+
+          <form id="wish-form" class="space-y-3" novalidate>
+            <div>
+              <label for="wish-input" class="block text-xs font-medium text-theme-main mb-1">
+                Bạn muốn ước gì? <span class="text-rose-500">*</span>
+              </label>
+              <textarea id="wish-input" rows="2" maxlength="180" required placeholder="VD: Qua môn Giải tích, code chạy không lỗi, kỳ này GPA 3.6+..." class="w-full rounded-xl px-3 py-2 text-sm theme-input resize-none"></textarea>
+              <p id="wish-error" class="hidden text-xs text-rose-400 mt-1">Nhập lời ước trước đã nhé.</p>
+
+              <div class="flex items-start justify-between gap-2 mt-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="window.BaobabApp.App.quickFill('Mai thi Lập trình cơ bản AC 100% test case')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Thi LTCB AC 100%</button>
+                  <button type="button" onclick="window.BaobabApp.App.quickFill('Không thiếu dấu chấm phẩy, không tràn mảng, không TLE')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Không bug, không TLE</button>
+                  <button type="button" onclick="window.BaobabApp.App.quickFill('Cả lớp 52.01.CNTT.B qua môn Lập trình cơ bản điểm cao')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Chúc cả lớp qua môn</button>
+                </div>
+                <span id="char-count" class="text-[11px] text-theme-sub shrink-0 tabular-nums pt-1">0/180</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium text-theme-main mb-1.5">Chủ đề</span>
+              <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5 gap-1.5" id="category-pills">
+                <button type="button" data-cat="Qua môn" class="cat-btn active min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-medium border border-amber-500 bg-amber-500/15 text-amber-500 transition cursor-pointer">Qua môn</button>
+                <button type="button" data-cat="Điểm cao" class="cat-btn min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-500/25 text-theme-sub hover:border-amber-500/50 transition cursor-pointer">Điểm cao</button>
+                <button type="button" data-cat="Sức khỏe" class="cat-btn min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-500/25 text-theme-sub hover:border-amber-500/50 transition cursor-pointer">Sức khỏe</button>
+                <button type="button" data-cat="Tình cảm" class="cat-btn min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-500/25 text-theme-sub hover:border-amber-500/50 transition cursor-pointer">Tình cảm</button>
+                <button type="button" data-cat="Khác" class="cat-btn min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-500/25 text-theme-sub hover:border-amber-500/50 transition cursor-pointer">Khác</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="wish-author" class="block text-xs font-medium text-theme-main mb-1.5">
+                Tên hoặc biệt danh <span class="font-normal text-theme-sub">(để trống nếu muốn ẩn danh)</span>
+              </label>
+              <input id="wish-author" type="text" maxlength="32" placeholder="VD: Thành viên 52.01.CNTT.B..." class="w-full min-h-[42px] rounded-xl px-3.5 py-2.5 text-sm theme-input" />
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium text-theme-main mb-1.5">Màu đèn lồng / dải lụa</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="color-picker">
+                <button type="button" data-color="gold" class="color-btn active min-h-[40px] flex items-center justify-center gap-1.5 py-2 rounded-lg border-2 border-amber-500 bg-amber-500/12 text-xs font-medium text-theme-main transition cursor-pointer">
+                  <span class="w-3 h-3 rounded-full" style="background:#d99b26"></span>Vàng
+                </button>
+                <button type="button" data-color="blue" class="color-btn min-h-[40px] flex items-center justify-center gap-1.5 py-2 rounded-lg border border-slate-500/25 text-xs font-medium text-theme-main hover:border-sky-500/60 transition cursor-pointer">
+                  <span class="w-3 h-3 rounded-full" style="background:#3882a6"></span>Chàm
+                </button>
+                <button type="button" data-color="red" class="color-btn min-h-[40px] flex items-center justify-center gap-1.5 py-2 rounded-lg border border-slate-500/25 text-xs font-medium text-theme-main hover:border-rose-500/60 transition cursor-pointer">
+                  <span class="w-3 h-3 rounded-full" style="background:#c83e4d"></span>Son
+                </button>
+                <button type="button" data-color="jade" class="color-btn min-h-[40px] flex items-center justify-center gap-1.5 py-2 rounded-lg border border-slate-500/25 text-xs font-medium text-theme-main hover:border-emerald-500/60 transition cursor-pointer">
+                  <span class="w-3 h-3 rounded-full" style="background:#2a8c6e"></span>Ngọc
+                </button>
+              </div>
+            </div>
+
+            <button id="submit-btn" type="submit" class="w-full min-h-[46px] py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-semibold text-sm active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
+              <i class="ph ph-paper-plane-tilt text-base"></i>
+              <span id="submit-btn-text">Treo lên cây</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Integrated Compact Metrics & Bell Bar -->
+      <div class="surface-card rounded-xl px-4 py-2.5 mb-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center justify-between sm:justify-start gap-4 sm:gap-8">
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/12 border border-amber-500/25 flex items-center justify-center text-amber-500 shrink-0">
+              <i class="ph ph-lamp text-lg"></i>
+            </span>
+            <div>
+              <div id="stat-wishes" class="text-lg sm:text-xl font-semibold text-theme-main leading-none tabular-nums">0</div>
+              <div class="text-[11px] sm:text-xs text-theme-sub mt-1">Lời ước trên cây</div>
+            </div>
+          </div>
+
+          <div class="h-8 w-px bg-slate-500/20"></div>
+
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/12 border border-amber-500/25 flex items-center justify-center text-amber-500 shrink-0">
+              <i class="ph ph-sparkle text-lg"></i>
+            </span>
+            <div>
+              <div id="stat-vibes" class="text-lg sm:text-xl font-semibold text-theme-main leading-none tabular-nums">0</div>
+              <div class="text-[11px] sm:text-xs text-theme-sub mt-1">Lượt tiếp sức</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button type="button" onclick="window.BaobabApp.Fortune.open()" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2.5 rounded-xl theme-pill border border-slate-500/25 font-medium text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+            <i class="ph ph-cards text-base text-amber-500"></i>
+            <span>Rút quẻ hôm nay</span>
+          </button>
+          <button type="button" onclick="window.BaobabApp.App.ringBell()" class="flex-1 sm:flex-none min-h-[42px] px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-500 font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
+            <i class="ph ph-bell-ringing text-base"></i>
+            <span>Gõ chuông cầu may</span>
+          </button>
+        </div>
+      </div>
+
       <!-- LTCB Upcoder Meme Ritual Strip (Live Synced) -->
       <section class="surface-card rounded-xl p-3.5 mb-3.5 border-l-4 border-l-amber-500">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 mb-3">
@@ -423,210 +627,6 @@
           </div>
         </div>
       </section>
-
-      <!-- Integrated Compact Metrics & Bell Bar -->
-      <div class="surface-card rounded-xl px-4 py-2.5 mb-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center justify-between sm:justify-start gap-4 sm:gap-8">
-          <div class="flex items-center gap-2.5 sm:gap-3">
-            <span class="w-9 h-9 rounded-xl bg-amber-500/12 border border-amber-500/25 flex items-center justify-center text-amber-500 shrink-0">
-              <i class="ph ph-lamp text-lg"></i>
-            </span>
-            <div>
-              <div id="stat-wishes" class="text-lg sm:text-xl font-semibold text-theme-main leading-none tabular-nums">0</div>
-              <div class="text-[11px] sm:text-xs text-theme-sub mt-1">Lời ước trên cây</div>
-            </div>
-          </div>
-
-          <div class="h-8 w-px bg-slate-500/20"></div>
-
-          <div class="flex items-center gap-2.5 sm:gap-3">
-            <span class="w-9 h-9 rounded-xl bg-amber-500/12 border border-amber-500/25 flex items-center justify-center text-amber-500 shrink-0">
-              <i class="ph ph-sparkle text-lg"></i>
-            </span>
-            <div>
-              <div id="stat-vibes" class="text-lg sm:text-xl font-semibold text-theme-main leading-none tabular-nums">0</div>
-              <div class="text-[11px] sm:text-xs text-theme-sub mt-1">Lượt tiếp sức</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2 w-full sm:w-auto">
-          <button type="button" onclick="window.BaobabApp.Fortune.open()" class="flex-1 sm:flex-none min-h-[42px] px-3.5 py-2.5 rounded-xl theme-pill border border-slate-500/25 font-medium text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
-            <i class="ph ph-cards text-base text-amber-500"></i>
-            <span>Rút quẻ hôm nay</span>
-          </button>
-          <button type="button" onclick="window.BaobabApp.App.ringBell()" class="flex-1 sm:flex-none min-h-[42px] px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-500 font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
-            <i class="ph ph-bell-ringing text-base"></i>
-            <span>Gõ chuông cầu may</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Main Workspace: Realistic Baobab Scene + Balanced Wish Form -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <!-- Left: Interactive Botanical Baobab Scene -->
-        <div class="lg:col-span-7 rounded-xl overflow-hidden shadow-xl border border-white/10 bg-navy-950/40 flex flex-col">
-          <div class="relative flex-1 flex flex-col">
-          <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/50 text-slate-200 text-[11px] border border-white/10 pointer-events-none">
-            Nhấn vào đèn lồng để xem lời ước
-          </div>
-
-          <!-- Live Danmaku Floating Comments Layer -->
-          <div id="danmaku-layer" class="absolute inset-0 z-20 pointer-events-none overflow-hidden"></div>
-
-          <svg id="baobab-scene" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" class="w-full flex-1 h-[300px] sm:h-[360px] lg:h-[400px] block select-none" aria-label="Ảnh thực tế Cây Bao Báp tại sân trường Đại học Sư phạm TP.HCM">
-            <defs>
-              <linearGradient id="bronze-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#92400e" />
-                <stop offset="40%" stop-color="#d99b26" />
-                <stop offset="75%" stop-color="#b45309" />
-                <stop offset="100%" stop-color="#78350f" />
-              </linearGradient>
-
-              <linearGradient id="vignette-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#050a14" stop-opacity="0" />
-                <stop offset="100%" stop-color="#050a14" stop-opacity="0.45" />
-              </linearGradient>
-            </defs>
-
-            <!-- Photorealistic HCMUE Baobab Photograph -->
-            <image href="assets/baobab-hcmue.jpg" x="0" y="0" width="800" height="600" preserveAspectRatio="xMidYMid slice" class="baobab-photo" />
-
-            <!-- Theme-Responsive Atmospheric Lighting Tint -->
-            <rect x="0" y="0" width="800" height="600" class="baobab-atmosphere" style="mix-blend-mode: multiply;" />
-            <rect x="0" y="420" width="800" height="180" fill="url(#vignette-bottom)" pointer-events="none" />
-
-            <!-- Gentle Falling Leaves -->
-            <g pointer-events="none" opacity="0.72">
-              <ellipse cx="260" cy="215" rx="3.5" ry="1.8" fill="#3e6e48" class="falling-leaf" style="--lx: 35px; --ly: 260px; --leaf-dur: 10s; --leaf-delay: 0s;" />
-              <ellipse cx="525" cy="205" rx="3.5" ry="1.8" fill="#3e6e48" class="falling-leaf" style="--lx: -45px; --ly: 270px; --leaf-dur: 12s; --leaf-delay: 3.5s;" />
-              <ellipse cx="385" cy="185" rx="3" ry="1.6" fill="#f5d78e" class="falling-leaf" style="--lx: 25px; --ly: 280px; --leaf-dur: 11s; --leaf-delay: 6s;" />
-            </g>
-
-            <!-- Interactive Bronze Temple Bell -->
-            <g id="temple-bell-group" transform="translate(485, 290)" onclick="window.BaobabApp.App.ringBell()" class="cursor-pointer hover:opacity-100 opacity-95 transition-opacity" role="button" tabindex="0" aria-label="Rung chuông cầu may">
-              <circle cx="0" cy="38" r="24" fill="transparent" />
-              <line x1="0" y1="0" x2="0" y2="26" stroke="#d99b26" stroke-width="1.6" />
-              <circle cx="0" cy="25" r="2.5" fill="#f5d78e" />
-              <path d="M-10 40 C-10 29, -5 26, 0 26 C5 26, 10 29, 10 40 L14 46 L-14 46 Z" fill="url(#bronze-grad)" stroke="#f5d78e" stroke-width="0.7" />
-              <ellipse cx="0" cy="46" rx="14" ry="2.2" fill="#78350f" />
-              <circle cx="0" cy="47.5" r="3" fill="#d99b26" />
-              <line x1="0" y1="50" x2="0" y2="60" stroke="#c83e4d" stroke-width="2" stroke-linecap="round" />
-            </g>
-
-            <!-- Dynamic Hanging Lanterns & Silk Ribbons Layer -->
-            <g id="tree-wishes-layer"></g>
-          </svg>
-
-          <!-- Wish Inspection Popover (Bottom Sheet on Mobile, Floating Card on Tablet/Desktop) -->
-          <div id="wish-popover" class="hidden fixed inset-x-3 bottom-3 safe-bottom z-50 sm:absolute sm:inset-x-auto sm:bottom-4 sm:right-4 sm:w-80 sm:pb-4 surface-floating rounded-2xl sm:rounded-xl p-4 border border-amber-500/45 transition-all">
-            <div class="flex items-start justify-between gap-2 mb-2">
-              <span id="pop-tag" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-500 border border-amber-500/30">Qua môn</span>
-              <button type="button" onclick="window.BaobabApp.TreeRenderer.closePopover()" class="text-theme-sub hover:text-theme-main p-1 cursor-pointer" aria-label="Đóng">
-                <i class="ph ph-x text-base"></i>
-              </button>
-            </div>
-            <p id="pop-text" class="text-sm sm:text-base font-medium text-theme-main leading-relaxed mb-3 italic"></p>
-            <div class="flex items-center justify-between text-xs text-theme-sub pt-2.5 border-t border-slate-500/15">
-              <div class="truncate pr-2">
-                <span id="pop-author" class="font-medium text-theme-main"></span>
-                <span class="mx-1 opacity-50">·</span>
-                <span id="pop-time"></span>
-              </div>
-              <button id="pop-like-btn" type="button" class="shrink-0 min-h-[34px] px-3 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-500 font-medium inline-flex items-center gap-1 transition active:scale-95 cursor-pointer tabular-nums">
-                <i class="ph ph-sparkle text-xs"></i>
-                <span id="pop-likes">0</span>
-              </button>
-            </div>
-          </div>
-          </div>
-          <!-- Quick Live Danmaku Bar below Tree -->
-          <div class="px-3 py-2.5 bg-navy-950/85 border-t border-white/10 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-semibold text-amber-400 mr-1">Bắn chữ live:</span>
-                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('AC 10/10 XANH LÉT!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">AC 10/10!</button>
-                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CÂY BAO BÁP ĐỘ EM!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Bao Báp độ!</button>
-                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('NHỚ ; VÀ long long!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Nhớ ; &amp; long long</button>
-                <button type="button" onclick="window.BaobabApp.App.sendDanmaku('CỨU EM VỚI BAO BÁP ƠI!')" class="text-[11px] px-2 py-1 rounded-md bg-white/10 hover:bg-amber-500/25 text-slate-200 transition cursor-pointer">Cứu em với!</button>
-              </div>
-              <button id="danmaku-toggle" type="button" onclick="window.BaobabApp.App.toggleDanmaku()" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">Ẩn chữ bay</button>
-            </div>
-            <form id="danmaku-form" class="flex items-center gap-1.5">
-              <input id="danmaku-input" type="text" maxlength="60" placeholder="Tự gõ câu bắn bay ngang cây (Enter để bắn)..." class="flex-1 min-h-[34px] px-3 py-1 rounded-lg text-xs bg-white/10 border border-white/15 text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-400" />
-              <button type="submit" class="shrink-0 min-h-[34px] px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs cursor-pointer">Bắn</button>
-            </form>
-          </div>
-        </div>
-
-        <!-- Right: Send Wish Form -->
-        <div class="lg:col-span-5 surface-card rounded-xl p-4 flex flex-col justify-between">
-          <div class="mb-3">
-            <h2 class="text-base font-semibold text-theme-main">Viết lời ước</h2>
-            <p class="text-xs text-theme-sub mt-0.5">Gửi xong sẽ có một chiếc đèn lồng treo lên tán cây.</p>
-          </div>
-
-          <form id="wish-form" class="space-y-3" novalidate>
-            <div>
-              <label for="wish-input" class="block text-xs font-medium text-theme-main mb-1">
-                Bạn muốn ước gì? <span class="text-rose-500">*</span>
-              </label>
-              <textarea id="wish-input" rows="2" maxlength="180" required placeholder="VD: Qua môn Giải tích, code chạy không lỗi, kỳ này GPA 3.6+..." class="w-full rounded-xl px-3 py-2 text-sm theme-input resize-none"></textarea>
-              <p id="wish-error" class="hidden text-xs text-rose-400 mt-1">Nhập lời ước trước đã nhé.</p>
-
-              <div class="flex items-start justify-between gap-2 mt-2">
-                <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="window.BaobabApp.App.quickFill('Mai thi Lập trình cơ bản AC 100% test case')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Thi LTCB AC 100%</button>
-                  <button type="button" onclick="window.BaobabApp.App.quickFill('Không thiếu dấu chấm phẩy, không tràn mảng, không TLE')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Không bug, không TLE</button>
-                  <button type="button" onclick="window.BaobabApp.App.quickFill('Cả lớp 52.01.CNTT.B qua môn Lập trình cơ bản điểm cao')" class="text-[11px] px-2.5 py-1 rounded-lg theme-pill transition cursor-pointer">Chúc cả lớp qua môn</button>
-                </div>
-                <span id="char-count" class="text-[11px] text-theme-sub shrink-0 tabular-nums pt-1">0/180</span>
-              </div>
-            </div>
-
-            <div>
-              <span class="block text-xs font-medium text-theme-main mb-1.5">Chủ đề</span>
-              <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5 gap-1.5" id="category-pills">
-                <button type="button" data-cat="Qua môn" class="cat-btn active min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-medium border border-amber-500 bg-amber-500/15 text-amber-500 transition cursor-pointer">Qua môn</button>
-                <button type="button" data-cat="Điểm cao" class="cat-btn min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-500/25 text-theme-sub hover:border-amber-500/50 transition cursor-pointer">Điểm cao</button>
-                <button type="button" data-cat="Sức khỏe" class="cat-btn min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-500/25 text-theme-sub hover:border-amber-500/50 transition cursor-pointer">Sức khỏe</button>
-                <button type="button" data-cat="Tình cảm" class="cat-btn min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-500/25 text-theme-sub hover:border-amber-500/50 transition cursor-pointer">Tình cảm</button>
-                <button type="button" data-cat="Khác" class="cat-btn min-h-[38px] px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-500/25 text-theme-sub hover:border-amber-500/50 transition cursor-pointer">Khác</button>
-              </div>
-            </div>
-
-            <div>
-              <label for="wish-author" class="block text-xs font-medium text-theme-main mb-1.5">
-                Tên hoặc biệt danh <span class="font-normal text-theme-sub">(để trống nếu muốn ẩn danh)</span>
-              </label>
-              <input id="wish-author" type="text" maxlength="32" placeholder="VD: Thành viên 52.01.CNTT.B..." class="w-full min-h-[42px] rounded-xl px-3.5 py-2.5 text-sm theme-input" />
-            </div>
-
-            <div>
-              <span class="block text-xs font-medium text-theme-main mb-1.5">Màu đèn lồng / dải lụa</span>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="color-picker">
-                <button type="button" data-color="gold" class="color-btn active min-h-[40px] flex items-center justify-center gap-1.5 py-2 rounded-lg border-2 border-amber-500 bg-amber-500/12 text-xs font-medium text-theme-main transition cursor-pointer">
-                  <span class="w-3 h-3 rounded-full" style="background:#d99b26"></span>Vàng
-                </button>
-                <button type="button" data-color="blue" class="color-btn min-h-[40px] flex items-center justify-center gap-1.5 py-2 rounded-lg border border-slate-500/25 text-xs font-medium text-theme-main hover:border-sky-500/60 transition cursor-pointer">
-                  <span class="w-3 h-3 rounded-full" style="background:#3882a6"></span>Chàm
-                </button>
-                <button type="button" data-color="red" class="color-btn min-h-[40px] flex items-center justify-center gap-1.5 py-2 rounded-lg border border-slate-500/25 text-xs font-medium text-theme-main hover:border-rose-500/60 transition cursor-pointer">
-                  <span class="w-3 h-3 rounded-full" style="background:#c83e4d"></span>Son
-                </button>
-                <button type="button" data-color="jade" class="color-btn min-h-[40px] flex items-center justify-center gap-1.5 py-2 rounded-lg border border-slate-500/25 text-xs font-medium text-theme-main hover:border-emerald-500/60 transition cursor-pointer">
-                  <span class="w-3 h-3 rounded-full" style="background:#2a8c6e"></span>Ngọc
-                </button>
-              </div>
-            </div>
-
-            <button id="submit-btn" type="submit" class="w-full min-h-[46px] py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-semibold text-sm active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
-              <i class="ph ph-paper-plane-tilt text-base"></i>
-              <span id="submit-btn-text">Treo lên cây</span>
-            </button>
-          </form>
-        </div>
-      </div>
 
       <!-- Prayer Leaderboard (BXH Cầu Nguyện) -->
       <section id="leaderboard-section" class="mt-4 surface-card rounded-xl p-4">
